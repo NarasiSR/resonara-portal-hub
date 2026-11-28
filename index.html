@@ -36,15 +36,14 @@
       border-color: #c084fc;
       transform: translateX(4px);
     }
-    /* Custom scrollbar for timeline */
-    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-    .custom-scroll::-webkit-scrollbar-track { background: #0f172a; border-radius: 8px; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: #4c1d95; border-radius: 8px; }
+    .cal-scroll::-webkit-scrollbar { width: 4px; }
+    .cal-scroll::-webkit-scrollbar-track { background: transparent; }
+    .cal-scroll::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
   </style>
 </head>
 <body class="text-slate-800 antialiased flex flex-col min-h-screen">
 
-  <!-- TOP HEADER & NAVBAR (Sesuai Sketsa & Mockup) -->
+  <!-- TOP HEADER & NAVBAR -->
   <header class="pt-6 pb-4 px-4 sm:px-8 max-w-7xl mx-auto w-full">
     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
       
@@ -90,7 +89,7 @@
   <!-- MAIN CONTENT -->
   <main id="beranda" class="flex-grow px-4 sm:px-8 py-4 max-w-7xl mx-auto w-full space-y-10">
 
-    <!-- HERO GRID: Kiri 9 Tombol Lini | Kanan Timeline Kegiatan -->
+    <!-- HERO GRID: Kiri 9 Tombol Lini | Kanan Kalender Kegiatan -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       
       <!-- KOLOM KIRI (5 Cols): 9 Tombol Lini 3x3 -->
@@ -102,31 +101,69 @@
         <div id="lini-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <!-- Diisi otomatis via JavaScript -->
         </div>
+
+        <!-- Legend Kalender -->
+        <div class="mt-4 bg-white/90 border border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 shadow-sm">
+          <span class="font-bold text-slate-800">Keterangan Kalender:</span>
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-purple-600"></span> Insan Asrama (IA)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span> Insan Legian (IL)</span>
+          </div>
+        </div>
       </div>
 
-      <!-- KOLOM KANAN (7 Cols): Kotak Timeline Kegiatan Bingkai Ungu -->
+      <!-- KOLOM KANAN (7 Cols): Kalender Bulanan ala BEM FEB UI -->
       <div class="lg:col-span-7">
         <div class="rounded-2xl bg-slate-900 border-2 border-purple-500 p-4 sm:p-5 shadow-xl text-white">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-700/80">
-            <div>
-              <h2 class="text-base sm:text-lg font-extrabold tracking-wide uppercase text-white flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
-                TIMELINE KEGIATAN
+          
+          <!-- Calendar Top Bar Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-3 border-b border-slate-700/80">
+            
+            <!-- Navigasi Bulan (< Today > November 2026) -->
+            <div class="flex items-center gap-2">
+              <div class="inline-flex rounded-lg overflow-hidden border border-amber-400/50 bg-amber-400/15">
+                <button onclick="changeMonth(-1)" class="px-2.5 py-1.5 text-amber-300 hover:bg-amber-400/25 font-bold text-xs transition" title="Bulan Sebelumnya">&lt;</button>
+                <button onclick="goToToday()" class="px-3 py-1.5 text-amber-200 hover:bg-amber-400/25 font-bold text-xs border-x border-amber-400/30 transition">Today</button>
+                <button onclick="changeMonth(1)" class="px-2.5 py-1.5 text-amber-300 hover:bg-amber-400/25 font-bold text-xs transition" title="Bulan Berikutnya">&gt;</button>
+              </div>
+              <h2 id="cal-month-title" class="text-base sm:text-xl font-extrabold tracking-tight text-white ml-1">
+                November 2026
               </h2>
-              <p class="text-xs text-slate-400">Jadwal Program Pembinaan Akademik & Multibudaya (PPAMB 63)</p>
             </div>
-            <!-- Filter Sasaran IA / IL -->
-            <div class="flex items-center gap-1.5 bg-slate-800 p-1 rounded-lg text-xs">
-              <button onclick="filterTimeline('ALL')" id="btn-tl-ALL" class="tl-filter-btn px-2.5 py-1 rounded-md font-bold bg-purple-600 text-white">Semua</button>
-              <button onclick="filterTimeline('Insan Asrama')" id="btn-tl-IA" class="tl-filter-btn px-2.5 py-1 rounded-md font-medium text-slate-300 hover:text-white">IA</button>
-              <button onclick="filterTimeline('Insan Legian')" id="btn-tl-IL" class="tl-filter-btn px-2.5 py-1 rounded-md font-medium text-slate-300 hover:text-white">IL</button>
+
+            <!-- Filter Sasaran (Semua | IA | IL) -->
+            <div class="flex items-center gap-1 bg-slate-800 p-1 rounded-lg text-xs border border-slate-700">
+              <button onclick="filterTimeline('ALL')" id="btn-tl-ALL" class="tl-filter-btn px-2.5 py-1 rounded-md font-bold bg-amber-400 text-slate-950">Semua</button>
+              <button onclick="filterTimeline('Insan Asrama')" id="btn-tl-IA" class="tl-filter-btn px-2.5 py-1 rounded-md font-semibold text-slate-300 hover:text-white">IA</button>
+              <button onclick="filterTimeline('Insan Legian')" id="btn-tl-IL" class="tl-filter-btn px-2.5 py-1 rounded-md font-semibold text-slate-300 hover:text-white">IL</button>
             </div>
           </div>
 
-          <!-- Grid Kartu Tanggal Timeline -->
-          <div id="timeline-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-h-[340px] overflow-y-auto pr-1 custom-scroll">
-            <!-- Diisi otomatis dari Tab 2_Timeline_Kegiatan -->
+          <!-- Grid Kalender 7 Hari (Sun - Sat) -->
+          <div class="border border-slate-700 rounded-xl overflow-hidden bg-slate-950/60">
+            <!-- Header Hari -->
+            <div class="grid grid-cols-7 bg-slate-800/90 border-b border-slate-700 text-center text-[11px] font-extrabold uppercase tracking-wider text-slate-300">
+              <div class="py-2 border-r border-slate-700/70 text-rose-300">Sun</div>
+              <div class="py-2 border-r border-slate-700/70">Mon</div>
+              <div class="py-2 border-r border-slate-700/70">Tue</div>
+              <div class="py-2 border-r border-slate-700/70">Wed</div>
+              <div class="py-2 border-r border-slate-700/70">Thu</div>
+              <div class="py-2 border-r border-slate-700/70">Fri</div>
+              <div class="py-2 text-amber-300">Sat</div>
+            </div>
+
+            <!-- Sel Tanggal Kalender -->
+            <div id="calendar-days-grid" class="grid grid-cols-7 divide-x divide-y divide-slate-800">
+              <!-- Diisi otomatis oleh JS -->
+            </div>
           </div>
+
+          <!-- Bar Agenda Tentatif (jika ada di sheet) -->
+          <div id="tentatif-bar" class="mt-3 hidden items-center justify-between gap-2 bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2 text-xs">
+            <span class="text-slate-400 font-semibold shrink-0">Agenda Tentatif:</span>
+            <div id="tentatif-list" class="flex flex-wrap gap-1.5 justify-end"></div>
+          </div>
+
         </div>
       </div>
 
@@ -167,7 +204,7 @@
 
   </main>
 
-  <!-- FOOTER: INFORMASI KONTAK (Sesuai Sketsa & Mockup) -->
+  <!-- FOOTER: INFORMASI KONTAK -->
   <footer class="mt-12 bg-slate-950 text-white border-t-4 border-purple-600">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 py-8 text-center">
       <h3 class="text-sm sm:text-base font-extrabold uppercase tracking-widest text-amber-400 mb-4">
@@ -185,38 +222,26 @@
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 1: POPUP DETAIL LINI (Tema Ungu Gelap Persis Mockup)            -->
+  <!-- MODAL 1: POPUP DETAIL LINI (Tema Ungu Gelap)                          -->
   <!-- ===================================================================== -->
   <div id="lini-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4" onclick="closeLiniModal(event)">
-    <div class="modal-purple w-full max-w-lg rounded-2xl border border-purple-500/40 shadow-2xl overflow-hidden text-white p-6 relative animate-[fadeIn_0.2s_ease-out]" onclick="event.stopPropagation()">
-      
-      <!-- Tombol Close X -->
-      <button onclick="hideLiniModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition">
-        ✕
-      </button>
+    <div class="modal-purple w-full max-w-lg rounded-2xl border border-purple-500/40 shadow-2xl overflow-hidden text-white p-6 relative" onclick="event.stopPropagation()">
+      <button onclick="hideLiniModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition">✕</button>
 
-      <!-- Header Modal -->
       <div class="flex items-start gap-3.5 mb-4 pr-8">
         <div class="w-11 h-11 rounded-xl bg-purple-600/30 border border-purple-400/40 flex items-center justify-center text-amber-300 shrink-0 mt-0.5">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
         </div>
         <div>
-          <h3 id="modal-lini-title" class="text-lg sm:text-xl font-extrabold text-white leading-tight">BPH (Badan Pengurus Harian)</h3>
-          <p id="modal-lini-sub" class="text-xs text-purple-300 font-medium mt-0.5">Manajemen Utama & Koordinasi Kabinet</p>
+          <h3 id="modal-lini-title" class="text-lg sm:text-xl font-extrabold text-white leading-tight">BPH</h3>
+          <p id="modal-lini-sub" class="text-xs text-purple-300 font-medium mt-0.5">Subjudul</p>
         </div>
       </div>
 
-      <!-- Deskripsi Lini -->
-      <p id="modal-lini-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5 pb-4 border-b border-purple-500/20">
-        Deskripsi tugas dan fungsi lini akan tampil di sini.
-      </p>
+      <p id="modal-lini-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5 pb-4 border-b border-purple-500/20"></p>
 
-      <!-- Daftar 4 Menu Dokumen/Layanan -->
-      <div id="modal-lini-menus" class="space-y-2.5 mb-6">
-        <!-- Diisi dinamis oleh JS -->
-      </div>
+      <div id="modal-lini-menus" class="space-y-2.5 mb-6"></div>
 
-      <!-- Tombol Kembali ke Menu Utama -->
       <button onclick="hideLiniModal()" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-purple-400/30 text-xs sm:text-sm font-semibold text-purple-200 transition">
         &larr; Kembali ke Menu Utama
       </button>
@@ -224,7 +249,43 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 2: POPUP DETAIL BERITA                                          -->
+  <!-- MODAL 2: POPUP DETAIL AGENDA KALENDER                                 -->
+  <!-- ===================================================================== -->
+  <div id="event-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closeEventModal()">
+    <div class="modal-purple w-full max-w-md rounded-2xl border border-purple-500/40 shadow-2xl text-white p-6 relative" onclick="event.stopPropagation()">
+      <button onclick="closeEventModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white">✕</button>
+      
+      <div class="flex items-center gap-2 mb-2">
+        <span id="ev-badge-sasaran" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-600 text-white">Insan Asrama</span>
+        <span id="ev-badge-status" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Terlaksana</span>
+      </div>
+
+      <h3 id="ev-title" class="text-lg sm:text-xl font-extrabold text-white mb-1">Nama Kegiatan</h3>
+      <p id="ev-tema" class="text-xs text-amber-300 font-medium mb-4"></p>
+
+      <div class="bg-white/5 border border-purple-500/20 rounded-xl p-3.5 space-y-2 text-xs mb-4">
+        <div class="flex justify-between">
+          <span class="text-slate-400">Waktu Pelaksanaan:</span>
+          <span id="ev-waktu" class="font-bold text-white text-right">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Lini Pelaksana:</span>
+          <span id="ev-lini" class="font-bold text-purple-300">-</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Bobot Learning Hours:</span>
+          <span id="ev-lh" class="font-bold text-amber-300">-</span>
+        </div>
+      </div>
+
+      <p id="ev-desc" class="text-xs text-slate-300 leading-relaxed max-h-40 overflow-y-auto pr-1 cal-scroll mb-5"></p>
+
+      <button onclick="closeEventModal()" class="w-full py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white transition">Tutup Detail</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: POPUP DETAIL BERITA                                          -->
   <!-- ===================================================================== -->
   <div id="berita-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closeBeritaModal()">
     <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden text-slate-800 relative" onclick="event.stopPropagation()">
@@ -244,7 +305,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 3: STATUS & KONFIGURASI API SPREADSHEET                         -->
+  <!-- MODAL 4: STATUS & KONFIGURASI API SPREADSHEET                         -->
   <!-- ===================================================================== -->
   <div id="api-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closeApiConfigModal()">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-6 text-slate-800" onclick="event.stopPropagation()">
@@ -253,9 +314,9 @@
         <button onclick="closeApiConfigModal()" class="text-slate-400 hover:text-slate-700">✕</button>
       </div>
       <p class="text-xs text-slate-600 mb-3 leading-relaxed">
-        Portal ini terhubung langsung dengan Google Spreadsheet <strong>DB_RESONARA_PORTAL_HUB-v2</strong> melalui endpoint Google Apps Script di bawah ini:
+        Setiap perubahan jadwal, link lini, atau berita di Google Spreadsheet <strong>DB_RESONARA_PORTAL_HUB-v2</strong> akan langsung diperbarui otomatis di portal ini.
       </p>
-      <input id="api-url-input" type="url" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-purple-600 mb-4 font-mono bg-slate-50" placeholder="https://script.google.com/macros/s/.../exec">
+      <input id="api-url-input" type="url" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-purple-600 mb-4 font-mono bg-slate-50">
       <div class="flex items-center justify-end gap-2">
         <button onclick="resetApiUrl()" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Reset Default</button>
         <button onclick="saveAndSyncApi()" class="px-4 py-2 rounded-lg bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold shadow">Sinkronkan Sekarang</button>
@@ -264,69 +325,58 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT ENGINE & DATA CONNECTOR                                    -->
+  <!-- JAVASCRIPT ENGINE & CALENDAR PARSER                                   -->
   <!-- ===================================================================== -->
   <script>
-    // URL Web App Apps Script kamu sudah tertanam permanen di sini:
     const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAi1VKeGQKHFoeVgmi_8JHaruHDkXW1rcuDss25G2rBnaCQqGTDqW8p3AqQtBiM8u3/exec";
 
-    // Data Fallback Lokal (tampil seketika sambil menunggu fetch API selesai)
     const FALLBACK_DATA = {
       lini: [
-        { Kode_Lini: "BPH", Nama_Lini: "Badan Pengurus Harian", Subjudul_Singkat: "Manajemen Utama & Koordinasi Kabinet", Deskripsi_Lini: "Bertanggung jawab atas arah kebijakan strategis, koordinasi lintas lini/biro, administrasi kesekretariatan, serta pengelolaan keuangan organisasi.", Menu1_Judul: "Struktur Kabinet & Tupoksi", Menu1_Sub: "Bagan kepengurusan & pembagian kerja", Menu1_Link: "COMING_SOON", Menu2_Judul: "Google Drive Utama RESONARA", Menu2_Sub: "Arsip dokumen resmi & persuratan", Menu2_Link: "COMING_SOON", Menu3_Judul: "Form Pengajuan Anggaran & Proposal", Menu3_Sub: "Pengajuan dana kegiatan lini/biro", Menu3_Link: "COMING_SOON", Menu4_Judul: "Notulensi & Jadwal Rapat Pleno", Menu4_Sub: "Rekap hasil rapat rutin pengurus", Menu4_Link: "COMING_SOON" },
-        { Kode_Lini: "MP", Nama_Lini: "Manajemen Program", Subjudul_Singkat: "Perencanaan & Monitoring Proker", Deskripsi_Lini: "Mengelola alur perencanaan program kerja kabinet, kalender kegiatan terpadu, serta evaluasi capaian indikator kinerja seluruh lini.", Menu1_Judul: "Matriks Program Kerja Kabinet", Menu1_Sub: "Timeline & target capaian tahunan", Menu1_Link: "COMING_SOON", Menu2_Judul: "Form Pengajuan TOR & Rundown", Menu2_Sub: "Submit rancangan acara sebelum pelaksanaan", Menu2_Link: "COMING_SOON", Menu3_Judul: "Panduan Standar Pelaksanaan Acara", Menu3_Sub: "SOP teknis perizinan & pelaksanaan kegiatan", Menu3_Link: "COMING_SOON", Menu4_Judul: "Dashboard Monitoring Proker", Menu4_Sub: "Pantauan progres realisasi kegiatan", Menu4_Link: "COMING_SOON" },
-        { Kode_Lini: "MB", Nama_Lini: "Media Branding", Subjudul_Singkat: "Publikasi, Desain & Citra Kabinet", Deskripsi_Lini: "Mengelola identitas visual kabinet, publikasi informasi melalui media sosial dan portal, serta dokumentasi seluruh kegiatan resmi.", Menu1_Judul: "Form Permohonan Desain & Publikasi", Menu1_Sub: "Request poster, video, dan rilis media", Menu1_Link: "COMING_SOON", Menu2_Judul: "Brand Guidelines & Asset Logo", Menu2_Sub: "Template PPT, twibbon, dan logo resmi", Menu2_Link: "COMING_SOON", Menu3_Judul: "Kalender Konten & Publikasi", Menu3_Sub: "Jadwal tayang informasi di kanal resmi", Menu3_Link: "COMING_SOON", Menu4_Judul: "Bank Dokumentasi Kegiatan", Menu4_Sub: "Arsip foto dan video dokumentasi acara", Menu4_Link: "COMING_SOON" },
-        { Kode_Lini: "GDA", Nama_Lini: "Gugus Disiplin Asrama", Subjudul_Singkat: "Ketertiban, Perizinan & Keamanan", Deskripsi_Lini: "Menegakkan tata tertib kehidupan berasrama, mengelola sistem perizinan penghuni, serta mengoordinasikan piket keamanan dan ketertiban gedung.", Menu1_Judul: "Buku Tata Tertib & Sanksi Asrama", Menu1_Sub: "Panduan aturan resmi kehidupan asrama", Menu1_Link: "COMING_SOON", Menu2_Judul: "Form Perizinan Keluar / Pulang", Menu2_Sub: "Pengajuan izin bermalam & pulang kampung", Menu2_Link: "COMING_SOON", Menu3_Judul: "Jadwal Piket & Jaga Malam SR", Menu3_Sub: "Daftar petugas piket harian tiap gedung", Menu3_Link: "COMING_SOON", Menu4_Judul: "Form Pelaporan Pelanggaran / Keamanan", Menu4_Sub: "Aduan gangguan ketertiban & kehilangan", Menu4_Link: "COMING_SOON" },
-        { Kode_Lini: "PSDM", Nama_Lini: "Pengembangan Sumberdaya Mahasiswa", Subjudul_Singkat: "Kaderisasi & Peningkatan Kapasitas", Deskripsi_Lini: "Merancang program pengembangan kompetensi, pelatihan kepemimpinan, serta penguatan kapasitas internal jajaran Senior Resident.", Menu1_Judul: "Kurikulum Pembekalan SR", Menu1_Sub: "Materi pelatihan & upgrading pengurus", Menu1_Link: "COMING_SOON", Menu2_Judul: "Rapor Evaluasi Kinerja Triwulan", Menu2_Sub: "Rekap penilaian & feedback pengembangan SR", Menu2_Link: "COMING_SOON", Menu3_Judul: "Form Aspirasi Internal Pengurus", Menu3_Sub: "Wadah masukan & evaluasi antaranggota", Menu3_Link: "COMING_SOON", Menu4_Judul: "Database Profil & Kompetensi SR", Menu4_Sub: "Direktori anggota & pembagian lorong", Menu4_Link: "COMING_SOON" },
-        { Kode_Lini: "BARISTA", Nama_Lini: "Biro Administrasi dan Riset Data", Subjudul_Singkat: "Pusat Data, Arsip & Survei Organisasi", Deskripsi_Lini: "Mengelola sistem informasi terpusat, database penghuni dan SR, administrasi presensi, serta riset survei evaluasi layanan asrama.", Menu1_Judul: "Portal Rekap Presensi Kegiatan", Menu1_Sub: "Data kehadiran rapat & agenda kabinet", Menu1_Link: "COMING_SOON", Menu2_Judul: "Hasil Survei Kepuasan Penghuni", Menu2_Sub: "Laporan analisis data & evaluasi layanan", Menu2_Link: "COMING_SOON", Menu3_Judul: "Form Permintaan Data & Survei", Menu3_Sub: "Layanan pengolahan data & kuesioner lini", Menu3_Link: "COMING_SOON", Menu4_Judul: "SOP Pengelolaan Arsip & Hak Akses", Menu4_Sub: "Pedoman administrasi digital BARISTA", Menu4_Link: "COMING_SOON" },
-        { Kode_Lini: "GDA - MSK", Nama_Lini: "Mental Spiritual Kesejahteraan", Subjudul_Singkat: "Konseling Sebaya, Kesehatan & Kerohanian", Deskripsi_Lini: "Mendampingi kesejahteraan mental, spiritual, dan kesehatan fisik penghuni melalui layanan konseling sebaya dan kegiatan kerohanian.", Menu1_Judul: "Form Pendaftaran Konseling Sebaya", Menu1_Sub: "Jadwal diskusi one-on-one bersama konselor", Menu1_Link: "COMING_SOON", Menu2_Judul: "Direktori Kontak Darurat & Klinik", Menu2_Sub: "Alur rujukan kesehatan & kontak darurat", Menu2_Link: "COMING_SOON", Menu3_Judul: "Jadwal Kajian & Pembinaan Spiritual", Menu3_Sub: "Agenda kegiatan keagamaan di asrama", Menu3_Link: "COMING_SOON", Menu4_Judul: "Form Aduan Fasilitas & Kesehatan", Menu4_Sub: "Pelaporan kondisi darurat kesehatan penghuni", Menu4_Link: "COMING_SOON" },
-        { Kode_Lini: "PSDM - ORMAWA", Nama_Lini: "Senior Resident Pendamping Ormawa", Subjudul_Singkat: "Sinergi Kemahasiswaan & Akademik", Deskripsi_Lini: "Menjembatani informasi kegiatan kemahasiswaan, organisasi kampus, prestasi akademik, serta pendampingan adaptasi kuliah mahasiswa binaan.", Menu1_Judul: "Kalender Event & Lomba Kampus", Menu1_Sub: "Info beasiswa, kompetisi, dan organisasi", Menu1_Link: "COMING_SOON", Menu2_Judul: "Jadwal Responsi & Tutor Sebaya", Menu2_Sub: "Pendampingan belajar mata kuliah tingkat 1", Menu2_Link: "COMING_SOON", Menu3_Judul: "Form Pengajuan Kelompok Belajar", Menu3_Sub: "Request tutor belajar bersama per lorong", Menu3_Link: "COMING_SOON", Menu4_Judul: "Panduan Adaptasi Akademik IPB", Menu4_Sub: "Informasi KRS, UKT, dan layanan fakultas", Menu4_Link: "COMING_SOON" },
-        { Kode_Lini: "CLUB", Nama_Lini: "Pengembangan Minat dan Bakat", Subjudul_Singkat: "Olahraga, Seni & Kebersamaan Lorong", Deskripsi_Lini: "Mewadahi penyaluran minat dan bakat mahasiswa binaan di bidang olahraga, seni, serta menyelenggarakan agenda kebersamaan antarlorong.", Menu1_Judul: "Jadwal Latihan Club & Komunitas", Menu1_Sub: "Agenda rutin futsal, voli, tari, dan musik", Menu1_Link: "COMING_SOON", Menu2_Judul: "Form Peminjaman Alat Olahraga", Menu2_Sub: "Log peminjaman inventaris olahraga asrama", Menu2_Link: "COMING_SOON", Menu3_Judul: "Pendaftaran Anggota Club Asrama", Menu3_Sub: "Form bergabung ke komunitas minat bakat", Menu3_Link: "COMING_SOON", Menu4_Judul: "Dokumentasi Liga & Festival Asrama", Menu4_Sub: "Arsip kegiatan perlombaan antarlorong", Menu4_Link: "COMING_SOON" }
+        { Kode_Lini: "BPH", Nama_Lini: "Badan Pengurus Harian", Subjudul_Singkat: "Manajemen Utama & Koordinasi Kabinet", Deskripsi_Lini: "Bertanggung jawab atas arah kebijakan strategis, koordinasi lintas lini/biro, administrasi kesekretariatan, serta pengelolaan keuangan organisasi.", Menu1_Judul: "Struktur Kabinet & Tupoksi", Menu1_Sub: "Bagan kepengurusan & pembagian kerja", Menu1_Link: "COMING_SOON", Menu2_Judul: "Google Drive Utama RESONARA", Menu2_Sub: "Arsip dokumen resmi & persuratan", Menu2_Link: "COMING_SOON", Menu3_Judul: "Form Pengajuan Anggaran & Proposal", Menu3_Sub: "Pengajuan dana kegiatan lini/biro", Menu3_Link: "COMING_SOON", Menu4_Judul: "Notulensi & Jadwal Rapat Pleno", Menu4_Sub: "Rekap hasil rapat rutin pengurus", Menu4_Link: "COMING_SOON" }
       ],
-      timeline: [
-        { Bulan_Singkat: "Des", Tanggal_Angka: "3", Nama_Kegiatan: "Dormitory Talk #4", Sasaran: "Insan Asrama (IA)", Lini_Pelaksana: "PSDM - ORMAWA", Status_Pelaksanaan: "Belum Terlaksana" },
-        { Bulan_Singkat: "Des", Tanggal_Angka: "5", Nama_Kegiatan: "Green Dormitory Challenge", Sasaran: "Insan Asrama (IA)", Lini_Pelaksana: "GDA - MSK", Status_Pelaksanaan: "Belum Terlaksana" },
-        { Bulan_Singkat: "Jan", Tanggal_Angka: "24", Nama_Kegiatan: "Festival Kuliner Nusantara", Sasaran: "Insan Asrama (IA)", Lini_Pelaksana: "CLUB", Status_Pelaksanaan: "Belum Terlaksana" },
-        { Bulan_Singkat: "Jan", Tanggal_Angka: "27", Nama_Kegiatan: "Dormtalk #5", Sasaran: "Insan Asrama (IA)", Lini_Pelaksana: "PSDM - ORMAWA", Status_Pelaksanaan: "Belum Terlaksana" }
-      ],
-      berita: [
-        { ID_Berita: "NEWS-01", Tanggal: "22 Nov 2026", Kategori_Lini: "Media Branding", Judul_Berita: "Sentury 2026: Apresiasi Kelulusan & Regenerasi Kepengurusan SR", Ringkasan_Singkat: "Rangkaian acara pelepasan dan apresiasi bagi Senior Resident yang telah menuntaskan masa bakti di Auditorium CCR.", Isi_Berita_Lengkap: "Kegiatan Sentury 2026 bertajuk \"Kita Cerita Nanti\" berlangsung khidmat di Auditorium CCR IPB University.", URL_Foto: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800" }
-      ],
-      survei: [
-        { Kategori_Survei: "Kepuasan Layanan", Label_Indikator: "Kecepatan Respon SR Lorong", Persentase: 92, Keterangan: "Dinilai sangat responsif dalam menangani perizinan harian." }
-      ],
-      kontak: [
-        { Label_Kontak: "Piket Keamanan & Darurat (GDA)", Keterangan_PIC: "Posko Jaga Malam SR", Nomor_WA_atau_Email: "6281200000001", Link_Tujuan: "https://wa.me/6281200000001" }
-      ]
+      timeline: [],
+      berita: [],
+      survei: [],
+      kontak: []
     };
 
     let appState = { ...FALLBACK_DATA };
     let currentTimelineFilter = 'ALL';
 
+    // State Kalender (Default ke bulan & tahun saat ini: November 2026)
+    const todayDate = new Date();
+    let calYear = todayDate.getFullYear();
+    let calMonth = todayDate.getMonth(); // 0 = Jan, 10 = Nov
+
+    const MONTH_NAMES_FULL = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+
+    const SHORT_MONTH_TO_INDEX = {
+      "jan": 0, "feb": 1, "mar": 2, "apr": 3, "mei": 4, "may": 4,
+      "jun": 5, "jul": 6, "agu": 7, "aug": 7, "sep": 8,
+      "okt": 9, "oct": 9, "nov": 10, "des": 11, "dec": 11
+    };
+
     function getActiveApiUrl() {
       return localStorage.getItem('resonara_api_url') || DEFAULT_APPS_SCRIPT_URL;
     }
 
-    // Fetch Data dari Google Apps Script
     async function loadPortalData() {
       const apiUrl = getActiveApiUrl();
       const badge = document.getElementById('sync-badge');
-
-      if (!apiUrl) {
-        renderAll();
-        return;
-      }
 
       try {
         const res = await fetch(apiUrl);
         const json = await res.json();
 
         if (json.status === 'success' && json.data) {
-          if (json.data.lini && json.data.lini.length > 0) appState.lini = json.data.lini;
-          if (json.data.timeline && json.data.timeline.length > 0) appState.timeline = json.data.timeline;
-          if (json.data.berita && json.data.berita.length > 0) appState.berita = json.data.berita;
-          if (json.data.survei && json.data.survei.length > 0) appState.survei = json.data.survei;
-          if (json.data.kontak && json.data.kontak.length > 0) appState.kontak = json.data.kontak;
+          appState.lini = json.data.lini || appState.lini;
+          appState.timeline = json.data.timeline || [];
+          appState.berita = json.data.berita || [];
+          appState.survei = json.data.survei || [];
+          appState.kontak = json.data.kontak || [];
 
           badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300";
           badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Live Google Sheets`;
@@ -334,7 +384,7 @@
           throw new Error(json.message || "Respon tidak valid");
         }
       } catch (err) {
-        console.warn("Gagal memuat dari API, menggunakan fallback:", err);
+        console.warn("Gagal sync API:", err);
         badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-800 border border-rose-300";
         badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span> Gagal Sync (Cek API)`;
       }
@@ -344,7 +394,7 @@
 
     function renderAll() {
       renderLiniGrid();
-      renderTimelineGrid();
+      renderCalendar();
       renderBeritaList();
       renderSurveiList();
       renderKontakList();
@@ -370,60 +420,222 @@
       `).join('');
     }
 
-    // 2. RENDER TIMELINE KEGIATAN
+    // =========================================================================
+    // 2. CALENDAR ENGINE (Tampilan Grid Kalender Bulanan)
+    // =========================================================================
+    function changeMonth(delta) {
+      calMonth += delta;
+      if (calMonth > 11) {
+        calMonth = 0;
+        calYear++;
+      } else if (calMonth < 0) {
+        calMonth = 11;
+        calYear--;
+      }
+      renderCalendar();
+    }
+
+    function goToToday() {
+      const now = new Date();
+      calYear = now.getFullYear();
+      calMonth = now.getMonth();
+      renderCalendar();
+    }
+
     function filterTimeline(sasaran) {
       currentTimelineFilter = sasaran;
       document.querySelectorAll('.tl-filter-btn').forEach(btn => {
-        btn.className = "tl-filter-btn px-2.5 py-1 rounded-md font-medium text-slate-300 hover:text-white";
+        btn.className = "tl-filter-btn px-2.5 py-1 rounded-md font-semibold text-slate-300 hover:text-white";
       });
       const activeId = sasaran === 'ALL' ? 'btn-tl-ALL' : (sasaran.includes('Asrama') ? 'btn-tl-IA' : 'btn-tl-IL');
-      document.getElementById(activeId).className = "tl-filter-btn px-2.5 py-1 rounded-md font-bold bg-purple-600 text-white";
-      renderTimelineGrid();
+      document.getElementById(activeId).className = "tl-filter-btn px-2.5 py-1 rounded-md font-bold bg-amber-400 text-slate-950";
+      renderCalendar();
     }
 
-    function renderTimelineGrid() {
-      const container = document.getElementById('timeline-grid');
-      const filtered = appState.timeline.filter(item => {
-        if (currentTimelineFilter === 'ALL') return true;
-        return String(item.Sasaran || '').toLowerCase().includes(currentTimelineFilter.toLowerCase());
-      });
+    // Parsing tanggal dari sheet (mendukung single date "5" maupun range "24-31")
+    function parseEventDays(row) {
+      const mStr = String(row.Bulan_Singkat || '').trim().toLowerCase().slice(0, 3);
+      const monthIdx = SHORT_MONTH_TO_INDEX[mStr];
+      if (monthIdx === undefined) return { monthIdx: null, year: null, days: [] };
 
-      if (filtered.length === 0) {
-        container.innerHTML = `<p class="col-span-full text-xs text-slate-400 py-6 text-center">Tidak ada jadwal kegiatan untuk filter ini.</p>`;
-        return;
+      // Infer tahun akademik PPAMB 63: Agu-Des = 2026, Jan-Jul = 2027 (atau ambil dari Waktu_Pelaksanaan_Lengkap jika ada)
+      const fullStr = String(row.Waktu_Pelaksanaan_Lengkap || '');
+      const yearMatch = fullStr.match(/20\d{2}/);
+      const inferredYear = yearMatch ? parseInt(yearMatch[0], 10) : (monthIdx >= 7 ? 2026 : 2027);
+
+      const rawDay = String(row.Tanggal_Angka || '').trim();
+      let days = [];
+
+      if (rawDay.includes('-')) {
+        const parts = rawDay.split('-').map(n => parseInt(n.trim(), 10));
+        if (!isNaN(parts[0]) && !isNaN(parts[1])) {
+          // Jika lintas bulan (misal 28-6), batasi di bulan mulai sampai tgl 31
+          const endDay = parts[1] >= parts[0] ? parts[1] : 31;
+          for (let d = parts[0]; d <= endDay; d++) days.push(d);
+        }
+      } else {
+        const single = parseInt(rawDay, 10);
+        if (!isNaN(single)) days.push(single);
       }
 
-      container.innerHTML = filtered.map(item => {
-        const status = String(item.Status_Pelaksanaan || '');
-        const isDone = status.toLowerCase() === 'terlaksana';
-        const dotColor = isDone ? 'bg-emerald-500' : (status.toLowerCase() === 'progres' ? 'bg-amber-500' : 'bg-purple-500');
-        
-        return `
-          <div class="bg-white text-slate-900 rounded-xl p-2.5 shadow-sm border border-slate-200 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between text-[10px] font-bold text-purple-700 uppercase">
-                <span>${item.Bulan_Singkat || '-'}</span>
-                <span class="w-2 h-2 rounded-full ${dotColor}" title="${status}"></span>
-              </div>
-              <div class="text-base sm:text-lg font-extrabold text-slate-900 leading-none my-1">
-                ${item.Tanggal_Angka || '-'}
-              </div>
-              <p class="text-[11px] font-bold text-slate-800 leading-tight line-clamp-2" title="${item.Nama_Kegiatan}">
-                ${item.Nama_Kegiatan}
-              </p>
+      return { monthIdx, year: inferredYear, days };
+    }
+
+    function renderCalendar() {
+      document.getElementById('cal-month-title').textContent = `${MONTH_NAMES_FULL[calMonth]} ${calYear}`;
+
+      const firstDayOfWeek = new Date(calYear, calMonth, 1).getDay(); // 0 = Sun
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const prevMonthDays = new Date(calYear, calMonth, 0).getDate();
+
+      // Filter kegiatan sesuai tombol IA/IL
+      const filteredEvents = appState.timeline
+        .map((ev, originalIdx) => ({ ...ev, _idx: originalIdx }))
+        .filter(ev => {
+          if (currentTimelineFilter === 'ALL') return true;
+          return String(ev.Sasaran || '').toLowerCase().includes(currentTimelineFilter.toLowerCase());
+        });
+
+      // Kelompokkan kegiatan ke masing-masing tanggal di bulan aktif
+      const eventsByDay = {};
+      const tentativeEvents = [];
+
+      filteredEvents.forEach(ev => {
+        const parsed = parseEventDays(ev);
+        if (parsed.monthIdx === null) {
+          tentativeEvents.push(ev);
+        } else if (parsed.monthIdx === calMonth && parsed.year === calYear) {
+          parsed.days.forEach(d => {
+            if (!eventsByDay[d]) eventsByDay[d] = [];
+            eventsByDay[d].push(ev);
+          });
+        }
+      });
+
+      const grid = document.getElementById('calendar-days-grid');
+      let cellsHtml = '';
+
+      // Total sel = 35 atau 42 kotak
+      const totalCells = (firstDayOfWeek + daysInMonth) > 35 ? 42 : 35;
+
+      for (let i = 0; i < totalCells; i++) {
+        let dayNum;
+        let isCurrentMonth = true;
+
+        if (i < firstDayOfWeek) {
+          dayNum = prevMonthDays - (firstDayOfWeek - 1 - i);
+          isCurrentMonth = false;
+        } else if (i >= firstDayOfWeek + daysInMonth) {
+          dayNum = i - (firstDayOfWeek + daysInMonth) + 1;
+          isCurrentMonth = false;
+        } else {
+          dayNum = i - firstDayOfWeek + 1;
+        }
+
+        const isToday = isCurrentMonth &&
+          dayNum === todayDate.getDate() &&
+          calMonth === todayDate.getMonth() &&
+          calYear === todayDate.getFullYear();
+
+        const dayEvents = isCurrentMonth ? (eventsByDay[dayNum] || []) : [];
+
+        const cellBg = !isCurrentMonth
+          ? 'bg-slate-950/90 text-slate-600'
+          : (isToday ? 'bg-amber-500/15 ring-1 ring-inset ring-amber-400/60' : 'bg-slate-900/70 hover:bg-slate-800/70');
+
+        const dateBadge = isToday
+          ? `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[11px]">${dayNum}</span>`
+          : `<span class="text-[11px] font-bold ${isCurrentMonth ? 'text-slate-300' : 'text-slate-600'}">${dayNum}</span>`;
+
+        const eventChips = dayEvents.map(ev => {
+          const isIL = String(ev.Sasaran || '').toLowerCase().includes('legian');
+          const chipStyle = isIL
+            ? 'bg-amber-500/90 hover:bg-amber-400 text-slate-950 font-bold'
+            : 'bg-purple-600/90 hover:bg-purple-500 text-white font-semibold';
+          return `
+            <button onclick="openEventModal(${ev._idx})" title="${ev.Nama_Kegiatan} (${ev.Sasaran})"
+              class="w-full text-left px-1.5 py-0.5 rounded text-[10px] leading-tight truncate block transition ${chipStyle}">
+              ${ev.Nama_Kegiatan}
+            </button>
+          `;
+        }).join('');
+
+        cellsHtml += `
+          <div class="min-h-[76px] sm:min-h-[84px] p-1.5 flex flex-col justify-between transition ${cellBg}">
+            <div class="flex justify-end mb-1">
+              ${dateBadge}
             </div>
-            <div class="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between text-[9px] text-slate-500 font-semibold">
-              <span class="truncate max-w-[75%]">${item.Lini_Pelaksana || 'SR'}</span>
-              <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">${String(item.Sasaran || '').includes('Legian') ? 'IL' : 'IA'}</span>
+            <div class="space-y-1 max-h-[54px] overflow-y-auto cal-scroll">
+              ${eventChips}
             </div>
           </div>
         `;
-      }).join('');
+      }
+
+      grid.innerHTML = cellsHtml;
+
+      // Tampilkan agenda tentatif di bawah kalender jika ada
+      const tentatifBar = document.getElementById('tentatif-bar');
+      const tentatifList = document.getElementById('tentatif-list');
+      if (tentativeEvents.length > 0) {
+        tentatifBar.classList.remove('hidden');
+        tentatifBar.classList.add('flex');
+        tentatifList.innerHTML = tentativeEvents.map(ev => `
+          <button onclick="openEventModal(${ev._idx})" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-purple-600 text-slate-200 hover:text-white text-[10px] font-semibold transition">
+            ${ev.Nama_Kegiatan}
+          </button>
+        `).join('');
+      } else {
+        tentatifBar.classList.add('hidden');
+      }
+    }
+
+    // POPUP DETAIL KEGIATAN KALENDER
+    function openEventModal(idx) {
+      const ev = appState.timeline[idx];
+      if (!ev) return;
+
+      const isIL = String(ev.Sasaran || '').toLowerCase().includes('legian');
+      const badgeSasaran = document.getElementById('ev-badge-sasaran');
+      badgeSasaran.textContent = ev.Sasaran || 'Umum';
+      badgeSasaran.className = isIL
+        ? "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-400 text-slate-950"
+        : "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-600 text-white";
+
+      document.getElementById('ev-badge-status').textContent = ev.Status_Pelaksanaan || 'Terjadwal';
+      document.getElementById('ev-title').textContent = ev.Nama_Kegiatan || '-';
+      
+      const temaEl = document.getElementById('ev-tema');
+      if (ev.Tema_Kegiatan && ev.Tema_Kegiatan !== '-') {
+        temaEl.textContent = `Tema: "${ev.Tema_Kegiatan}"`;
+        temaEl.classList.remove('hidden');
+      } else {
+        temaEl.classList.add('hidden');
+      }
+
+      document.getElementById('ev-waktu').textContent = ev.Waktu_Pelaksanaan_Lengkap || `${ev.Tanggal_Angka} ${ev.Bulan_Singkat}`;
+      document.getElementById('ev-lini').textContent = ev.Lini_Pelaksana || 'Senior Resident';
+      document.getElementById('ev-lh').textContent = `${ev.Learning_Hours || 0} Jam`;
+      document.getElementById('ev-desc').textContent = ev.Deskripsi_Kegiatan || 'Tidak ada deskripsi tambahan.';
+
+      const modal = document.getElementById('event-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEventModal() {
+      const modal = document.getElementById('event-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     // 3. RENDER BERITA KEGIATAN
     function renderBeritaList() {
       const container = document.getElementById('berita-list');
+      if (!appState.berita || appState.berita.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500">Belum ada berita kegiatan yang dipublikasikan.</p>`;
+        return;
+      }
       container.innerHTML = appState.berita.map((b, idx) => `
         <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
           <img src="${b.URL_Foto || 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800'}" alt="${b.Judul_Berita}" class="w-full h-40 object-cover bg-slate-200">
@@ -597,7 +809,6 @@
       loadPortalData();
     }
 
-    // Jalankan saat halaman selesai dimuat
     document.addEventListener('DOMContentLoaded', loadPortalData);
   </script>
 </body>
