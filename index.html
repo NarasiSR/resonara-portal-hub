@@ -343,10 +343,9 @@
     let appState = { ...FALLBACK_DATA };
     let currentTimelineFilter = 'ALL';
 
-    // State Kalender (Default ke bulan & tahun saat ini: November 2026)
     const todayDate = new Date();
     let calYear = todayDate.getFullYear();
-    let calMonth = todayDate.getMonth(); // 0 = Jan, 10 = Nov
+    let calMonth = todayDate.getMonth();
 
     const MONTH_NAMES_FULL = [
       "January", "February", "March", "April", "May", "June",
@@ -420,9 +419,7 @@
       `).join('');
     }
 
-    // =========================================================================
-    // 2. CALENDAR ENGINE (Tampilan Grid Kalender Bulanan)
-    // =========================================================================
+    // 2. CALENDAR ENGINE
     function changeMonth(delta) {
       calMonth += delta;
       if (calMonth > 11) {
@@ -452,13 +449,11 @@
       renderCalendar();
     }
 
-    // Parsing tanggal dari sheet (mendukung single date "5" maupun range "24-31")
     function parseEventDays(row) {
       const mStr = String(row.Bulan_Singkat || '').trim().toLowerCase().slice(0, 3);
       const monthIdx = SHORT_MONTH_TO_INDEX[mStr];
       if (monthIdx === undefined) return { monthIdx: null, year: null, days: [] };
 
-      // Infer tahun akademik PPAMB 63: Agu-Des = 2026, Jan-Jul = 2027 (atau ambil dari Waktu_Pelaksanaan_Lengkap jika ada)
       const fullStr = String(row.Waktu_Pelaksanaan_Lengkap || '');
       const yearMatch = fullStr.match(/20\d{2}/);
       const inferredYear = yearMatch ? parseInt(yearMatch[0], 10) : (monthIdx >= 7 ? 2026 : 2027);
@@ -469,7 +464,6 @@
       if (rawDay.includes('-')) {
         const parts = rawDay.split('-').map(n => parseInt(n.trim(), 10));
         if (!isNaN(parts[0]) && !isNaN(parts[1])) {
-          // Jika lintas bulan (misal 28-6), batasi di bulan mulai sampai tgl 31
           const endDay = parts[1] >= parts[0] ? parts[1] : 31;
           for (let d = parts[0]; d <= endDay; d++) days.push(d);
         }
@@ -484,11 +478,10 @@
     function renderCalendar() {
       document.getElementById('cal-month-title').textContent = `${MONTH_NAMES_FULL[calMonth]} ${calYear}`;
 
-      const firstDayOfWeek = new Date(calYear, calMonth, 1).getDay(); // 0 = Sun
+      const firstDayOfWeek = new Date(calYear, calMonth, 1).getDay();
       const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
       const prevMonthDays = new Date(calYear, calMonth, 0).getDate();
 
-      // Filter kegiatan sesuai tombol IA/IL
       const filteredEvents = appState.timeline
         .map((ev, originalIdx) => ({ ...ev, _idx: originalIdx }))
         .filter(ev => {
@@ -496,7 +489,6 @@
           return String(ev.Sasaran || '').toLowerCase().includes(currentTimelineFilter.toLowerCase());
         });
 
-      // Kelompokkan kegiatan ke masing-masing tanggal di bulan aktif
       const eventsByDay = {};
       const tentativeEvents = [];
 
@@ -514,8 +506,6 @@
 
       const grid = document.getElementById('calendar-days-grid');
       let cellsHtml = '';
-
-      // Total sel = 35 atau 42 kotak
       const totalCells = (firstDayOfWeek + daysInMonth) > 35 ? 42 : 35;
 
       for (let i = 0; i < totalCells; i++) {
@@ -574,7 +564,6 @@
 
       grid.innerHTML = cellsHtml;
 
-      // Tampilkan agenda tentatif di bawah kalender jika ada
       const tentatifBar = document.getElementById('tentatif-bar');
       const tentatifList = document.getElementById('tentatif-list');
       if (tentativeEvents.length > 0) {
@@ -590,7 +579,6 @@
       }
     }
 
-    // POPUP DETAIL KEGIATAN KALENDER
     function openEventModal(idx) {
       const ev = appState.timeline[idx];
       if (!ev) return;
@@ -629,6 +617,19 @@
       modal.classList.remove('flex');
     }
 
+    // KONVERTER OTOMATIS LINK GOOGLE DRIVE KE DIRECT IMAGE URL
+    function formatDriveImageUrl(url) {
+      const fallbackImg = 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800';
+      if (!url) return fallbackImg;
+      const str = String(url).trim();
+      if (!str || str === '-') return fallbackImg;
+      const driveMatch = str.match(/(?:\/d\/|id=)([a-zA-Z0-9_-]{25,})/);
+      if (driveMatch && (str.includes('drive.google.com') || str.includes('docs.google.com'))) {
+        return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
+      }
+      return str;
+    }
+
     // 3. RENDER BERITA KEGIATAN
     function renderBeritaList() {
       const container = document.getElementById('berita-list');
@@ -638,7 +639,7 @@
       }
       container.innerHTML = appState.berita.map((b, idx) => `
         <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
-          <img src="${b.URL_Foto || 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800'}" alt="${b.Judul_Berita}" class="w-full h-40 object-cover bg-slate-200">
+          <img src="${formatDriveImageUrl(b.URL_Foto)}" onerror="this.src='https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800'" alt="${b.Judul_Berita}" class="w-full h-40 object-cover bg-slate-200">
           <div class="p-4 flex-grow flex flex-col justify-between">
             <div>
               <div class="flex items-center gap-2 text-[11px] text-slate-500 font-semibold mb-1">
@@ -764,7 +765,7 @@
     function openBeritaModal(idx) {
       const b = appState.berita[idx];
       if (!b) return;
-      document.getElementById('bmodal-img').src = b.URL_Foto || '';
+      document.getElementById('bmodal-img').src = formatDriveImageUrl(b.URL_Foto);
       document.getElementById('bmodal-cat').textContent = b.Kategori_Lini || '';
       document.getElementById('bmodal-date').textContent = b.Tanggal || '';
       document.getElementById('bmodal-title').textContent = b.Judul_Berita || '';
