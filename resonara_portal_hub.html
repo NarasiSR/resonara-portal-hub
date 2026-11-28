@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESONARA Portal Hub — Integrated Senior Resident Digital Ecosystem</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        res: {
+                            navy: '#0B132B',
+                            card: '#131B36',
+                            purpleDark: '#1A132F',
+                            purpleCard: '#241B40',
+                            purpleBorder: '#6D28D9',
+                            gold: '#EAB308',
+                            amber: '#F59E0B',
+                            surface: '#EEF2F6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        h1, h2, h3, h4, .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        /* Custom Scrollbar untuk Timeline & Modal */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.08); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb { background: #64748b; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        .timeline-scroll::-webkit-scrollbar-track { background: #0B132B; }
+        .timeline-scroll::-webkit-scrollbar-thumb { background: #4C1D95; }
+
+        /* Efek Glow Kartu Lini sesuai Mockup */
+        .lini-btn {
+            background: linear-gradient(145deg, #161F3D 0%, #0E152B 100%);
+            border: 1.5px solid rgba(234, 179, 8, 0.35);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .lini-btn:hover {
+            border-color: #A855F7;
+            box-shadow: 0 0 22px rgba(168, 85, 247, 0.45), inset 0 0 12px rgba(168, 85, 247, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Animasi Modal */
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate { animation: modalPop 0.2s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-res-surface text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-purple-600 selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- 1. TOP HEADER & NAVIGASI PILL (SESUAI SKETSA & MOCKUP)                -->
+    <!-- ===================================================================== -->
+    <header class="pt-6 pb-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            
+            <!-- Kiri: Logo Kabinet + Nama Kabinet + Tagline -->
+            <div class="flex items-center gap-4">
+                <!-- Logo Perisai RESONARA -->
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-res-navy border-2 border-res-gold shadow-lg flex flex-col items-center justify-center shrink-0 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-b from-amber-400/15 to-transparent"></div>
+                    <i data-lucide="shield" class="w-8 h-8 sm:w-9 sm:h-9 text-res-gold fill-amber-400/20"></i>
+                    <span class="text-[8px] sm:text-[9px] font-extrabold tracking-widest text-white mt-0.5">RESONARA</span>
+                </div>
+                
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-res-navy tracking-tight leading-none">
+                            RESONARA Portal Hub
+                        </h1>
+                        <!-- Status Koneksi Google Sheets -->
+                        <span id="sync-badge" onclick="openApiModal()" title="Klik untuk atur URL Google Apps Script" class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200 transition-colors">
+                            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+                            <span id="sync-text">Mode Lokal (Klik Hubungkan API)</span>
+                        </span>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-600 font-medium mt-1">
+                        Integrated Senior Resident Digital Ecosystem
+                    </p>
+                </div>
+            </div>
+
+            <!-- Kanan: Tombol Pill Navigasi (Beranda, BERITA, Susunan Kabinet, Login / API) -->
+            <nav class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                <a href="#beranda" class="px-5 py-2.5 rounded-full bg-res-navy text-white hover:bg-slate-800 border border-amber-400/50 text-xs sm:text-sm font-bold shadow-sm transition-all">
+                    Beranda
+                </a>
+                <a href="#berita-section" class="px-5 py-2.5 rounded-full bg-res-navy text-white hover:bg-slate-800 border border-amber-400/40 text-xs sm:text-sm font-bold shadow-sm transition-all">
+                    BERITA
+                </a>
+                <button onclick="openKabinetModal()" class="px-5 py-2.5 rounded-full bg-res-navy text-white hover:bg-slate-800 border border-amber-400/40 text-xs sm:text-sm font-bold shadow-sm transition-all">
+                    Susunan Kabinet
+                </button>
+                <button onclick="openApiModal()" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-res-navy text-amber-300 hover:bg-purple-950 border border-purple-400/60 text-xs sm:text-sm font-bold shadow-sm transition-all">
+                    <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+                    <span>API / Login</span>
+                </button>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HERO WORKSPACE SPLIT 2 KOLOM: 9 LINI (KIRI) & TIMELINE (KANAN)     -->
+    <!-- ===================================================================== -->
+    <main id="beranda" class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-4 space-y-12">
+        
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+            
+            <!-- KOLOM KIRI (6 Kolom): GRID 3x3 — 9 LINI KABINET -->
+            <div class="lg:col-span-6 flex flex-col justify-between">
+                <div class="mb-3 flex items-center justify-between">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-res-navy flex items-center gap-1.5">
+                        <i data-lucide="grid" class="w-4 h-4 text-purple-600"></i>
+                        <span>Direktori Lini & Biro Kabinet (Klik untuk Detail)</span>
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500">9 Lini Terintegrasi</span>
+                </div>
+
+                <!-- Grid 3x3 Kartu Gelap -->
+                <div id="lini-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 flex-grow">
+                    <!-- Di-render otomatis oleh JavaScript -->
+                </div>
+            </div>
+
+            <!-- KOLOM KANAN (6 Kolom): KOTAK "TIMELINE KEGIATAN" BERBINGKAI UNGU -->
+            <div class="lg:col-span-6 bg-res-navy rounded-3xl p-5 sm:p-6 border-2 border-purple-500 shadow-xl flex flex-col justify-between">
+                <div>
+                    <!-- Header Timeline & Filter -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-wide uppercase text-center sm:text-left">
+                                TIMELINE KEGIATAN
+                            </h2>
+                            <p id="timeline-counter" class="text-[11px] text-slate-300 mt-0.5 text-center sm:text-left">
+                                Menampilkan agenda PPAMB 63 & Program Kerja SR
+                            </p>
+                        </div>
+
+                        <!-- Filter Sasaran (Semua / IA / IL) & Bulan -->
+                        <div class="flex items-center justify-center sm:justify-end gap-2">
+                            <select id="filter-sasaran" onchange="renderTimeline()" class="bg-slate-900 text-white border border-purple-400/40 rounded-xl px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:border-amber-400">
+                                <option value="ALL">Semua Sasaran</option>
+                                <option value="Insan Asrama">Insan Asrama (IA)</option>
+                                <option value="Insan Legian">Insan Legian (IL)</option>
+                            </select>
+
+                            <select id="filter-bulan" onchange="renderTimeline()" class="bg-slate-900 text-white border border-purple-400/40 rounded-xl px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:border-amber-400">
+                                <option value="ALL">Semua Bulan</option>
+                                <option value="Agu">Agustus</option>
+                                <option value="Sep">September</option>
+                                <option value="Okt">Oktober</option>
+                                <option value="Nov">November</option>
+                                <option value="Des">Desember</option>
+                                <option value="Jan">Januari</option>
+                                <option value="Feb">Februari</option>
+                                <option value="Mar">Maret</option>
+                                <option value="Apr">April</option>
+                                <option value="Mei">Mei</option>
+                                <option value="Jun">Juni</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Grid Kartu Tanggal Putih di Dalam Wadah Gelap (Persis Mockup) -->
+                    <div id="timeline-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 max-h-[340px] overflow-y-auto pr-1 timeline-scroll">
+                        <!-- Di-render otomatis oleh JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Legend Status di Bawah Timeline -->
+                <div class="pt-3 mt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+                    <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Terlaksana</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Progres</span>
+                        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-purple-400"></span> Terjadwal</span>
+                    </div>
+                    <span class="text-slate-400 italic">Klik kartu jadwal untuk detail</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. SECTION BERITA KEGIATAN & HASIL SURVEI (APPROVED ONLY)         -->
+        <!-- ================================================================= -->
+        <section id="berita-section" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-2">
+            
+            <!-- Kolom Kiri (7 Kolom): BERITA KEGIATAN YANG DILAKUKAN -->
+            <div class="lg:col-span-7 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg sm:text-xl font-extrabold text-res-navy uppercase tracking-wide">
+                        BERITA KEGIATAN YANG DILAKUKAN
+                    </h2>
+                    <span class="text-xs font-bold text-purple-700 bg-purple-100 px-3 py-1 rounded-full">Publikasi SR</span>
+                </div>
+
+                <div id="berita-list" class="space-y-4">
+                    <!-- Di-render otomatis oleh JavaScript -->
+                </div>
+            </div>
+
+            <!-- Kolom Kanan (5 Kolom): INFO & HASIL SURVEI TERVERIFIKASI -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
+                <div class="border-b border-slate-100 pb-4">
+                    <div class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-purple-700 mb-1">
+                        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                        <span>Riset & Evaluasi BARISTA</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-res-navy">Hasil Survei Layanan & Program</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Menampilkan indikator survei yang telah berstatus <strong>Approved</strong>.</p>
+                </div>
+
+                <div id="survei-list" class="space-y-4">
+                    <!-- Di-render otomatis oleh JavaScript -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 4. FOOTER "INFORMASI KONTAK" (GELAP DI BAGIAN PALING BAWAH)           -->
+    <!-- ===================================================================== -->
+    <footer class="bg-res-navy text-white mt-14 border-t-4 border-res-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="text-center mb-6">
+                <h2 class="text-lg sm:text-xl font-extrabold tracking-wider uppercase text-white">INFORMASI KONTAK</h2>
+                <p class="text-xs text-slate-300 mt-1">Hubungi narahubung resmi sesuai kebutuhan layanan asrama</p>
+            </div>
+
+            <!-- Grid Kontak Dinamis dari Tab 5_Informasi_Kontak -->
+            <div id="kontak-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-8">
+                <!-- Di-render otomatis oleh JavaScript -->
+            </div>
+
+            <!-- Quick Links & Copyright sesuai Mockup -->
+            <div class="pt-6 border-t border-white/10 flex flex-col items-center justify-center gap-3 text-center">
+                <div class="flex flex-wrap justify-center gap-4 sm:gap-6 text-xs font-semibold text-slate-300">
+                    <a href="#beranda" class="hover:text-amber-400 transition-colors">Beranda</a>
+                    <a href="#berita-section" class="hover:text-amber-400 transition-colors">Berita Kegiatan</a>
+                    <button onclick="openKabinetModal()" class="hover:text-amber-400 transition-colors">Susunan Kabinet</button>
+                    <button onclick="openApiModal()" class="hover:text-amber-400 transition-colors">Sinkronisasi Spreadsheet</button>
+                </div>
+                <p class="text-xs text-slate-400">
+                    &copy; 2026 RESONARA Portal Hub — All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: POPUP LINI UNGU GELAP (PERSIS GAMBAR MOCKUP PENGGUNA)        -->
+    <!-- ===================================================================== -->
+    <div id="lini-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-[#1B1332] text-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-purple-500/50 modal-animate">
+            
+            <!-- Header Popup Lini -->
+            <div class="p-6 pb-4 flex items-start justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div id="modal-lini-icon" class="w-12 h-12 rounded-2xl bg-purple-600/30 border border-purple-400/40 text-amber-300 flex items-center justify-center shrink-0">
+                        <i data-lucide="crown" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 id="modal-lini-title" class="text-lg sm:text-xl font-extrabold text-white leading-tight">
+                            BPH (Badan Pengurus Harian)
+                        </h3>
+                        <p id="modal-lini-sub" class="text-xs text-purple-200/80 mt-0.5">
+                            Manajemen Utama & Koordinasi Kabinet
+                        </p>
+                    </div>
+                </div>
+                <button onclick="closeModal('lini-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition-colors shrink-0">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Kotak Deskripsi Lini -->
+            <div class="px-6 pb-4">
+                <div class="p-3.5 rounded-2xl bg-[#251B42] border border-purple-400/20 text-xs text-slate-200 leading-relaxed">
+                    <p id="modal-lini-desc">Deskripsi lini akan tampil di sini.</p>
+                </div>
+            </div>
+
+            <!-- Daftar 4 Menu / Kebutuhan Lini -->
+            <div id="modal-lini-menus" class="px-6 space-y-2.5 max-h-[48vh] overflow-y-auto">
+                <!-- Di-render via JS -->
+            </div>
+
+            <!-- Tombol "← Kembali ke Menu Utama" di Bagian Bawah -->
+            <div class="p-6 pt-4">
+                <button onclick="closeModal('lini-modal')" class="w-full py-3 rounded-2xl bg-[#251B42] hover:bg-purple-800/60 border border-purple-400/30 text-xs font-bold text-purple-100 flex items-center justify-center gap-2 transition-all">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Kembali ke Menu Utama</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: DETAIL AGENDA TIMELINE KEGIATAN                              -->
+    <!-- ===================================================================== -->
+    <div id="timeline-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 modal-animate">
+            <div class="bg-res-navy text-white p-5 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span id="tm-date-badge" class="bg-res-gold text-res-navy font-extrabold text-xs px-3 py-1 rounded-lg">Des 25</span>
+                    <span id="tm-sasaran-badge" class="bg-purple-600/40 border border-purple-400/40 text-purple-200 text-xs font-semibold px-2.5 py-1 rounded-lg">Insan Asrama</span>
+                </div>
+                <button onclick="closeModal('timeline-modal')" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <span id="tm-lini" class="text-[11px] font-extrabold uppercase tracking-wider text-purple-700">Lini Pelaksana</span>
+                    <h3 id="tm-title" class="text-lg font-extrabold text-res-navy mt-0.5 leading-snug">Judul Kegiatan</h3>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-slate-400 block">Status Pelaksanaan</span>
+                        <span id="tm-status" class="font-bold text-res-navy mt-0.5 block">-</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <span class="text-slate-400 block">Learning Hours</span>
+                        <span id="tm-lh" class="font-bold text-res-navy mt-0.5 block">-</span>
+                    </div>
+                </div>
+                <div class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                    <strong class="text-res-navy block mb-1">Deskripsi & Waktu Pelaksanaan:</strong>
+                    <p id="tm-desc">-</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: BACA BERITA LENGKAP                                          -->
+    <!-- ===================================================================== -->
+    <div id="news-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 modal-animate">
+            <div class="relative h-52 bg-res-navy">
+                <img id="nm-img" src="" alt="Berita" class="w-full h-full object-cover opacity-85">
+                <button onclick="closeModal('news-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-950/70 text-white flex items-center justify-center hover:bg-slate-950">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <span id="nm-badge" class="absolute bottom-4 left-6 bg-res-gold text-res-navy text-xs font-extrabold px-3 py-1 rounded-lg">Kategori</span>
+            </div>
+            <div class="p-6 sm:p-8 max-h-[60vh] overflow-y-auto space-y-3">
+                <p id="nm-date" class="text-xs text-slate-400">Tanggal</p>
+                <h3 id="nm-title" class="text-xl font-extrabold text-res-navy leading-snug">Judul Berita</h3>
+                <p id="nm-body" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">Isi berita</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 4: PENGATURAN API GOOGLE APPS SCRIPT & LOGIN                    -->
+    <!-- ===================================================================== -->
+    <div id="api-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 modal-animate space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">
+                        <i data-lucide="database" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-res-navy text-base">Koneksi Google Sheets API</h3>
+                        <p class="text-xs text-slate-500">Hubungkan dengan Web App URL Google Apps Script</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('api-modal')" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <p class="text-slate-600 leading-relaxed">
+                    Tempelkan <strong>Web App URL</strong> (akhiran <code class="bg-slate-100 px-1.5 py-0.5 rounded text-purple-700">/exec</code>) dari Google Sheets <code class="bg-slate-100 px-1.5 py-0.5 rounded">DB_RESONARA_PORTAL_HUB-v2</code> agar seluruh lini, timeline, berita, dan survei tersinkronisasi otomatis.
+                </p>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Google Apps Script Web App URL:</label>
+                    <input type="url" id="api-url-input" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-purple-600">
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between gap-2 pt-2">
+                <button onclick="resetApiUrl()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50">
+                    Putuskan / Pakai Data Lokal
+                </button>
+                <div class="flex gap-2">
+                    <button onclick="closeModal('api-modal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">Batal</button>
+                    <button onclick="saveAndSyncApi()" class="inline-flex items-center gap-1.5 bg-res-navy hover:bg-purple-900 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <span>Simpan & Sinkronkan</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 5: SUSUNAN KABINET RINGKAS                                      -->
+    <!-- ===================================================================== -->
+    <div id="kabinet-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-[#1B1332] text-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-purple-500/40 modal-animate">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                <div>
+                    <h3 class="text-lg font-extrabold text-amber-300">Susunan Kabinet RESONARA</h3>
+                    <p class="text-xs text-slate-300">Struktur 9 Lini & Biro Kepengurusan Senior Resident</p>
+                </div>
+                <button onclick="closeModal('kabinet-modal')" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div id="kabinet-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 py-4 max-h-[60vh] overflow-y-auto">
+                <!-- Di-render via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-res-navy text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl border border-amber-400/40">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400"></i>
+        <span id="toast-msg">Notifikasi</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: SINKRONISASI GOOGLE SHEETS & INTERAKSI UI                 -->
+    <!-- ===================================================================== -->
+    <script>
+        // URL Google Apps Script (Otomatis baca dari localStorage, atau bisa langsung isi default di sini)
+        const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAi1VKeGQKHFoeVgmi_8JHaruHDkXW1rcuDss25G2rBnaCQqGTDqW8p3AqQtBiM8u3/exec"; 
+        let APPS_SCRIPT_URL = localStorage.getItem('resonara_api_url') || DEFAULT_APPS_SCRIPT_URL;
+
+        // =====================================================================
+        // FALLBACK DATA (SESUAI DB_RESONARA_PORTAL_HUB-v2)
+        // =====================================================================
+        let appData = {
+            lini: [
+                {
+                    ID_Lini: "LINI-01", Kode_Lini: "BPH", Nama_Lini: "Badan Pengurus Harian",
+                    Subjudul_Popup: "Manajemen Utama & Koordinasi Kabinet",
+                    Deskripsi_Lini: "Bertanggung jawab atas arah kebijakan strategis, koordinasi lintas lini/biro, administrasi kesekretariatan, serta pengelolaan keuangan organisasi.",
+                    Menu1_Judul: "Struktur Kabinet & Tupoksi", Menu1_Sub: "Bagan kepengurusan & pembagian kerja", Menu1_Link: "COMING_SOON",
+                    Menu2_Judul: "Google Drive Utama RESONARA", Menu2_Sub: "Arsip dokumen resmi & persuratan", Menu2_Link: "COMING_SOON",
+                    Menu3_Judul: "Form Pengajuan Anggaran & Proposal", Menu3_Sub: "Pengajuan dana kegiatan lini/biro", Menu3_Link: "COMING_SOON",
+                    Menu4_Judul: "Notulensi & Jadwal Rapat Pleno", Menu4_Sub: "Rekap hasil rapat rutin pengurus", Menu4_Link: "COMING_SOON",
+                    Icon: "crown"
+                },
+                {
+                    ID_Lini: "LINI-02", Kode_Lini: "MP", Nama_Lini: "Manajemen Program",
+                    Subjudul_Popup: "Perencanaan & Monitoring Program Kerja",
+                    Deskripsi_Lini: "Mengawal perencanaan, standarisasi SOP kegiatan, kalender program kerja, serta evaluasi pelaksanaan seluruh program pembinaan asrama.",
+                    Menu1_Judul: "Master Timeline Program Kerja", Menu1_Sub: "Jadwal kegiatan semester ganjil & genap", Menu1_Link: "COMING_SOON",
+                    Menu2_Judul: "Template Proposal & LPJ Kegiatan", Menu2_Sub: "Format standar administrasi acara", Menu2_Link: "COMING_SOON",
+                    Menu3_Judul: "Form Pengajuan Perizinan Acara", Menu3_Sub: "Permohonan izin keramaian & tempat", Menu3_Link: "COMING_SOON",
+                    Menu4_Judul: "Dashboard Monitoring Proker", Menu4_Sub: "Status capaian indikator tiap lini", Menu4_Link: "COMING_SOON",
+                    Icon: "kanban"
+                },
+                {
+                    ID_Lini: "LINI-03", Kode_Lini: "MB", Nama_Lini: "Media Branding",
+                    Subjudul_Popup: "Publikasi, Desain & Citra Kabinet",
+                    Deskripsi_Lini: "Mengelola identitas visual, publikasi informasi kegiatan melalui media sosial, dokumentasi acara, serta penyebaran informasi resmi asrama.",
+                    Menu1_Judul: "Brand Guidelines & Logo RESONARA", Menu1_Sub: "Palet warna, font & aset grafis resmi", Menu1_Link: "COMING_SOON",
+                    Menu2_Judul: "Form Request Desain & Publikasi", Menu2_Sub: "Pengajuan poster & liputan H-3 acara", Menu2_Link: "COMING_SOON",
+                    Menu3_Judul: "Bank Dokumentasi Kegiatan", Menu3_Sub: "Arsip foto & video kegiatan kabinet", Menu3_Link: "COMING_SOON",
+                    Menu4_Judul: "Instagram & Kanal Resmi SR", Menu4_Sub: "Akses tautan media sosial kabinet", Menu4_Link: "COMING_SOON",
+                    Icon: "megaphone"
+                },
+                {
+                    ID_Lini: "LINI-04", Kode_Lini: "GDA", Nama_Lini: "Gugus Disiplin Asrama",
+                    Subjudul_Popup: "Ketertiban, Piket & Keamanan Lingkungan",
+                    Deskripsi_Lini: "Menjaga ketertiban tata tertib asrama, mengkoordinasikan jadwal piket malam SR, perizinan keluar/pulang, serta penanganan laporan keamanan.",
+                    Menu1_Judul: "Form Izin Bermalam & Pulang", Menu1_Sub: "Wajib diisi maksimal H-1 keberangkatan", Menu1_Link: "COMING_SOON",
+                    Menu2_Judul: "Jadwal Piket Harian Senior Resident", Menu2_Sub: "Daftar petugas jaga malam per gedung", Menu2_Link: "COMING_SOON",
+                    Menu3_Judul: "Form Laporan Kehilangan & Keamanan", Menu3_Sub: "Pelaporan barang hilang / gangguan", Menu3_Link: "COMING_SOON",
+                    Menu4_Judul: "Buku Tata Tertib & Sanksi Asrama", Menu4_Sub: "Pedoman aturan tinggal penghuni IA/IL", Menu4_Link: "COMING_SOON",
+                    Icon: "shield-check"
+                },
+                {
+                    ID_Lini: "LINI-05", Kode_Lini: "PSDM", Nama_Lini: "Pengembangan Sumberdaya Mahasiswa",
+                    Subjudul_Popup: "Kapasitas Akademik & Karakter IA/IL",
+                    Deskripsi_Lini: "Memfasilitasi pengembangan potensi akademik, mentoring belajar bersama, pembekalan karakter, serta penguatan kapasitas internal anggota SR.",
+                    Menu1_Judul: "Pendaftaran Responsi & Tutor Sebaya", Menu1_Sub: "Kelas belajar bareng jelang UTS/UAS", Menu1_Link: "COMING_SOON",
+                    Menu2_Judul: "Bank Soal & Modul Belajar Tingkat 1", Menu2_Sub: "Kumpulan latihan soal mata kuliah dasar", Menu2_Link: "COMING_SOON",
+                    Menu3_Judul: "Materi Pembekalan & Upgrading SR", Menu3_Sub: "Arsip pelatihan internal pengurus", Menu3_Link: "COMING_SOON",
+                    Menu4_Judul: "Info Lomba & Beasiswa Mahasiswa", Menu4_Sub: "Kurasi peluang pengembangan diri", Menu4_Link: "COMING_SOON",
+                    Icon: "graduation-cap"
+                },
+                {
+                    ID_Lini: "LINI-06", Kode_Lini: "BARISTA", Nama_Lini: "Biro Administrasi dan Riset Data",
+                    Subjudul_Popup: "Pusat Data, Arsip & Survei Evaluasi",
+                    Deskripsi_Lini: "Bertindak sebagai Admin Pusat SR Central Hub yang mengelola database penghuni, sistem informasi terpusat, riset survei kepuasan, dan audit berkala.",
+                    Menu1_Judul: "Master Database Penghuni (Terbatas)", Menu1_Sub: "Data pembagian gedung & lorong IA/IL", Menu1_Link: "COMING_SOON",
+                    Menu2_Judul: "Form Survei Aspirasi & Kepuasan", Menu2_Sub: "Kuesioner evaluasi bulanan penghuni", Menu2_Link: "COMING_SOON",
+                    Menu3_Judul: "Laporan Hasil Riset & Survei SR", Menu3_Sub: "Infografis data aspirasi yang disetujui", Menu3_Link: "COMING_SOON",
+                    Menu4_Judul: "Panduan Penggunaan SR Central Hub", Menu4_Sub: "SOP pengelolaan sistem & hak akses", Menu4_Link: "COMING_SOON",
+                    Icon: "database"
+                },
+                {
+                    ID_Lini: "LINI-07", Kode_Lini: "GDA - MSK", Nama_Lini: "Mental Spiritual Kesejahteraan",
+                    Subjudul_Popup: "Konseling Sebaya, Kesehatan & Kerohanian",
+                    Deskripsi_Lini: "Menyediakan layanan pendampingan psikologis (peer counseling), kegiatan pembinaan kerohanian, serta tanggap darurat kesehatan penghuni asrama.",
+                    Menu1_Judul: "Jadwalkan Sesi Curhat / Konseling", Menu1_Sub: "Ruang cerita aman & rahasia (one-on-one)", Menu1_Link: "COMING_SOON",
+                    Menu2_Judul: "Layanan Bantuan Kesehatan & P3K", Menu2_Sub: "Kontak SR kesehatan & rujukan klinik", Menu2_Link: "COMING_SOON",
+                    Menu3_Judul: "Jadwal Kajian & Pembinaan Spiritual", Menu3_Sub: "Agenda kerohanian lintas agama di asrama", Menu3_Link: "COMING_SOON",
+                    Menu4_Judul: "Form Aduan Fasilitas & Kebersihan", Menu4_Sub: "Pelaporan kerusakan kamar & sarana", Menu4_Link: "COMING_SOON",
+                    Icon: "heart-handshake"
+                },
+                {
+                    ID_Lini: "LINI-08", Kode_Lini: "PSDM - ORMAWA", Nama_Lini: "Senior Resident Pendamping Ormawa",
+                    Subjudul_Popup: "Sinergi Kemahasiswaan & Delegasi",
+                    Deskripsi_Lini: "Menjembatani komunikasi dan sinergi program antara penghuni asrama dengan organisasi kemahasiswaan kampus, UKM, maupun kepanitiaan terpusat.",
+                    Menu1_Judul: "Direktori Ormawa & UKM Kampus", Menu1_Sub: "Informasi organisasi & komunitas mahasiswa", Menu1_Link: "COMING_SOON",
+                    Menu2_Judul: "Form Pendataan Delegasi & Kepanitiaan", Menu2_Sub: "Pelaporan keaktifan penghuni di luar asrama", Menu2_Link: "COMING_SOON",
+                    Menu3_Judul: "Surat Rekomendasi & Dispensasi", Menu3_Sub: "Pengajuan dukungan kegiatan kemahasiswaan", Menu3_Link: "COMING_SOON",
+                    Menu4_Judul: "Kalender Sinergi Kegiatan Kampus", Menu4_Sub: "Jadwal event besar tingkat fakultas/IPB", Menu4_Link: "COMING_SOON",
+                    Icon: "users"
+                },
+                {
+                    ID_Lini: "LINI-09", Kode_Lini: "CLUB", Nama_Lini: "Pengembangan Minat dan Bakat",
+                    Subjudul_Popup: "Klub Olahraga, Seni & Kekeluargaan",
+                    Deskripsi_Lini: "Mewadahi minat dan bakat penghuni melalui klub olahraga rutin, komunitas seni, peminjaman alat olahraga, serta malam keakraban lintas lorong.",
+                    Menu1_Judul: "Pendaftaran Klub Minat & Bakat", Menu1_Sub: "Futsal, Badminton, Basket, Musik & Seni", Menu1_Link: "COMING_SOON",
+                    Menu2_Judul: "Form Peminjaman Alat Olahraga & Aula", Menu2_Sub: "Log peminjaman inventaris kegiatan", Menu2_Link: "COMING_SOON",
+                    Menu3_Judul: "Jadwal Latihan Rutin & Sparring", Menu3_Sub: "Agenda penggunaan lapangan asrama", Menu3_Link: "COMING_SOON",
+                    Menu4_Judul: "Info Pekan Olahraga & Seni Asrama", Menu4_Sub: "Kompetisi antarlorong & gedung", Menu4_Link: "COMING_SOON",
+                    Icon: "trophy"
+                }
+            ],
+            timeline: [
+                { Bulan_Singkat: "Agu", Tanggal_Angka: "10", Nama_Kegiatan: "Pengisian Pre-Test", Sasaran: "Insan Asrama", Lini_Pelaksana: "Tim Akademik / MP", Learning_Hours: "0.5 LH", Status_Pelaksanaan: "Terlaksana", Deskripsi_Kegiatan: "Pengukuran pemahaman awal mahasiswa baru terhadap kehidupan kampus dan asrama." },
+                { Bulan_Singkat: "Agu", Tanggal_Angka: "11", Nama_Kegiatan: "Welcoming Day", Sasaran: "Insan Asrama", Lini_Pelaksana: "BPH & MP", Learning_Hours: "1.5 LH", Status_Pelaksanaan: "Terlaksana", Deskripsi_Kegiatan: "Penyambutan hangat penghuni baru yang menciptakan rasa diterima dan memotivasi eksplorasi." },
+                { Bulan_Singkat: "Agu", Tanggal_Angka: "24", Nama_Kegiatan: "Asrama Mengenal", Sasaran: "Insan Asrama", Lini_Pelaksana: "GDA & PSDM", Learning_Hours: "4 LH", Status_Pelaksanaan: "Terlaksana", Deskripsi_Kegiatan: "Pengenalan lingkungan sekitar asrama dan kampus IPB secara langsung dan interaktif." },
+                { Bulan_Singkat: "Sep", Tanggal_Angka: "06", Nama_Kegiatan: "Social Gathering", Sasaran: "Insan Asrama", Lini_Pelaksana: "CLUB & MP", Learning_Hours: "3 LH", Status_Pelaksanaan: "Terlaksana", Deskripsi_Kegiatan: "Pengenalan nilai-nilai utama kehidupan asrama untuk mempererat rasa kebersamaan dan kekeluargaan." },
+                { Bulan_Singkat: "Sep", Tanggal_Angka: "07", Nama_Kegiatan: "Pekan Olahraga Asrama", Sasaran: "Insan Asrama", Lini_Pelaksana: "CLUB", Learning_Hours: "1 LH", Status_Pelaksanaan: "Terlaksana", Deskripsi_Kegiatan: "Kompetisi olahraga dan e-sport untuk mendorong hidup aktif dan kerja sama tim antarlorong." },
+                { Bulan_Singkat: "Okt", Tanggal_Angka: "12", Nama_Kegiatan: "Asrama Mengajar", Sasaran: "Insan Asrama", Lini_Pelaksana: "PSDM", Learning_Hours: "1 LH", Status_Pelaksanaan: "Terlaksana", Deskripsi_Kegiatan: "Pengalaman langsung menjadi relawan pengajar di lingkungan sekitar asrama." },
+                { Bulan_Singkat: "Nov", Tanggal_Angka: "09", Nama_Kegiatan: "Kampus Siap!", Sasaran: "Insan Asrama", Lini_Pelaksana: "PSDM", Learning_Hours: "1 LH", Status_Pelaksanaan: "Terlaksana", Deskripsi_Kegiatan: "Seminar strategi akademik dan pengelolaan waktu menjelang Ujian Akhir Semester." },
+                { Bulan_Singkat: "Nov", Tanggal_Angka: "22", Nama_Kegiatan: "Sentury 2026", Sasaran: "Insan Asrama", Lini_Pelaksana: "BPH & MP", Learning_Hours: "3 LH", Status_Pelaksanaan: "Terlaksana", Deskripsi_Kegiatan: "Apresiasi kelulusan pembinaan dan regenerasi kepengurusan Senior Resident." },
+                { Bulan_Singkat: "Des", Tanggal_Angka: "25", Nama_Kegiatan: "Rapat Pleno", Sasaran: "Insan Asrama", Lini_Pelaksana: "BPH", Learning_Hours: "2 LH", Status_Pelaksanaan: "Progres", Deskripsi_Kegiatan: "Evaluasi akhir semester ganjil dan penyelarasan program kerja semester genap." },
+                { Bulan_Singkat: "Jan", Tanggal_Angka: "18", Nama_Kegiatan: "Welcome Back IA", Sasaran: "Insan Asrama", Lini_Pelaksana: "BPH & GDA", Learning_Hours: "1 LH", Status_Pelaksanaan: "Belum Terlaksana", Deskripsi_Kegiatan: "Penyambutan kembali penghuni asrama memasuki awal perkuliahan semester genap." },
+                { Bulan_Singkat: "Feb", Tanggal_Angka: "08", Nama_Kegiatan: "Talkshow Berdaya", Sasaran: "Insan Asrama", Lini_Pelaksana: "PSDM", Learning_Hours: "1.5 LH", Status_Pelaksanaan: "Belum Terlaksana", Deskripsi_Kegiatan: "Bincang inspiratif pengembangan kapasitas diri dan kepemimpinan mahasiswa." },
+                { Bulan_Singkat: "Mar", Tanggal_Angka: "08", Nama_Kegiatan: "Berbagi Kebahagiaan", Sasaran: "Insan Asrama", Lini_Pelaksana: "GDA - MSK", Learning_Hours: "2 LH", Status_Pelaksanaan: "Belum Terlaksana", Deskripsi_Kegiatan: "Bakti sosial dan berbagi takjil/kebahagiaan di bulan suci Ramadhan." }
+            ],
+            berita: [
+                {
+                    ID_Berita: "NEWS-01", Tanggal: "22 Nov 2026", Kategori_Lini: "Media Branding",
+                    Judul_Berita: "Sentury 2026: Apresiasi Kelulusan & Regenerasi Kepengurusan SR",
+                    Ringkasan_Singkat: "Rangkaian acara pelepasan dan apresiasi bagi Senior Resident yang telah menuntaskan masa bakti di Auditorium CCR.",
+                    Isi_Berita_Lengkap: "Kegiatan Sentury 2026 bertajuk 'Kita Cerita Nanti' berlangsung khidmat di Auditorium CCR IPB University. Acara ini menjadi momentum serah terima tongkat estafet pembinaan asrama sekaligus apresiasi bagi seluruh jajaran Senior Resident yang telah mendampingi mahasiswa binaan selama satu periode penuh.",
+                    URL_Foto: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    ID_Berita: "NEWS-02", Tanggal: "15 Nov 2026", Kategori_Lini: "PSDM",
+                    Judul_Berita: "Responsi Jelang UAS: Pendampingan Belajar Bersama Lintas Lorong",
+                    Ringkasan_Singkat: "Program belajar intensif untuk membantu penghuni asrama mempersiapkan ujian akhir semester mata kuliah tingkat pertama.",
+                    Isi_Berita_Lengkap: "Menghadapi pekan Ujian Akhir Semester, Lini PSDM menyelenggarakan sesi responsi terpadu untuk mata kuliah Kalkulus, Kimia Dasar, dan Biologi Umum. Lebih dari 120 penghuni asrama hadir berdiskusi langsung dengan tutor sebaya dari jajaran SR.",
+                    URL_Foto: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+                }
+            ],
+            survei: [
+                { Kategori_Survei: "Kepuasan Layanan", Label_Indikator: "Kecepatan Respon SR Lorong", Persentase: 92, Keterangan_Singkat: "Sangat responsif dalam menangani pertanyaan & perizinan harian.", Status_Approval: "Approved" },
+                { Kategori_Survei: "Kepuasan Layanan", Label_Indikator: "Kenyamanan Pendampingan & Konseling", Persentase: 89, Keterangan_Singkat: "Penghuni merasa terbantu dengan ruang diskusi bersama SR.", Status_Approval: "Approved" },
+                { Kategori_Survei: "Minat Program", Label_Indikator: "Responsi Akademik & Tutor Sebaya", Persentase: 78, Keterangan_Singkat: "Program paling dibutuhkan penghuni menjelang masa ujian.", Status_Approval: "Approved" },
+                { Kategori_Survei: "Minat Program", Label_Indikator: "Kegiatan Olahraga & Bonding Lorong", Persentase: 68, Keterangan_Singkat: "Minat agenda olahraga bersama setiap akhir pekan.", Status_Approval: "Approved" }
+            ],
+            kontak: [
+                { Kategori_Kontak: "Piket Keamanan & Ketertiban (GDA)", Nama_Narahubung: "SR Piket Harian", Keterangan: "Izin malam, kehilangan barang & ketertiban gedung", Nomor_atau_Link: "https://wa.me/6281200000001", Label_Tombol: "Chat SR Piket" },
+                { Kategori_Kontak: "Layanan Konseling & Kesehatan (MSK)", Nama_Narahubung: "Tim Peer Counselor", Keterangan: "Jadwal curhat rahasia & bantuan medis darurat", Nomor_atau_Link: "https://wa.me/6281200000002", Label_Tombol: "Hubungi Konselor" },
+                { Kategori_Kontak: "Humas & Kerja Sama (Media Branding)", Nama_Narahubung: "Koordinator MB", Keterangan: "Publikasi kegiatan, kemitraan & informasi eksternal", Nomor_atau_Link: "mailto:resonara.sr@apps.ipb.ac.id", Label_Tombol: "Kirim Email" },
+                { Kategori_Kontak: "Media Sosial Resmi Kabinet", Nama_Narahubung: "@sr.resonara", Keterangan: "Update pengumuman & dokumentasi kegiatan harian", Nomor_atau_Link: "https://instagram.com", Label_Tombol: "Buka Instagram" }
+            ]
+        };
+
+        // =====================================================================
+        // FETCH DATA DARI GOOGLE APPS SCRIPT (JIKA URL SUDAH DIISI)
+        // =====================================================================
+        async function fetchFromGoogleSheets() {
+            const badge = document.getElementById('sync-badge');
+            const dot = document.getElementById('sync-dot');
+            const text = document.getElementById('sync-text');
+
+            if (!APPS_SCRIPT_URL) {
+                renderAll();
+                return;
+            }
+
+            text.textContent = "Menyinkronkan Sheets...";
+            dot.className = "w-2 h-2 rounded-full bg-purple-500 animate-ping";
+
+            try {
+                const res = await fetch(APPS_SCRIPT_URL);
+                const json = await res.json();
+
+                if (json.status === 'success' && json.data) {
+                    if (json.data.lini && json.data.lini.length > 0) appData.lini = json.data.lini;
+                    if (json.data.timeline && json.data.timeline.length > 0) appData.timeline = json.data.timeline;
+                    if (json.data.berita && json.data.berita.length > 0) appData.berita = json.data.berita;
+                    if (json.data.survei && json.data.survei.length > 0) appData.survei = json.data.survei;
+                    if (json.data.kontak && json.data.kontak.length > 0) appData.kontak = json.data.kontak;
+
+                    badge.className = "cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300";
+                    dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+                    text.textContent = "Terhubung Google Sheets";
+                    showToast("Data berhasil disinkronkan dari Google Sheets!");
+                } else {
+                    throw new Error("Format respon tidak sesuai");
+                }
+            } catch (err) {
+                console.error("Gagal sinkronisasi:", err);
+                badge.className = "cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-300";
+                dot.className = "w-2 h-2 rounded-full bg-rose-500";
+                text.textContent = "Gagal Sync (Pakai Data Lokal)";
+                showToast("Gagal terhubung ke URL API. Periksa izin akses 'Anyone'.");
+            }
+
+            renderAll();
+        }
+
+        // =====================================================================
+        // RENDER KOMPONEN UI
+        // =====================================================================
+        function renderAll() {
+            renderLiniGrid();
+            renderTimeline();
+            renderBerita();
+            renderSurvei();
+            renderKontak();
+            lucide.createIcons();
+        }
+
+        // 1. Render 9 Tombol Lini (Grid 3x3)
+        function renderLiniGrid() {
+            const grid = document.getElementById('lini-grid');
+            const defaultIcons = ["crown", "kanban", "megaphone", "shield-check", "graduation-cap", "database", "heart-handshake", "users", "trophy"];
+            
+            grid.innerHTML = appData.lini.map((item, idx) => {
+                const iconName = item.Icon || defaultIcons[idx % defaultIcons.length];
+                return `
+                    <button onclick="openLiniPopup(${idx})" class="lini-btn rounded-2xl p-4 text-left flex flex-col justify-between min-h-[112px] group">
+                        <div class="flex items-center justify-between w-full mb-2">
+                            <div class="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 group-hover:bg-purple-600 group-hover:text-white group-hover:border-purple-400 flex items-center justify-center transition-colors">
+                                <i data-lucide="${iconName}" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-400 group-hover:text-purple-300 transition-colors">0${idx + 1}</span>
+                        </div>
+                        <div>
+                            <div class="text-xs sm:text-sm font-extrabold text-amber-300 group-hover:text-white tracking-wide leading-tight">
+                                &lt; ${item.Kode_Lini}
+                            </div>
+                            <div class="text-[11px] text-slate-200 font-medium leading-snug mt-1 line-clamp-2">
+                                ${item.Nama_Lini}
+                            </div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // 2. Render Timeline Kegiatan
+        function renderTimeline() {
+            const sasaranFilter = document.getElementById('filter-sasaran').value;
+            const bulanFilter = document.getElementById('filter-bulan').value;
+            const grid = document.getElementById('timeline-grid');
+            const counter = document.getElementById('timeline-counter');
+
+            const filtered = appData.timeline.filter(item => {
+                const matchSasaran = sasaranFilter === 'ALL' || String(item.Sasaran).toLowerCase().includes(sasaranFilter.toLowerCase());
+                const matchBulan = bulanFilter === 'ALL' || String(item.Bulan_Singkat).toLowerCase() === bulanFilter.toLowerCase();
+                return matchSasaran && matchBulan;
+            });
+
+            counter.textContent = `Menampilkan ${filtered.length} agenda kegiatan`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-xs text-slate-400">Tidak ada jadwal kegiatan pada filter bulan/sasaran ini.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((item, idx) => {
+                const status = String(item.Status_Pelaksanaan || 'Terjadwal');
+                let dotColor = 'bg-purple-500';
+                let borderAccent = 'border-slate-200';
+                if (status.toLowerCase().includes('terlaksana') && !status.toLowerCase().includes('belum')) {
+                    dotColor = 'bg-emerald-500';
+                    borderAccent = 'border-emerald-300';
+                } else if (status.toLowerCase().includes('progres')) {
+                    dotColor = 'bg-amber-500';
+                    borderAccent = 'border-amber-400 ring-2 ring-amber-400/30';
+                }
+
+                // Cari index asli di appData.timeline untuk modal
+                const originalIndex = appData.timeline.indexOf(item);
+
+                return `
+                    <div onclick="openTimelineModal(${originalIndex})" class="cursor-pointer bg-white hover:bg-slate-50 rounded-2xl p-3 border-2 ${borderAccent} shadow-sm hover:shadow-md transition-all flex flex-col justify-between min-h-[115px]">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-bold uppercase text-slate-400">${item.Bulan_Singkat}</span>
+                                <span class="w-2 h-2 rounded-full ${dotColor}" title="${status}"></span>
+                            </div>
+                            <div class="text-xl font-extrabold text-res-navy leading-none mt-0.5">
+                                ${item.Tanggal_Angka}
+                            </div>
+                            <h4 class="text-xs font-extrabold text-slate-800 leading-snug mt-2 line-clamp-2">
+                                ${item.Nama_Kegiatan}
+                            </h4>
+                        </div>
+                        <div class="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between text-[10px]">
+                            <span class="font-bold text-purple-700 truncate max-w-[75%]">${item.Lini_Pelaksana || 'SR'}</span>
+                            <span class="font-semibold text-slate-400">${String(item.Sasaran).includes('Legian') ? 'IL' : 'IA'}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 3. Render Berita Kegiatan
+        function renderBerita() {
+            const list = document.getElementById('berita-list');
+            list.innerHTML = appData.berita.map((b, idx) => `
+                <article class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row gap-4 items-center">
+                    <img src="${b.URL_Foto}" alt="${b.Judul_Berita}" onerror="this.src='https://placehold.co/400x300/0B132B/EAB308?text=RESONARA+SR'" class="w-full sm:w-44 h-40 sm:h-36 object-cover rounded-2xl shrink-0 bg-slate-100">
+                    <div class="flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-[11px] mb-1.5">
+                                <span class="font-bold text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-md">${b.Kategori_Lini}</span>
+                                <span class="text-slate-400">${b.Tanggal}</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-res-navy leading-snug mb-1.5">
+                                ${b.Judul_Berita}
+                            </h3>
+                            <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
+                                ${b.Ringkasan_Singkat}
+                            </p>
+                        </div>
+                        <div class="mt-3">
+                            <button onclick="openNewsModal(${idx})" class="inline-flex items-center gap-1.5 bg-res-navy hover:bg-purple-900 text-white text-xs font-bold px-4 py-2 rounded-xl transition-colors">
+                                <span>Read More</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // 4. Render Hasil Survei (Approved Only)
+        function renderSurvei() {
+            const list = document.getElementById('survei-list');
+            const approvedOnly = appData.survei.filter(s => String(s.Status_Approval).toLowerCase() === 'approved');
+
+            list.innerHTML = approvedOnly.map(s => `
+                <div>
+                    <div class="flex justify-between items-end text-xs mb-1">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase text-purple-600 block">${s.Kategori_Survei}</span>
+                            <span class="font-bold text-res-navy">${s.Label_Indikator}</span>
+                        </div>
+                        <span class="font-extrabold text-purple-700 text-sm">${s.Persentase}%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-res-navy to-purple-600 rounded-full transition-all duration-500" style="width: ${s.Persentase}%"></div>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-1">${s.Keterangan_Singkat}</p>
+                </div>
+            `).join('');
+        }
+
+        // 5. Render Footer Informasi Kontak
+        function renderKontak() {
+            const grid = document.getElementById('kontak-grid');
+            grid.innerHTML = appData.kontak.map(k => `
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-4 flex flex-col justify-between hover:border-amber-400/50 transition-colors">
+                    <div>
+                        <span class="text-[11px] font-bold text-amber-300 block">${k.Kategori_Kontak}</span>
+                        <h4 class="text-sm font-extrabold text-white mt-1">${k.Nama_Narahubung}</h4>
+                        <p class="text-xs text-slate-300 mt-1 leading-relaxed">${k.Keterangan}</p>
+                    </div>
+                    <a href="${k.Nomor_atau_Link}" target="_blank" rel="noopener" class="mt-4 inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-res-navy font-extrabold text-xs transition-colors">
+                        <span>${k.Label_Tombol}</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        // =====================================================================
+        // INTERAKSI MODAL POPUP LINI (SESUAI GAMBAR MOCKUP PENGGUNA)
+        // =====================================================================
+        function openLiniPopup(idx) {
+            const lini = appData.lini[idx];
+            if (!lini) return;
+
+            const defaultIcons = ["crown", "kanban", "megaphone", "shield-check", "graduation-cap", "database", "heart-handshake", "users", "trophy"];
+            const iconName = lini.Icon || defaultIcons[idx % defaultIcons.length];
+
+            document.getElementById('modal-lini-icon').innerHTML = `<i data-lucide="${iconName}" class="w-6 h-6"></i>`;
+            document.getElementById('modal-lini-title').textContent = `${lini.Kode_Lini} (${lini.Nama_Lini})`;
+            document.getElementById('modal-lini-sub').textContent = lini.Subjudul_Popup || 'Lini & Biro Kabinet RESONARA';
+            document.getElementById('modal-lini-desc').textContent = lini.Deskripsi_Lini;
+
+            // Susun 4 Menu (Menu1 s.d. Menu4)
+            const menus = [
+                { title: lini.Menu1_Judul, sub: lini.Menu1_Sub, link: lini.Menu1_Link, icon: "users" },
+                { title: lini.Menu2_Judul, sub: lini.Menu2_Sub, link: lini.Menu2_Link, icon: "folder-open" },
+                { title: lini.Menu3_Judul, sub: lini.Menu3_Sub, link: lini.Menu3_Link, icon: "file-text" },
+                { title: lini.Menu4_Judul, sub: lini.Menu4_Sub, link: lini.Menu4_Link, icon: "clipboard-list" }
+            ].filter(m => m.title && String(m.title).trim() !== '');
+
+            const menuContainer = document.getElementById('modal-lini-menus');
+            menuContainer.innerHTML = menus.map(m => {
+                const rawLink = String(m.link || '').trim();
+                const isComingSoon = !rawLink || rawLink.toUpperCase() === 'COMING_SOON' || rawLink === '-';
+
+                if (isComingSoon) {
+                    return `
+                        <div class="p-3.5 rounded-2xl bg-[#251B42]/70 border border-purple-400/15 flex items-center justify-between gap-3 opacity-80 cursor-not-allowed">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-purple-900/60 text-purple-300 flex items-center justify-center shrink-0">
+                                    <i data-lucide="${m.icon}" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs sm:text-sm font-bold text-slate-200">${m.title}</h4>
+                                    <p class="text-[11px] text-slate-400 mt-0.5">${m.sub || 'Sedang dalam tahap penyusunan'}</p>
+                                </div>
+                            </div>
+                            <span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                                Coming Soon
+                            </span>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <a href="${rawLink}" target="_blank" rel="noopener" class="p-3.5 rounded-2xl bg-[#251B42] hover:bg-purple-800/60 border border-purple-400/25 hover:border-amber-400/60 flex items-center justify-between gap-3 transition-all group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-purple-600/30 text-amber-300 group-hover:bg-amber-400 group-hover:text-res-navy flex items-center justify-center shrink-0 transition-colors">
+                                    <i data-lucide="${m.icon}" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs sm:text-sm font-bold text-white group-hover:text-amber-300 transition-colors">${m.title}</h4>
+                                    <p class="text-[11px] text-purple-200/70 mt-0.5">${m.sub || 'Klik untuk membuka tautan'}</p>
+                                </div>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-purple-300 group-hover:text-amber-300 group-hover:translate-x-1 transition-all shrink-0"></i>
+                        </a>
+                    `;
+                }
+            }).join('');
+
+            openModal('lini-modal');
+            lucide.createIcons();
+        }
+
+        function openTimelineModal(idx) {
+            const item = appData.timeline[idx];
+            if (!item) return;
+
+            document.getElementById('tm-date-badge').textContent = `${item.Bulan_Singkat} ${item.Tanggal_Angka}`;
+            document.getElementById('tm-sasaran-badge').textContent = item.Sasaran || 'Insan Asrama';
+            document.getElementById('tm-lini').textContent = item.Lini_Pelaksana || 'Senior Resident';
+            document.getElementById('tm-title').textContent = item.Nama_Kegiatan;
+            document.getElementById('tm-status').textContent = item.Status_Pelaksanaan || 'Terjadwal';
+            document.getElementById('tm-lh').textContent = item.Learning_Hours || '-';
+            document.getElementById('tm-desc').textContent = item.Deskripsi_Kegiatan || 'Detail pelaksanaan kegiatan pembinaan asrama.';
+
+            openModal('timeline-modal');
+        }
+
+        function openNewsModal(idx) {
+            const b = appData.berita[idx];
+            if (!b) return;
+
+            document.getElementById('nm-img').src = b.URL_Foto;
+            document.getElementById('nm-badge').textContent = b.Kategori_Lini;
+            document.getElementById('nm-date').textContent = b.Tanggal;
+            document.getElementById('nm-title').textContent = b.Judul_Berita;
+            document.getElementById('nm-body').textContent = b.Isi_Berita_Lengkap;
+
+            openModal('news-modal');
+        }
+
+        function openKabinetModal() {
+            const grid = document.getElementById('kabinet-grid');
+            grid.innerHTML = appData.lini.map((l, i) => `
+                <div onclick="closeModal('kabinet-modal'); openLiniPopup(${i})" class="cursor-pointer p-3.5 rounded-2xl bg-[#251B42] hover:bg-purple-800/50 border border-purple-400/20">
+                    <span class="text-xs font-extrabold text-amber-300">${l.Kode_Lini}</span>
+                    <h4 class="text-sm font-bold text-white mt-0.5">${l.Nama_Lini}</h4>
+                    <p class="text-[11px] text-slate-300 mt-1 line-clamp-2">${l.Subjudul_Popup}</p>
+                </div>
+            `).join('');
+            openModal('kabinet-modal');
+        }
+
+        function openApiModal() {
+            document.getElementById('api-url-input').value = APPS_SCRIPT_URL;
+            openModal('api-modal');
+        }
+
+        function saveAndSyncApi() {
+            const inputUrl = document.getElementById('api-url-input').value.trim();
+            if (!inputUrl) {
+                showToast("Masukkan Web App URL terlebih dahulu!");
+                return;
+            }
+            APPS_SCRIPT_URL = inputUrl;
+            localStorage.setItem('resonara_api_url', inputUrl);
+            closeModal('api-modal');
+            fetchFromGoogleSheets();
+        }
+
+        function resetApiUrl() {
+            localStorage.removeItem('resonara_api_url');
+            APPS_SCRIPT_URL = "";
+            document.getElementById('api-url-input').value = "";
+            document.getElementById('sync-badge').className = "cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300";
+            document.getElementById('sync-dot').className = "w-2 h-2 rounded-full bg-amber-500";
+            document.getElementById('sync-text').textContent = "Mode Lokal (Klik Hubungkan API)";
+            closeModal('api-modal');
+            showToast("Beralih ke mode data lokal.");
+        }
+
+        function openModal(id) {
+            const m = document.getElementById(id);
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        window.addEventListener('click', e => {
+            ['lini-modal', 'timeline-modal', 'news-modal', 'api-modal', 'kabinet-modal'].forEach(id => {
+                if (e.target === document.getElementById(id)) closeModal(id);
+            });
+        });
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+
+        // Inisialisasi Awal
+        window.addEventListener('DOMContentLoaded', () => {
+            fetchFromGoogleSheets();
+        });
+    </script>
+</body>
+</html>
