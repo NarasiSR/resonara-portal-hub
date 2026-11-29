@@ -53,7 +53,7 @@
       </div>
 
       <button onclick="document.documentElement.classList.toggle('dark')"
-        class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800" title="Ganti Tema">
+        class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800">
         🌓
       </button>
     </div>
@@ -87,6 +87,7 @@
 
     <!-- ==================== 1. RUANG PUBLIK ==================== -->
     <div id="view-publik" class="space-y-10">
+      <!-- Filter & Pencarian -->
       <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row gap-3">
         <input type="text" id="searchInput" oninput="renderAll()" placeholder="Cari program, berita, form layanan, atau narahubung..."
           class="flex-1 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-resonara-500">
@@ -105,16 +106,19 @@
         </select>
       </div>
 
+      <!-- Kalender & Matriks Program -->
       <section>
         <h2 class="text-lg font-extrabold mb-4">📅 Kalender & Agenda Program</h2>
         <div id="grid-kalender" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
 
+      <!-- Layanan & Dokumen Publik (Tanpa [LOCK]) -->
       <section>
         <h2 class="text-lg font-extrabold mb-4">📂 Layanan, Form & Panduan Publik</h2>
         <div id="grid-layanan-publik" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
 
+      <!-- Berita & Hasil Survei -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <section>
           <h2 class="text-lg font-extrabold mb-4">📰 Berita & Press Release</h2>
@@ -126,6 +130,7 @@
         </section>
       </div>
 
+      <!-- Narahubung -->
       <section>
         <h2 class="text-lg font-extrabold mb-4">📞 Narahubung Resmi per Lini</h2>
         <div id="grid-kontak" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -145,8 +150,10 @@
         </a>
       </div>
 
+      <!-- KPI Cards -->
       <div id="stakeholder-kpi" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
+      <!-- Capaian per Lini -->
       <section class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
         <h3 class="font-extrabold text-base mb-4">📈 Rekapitulasi Capaian & Realisasi per Lini (Triwulan I)</h3>
         <div class="overflow-x-auto">
@@ -164,133 +171,26 @@
         </div>
       </section>
 
+      <!-- Arsip Laporan Resmi -->
       <section>
         <h3 class="font-extrabold text-base mb-4">📑 Arsip Laporan Pertanggungjawaban (LPJ) Resmi</h3>
         <div id="stakeholder-docs" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
     </div>
 
-    <!-- ==================== 3. RUANG SR INTERNAL (WORKSPACE LENGKAP) ==================== -->
+    <!-- ==================== 3. RUANG SR INTERNAL ==================== -->
     <div id="view-internal" class="hidden space-y-8">
-      <!-- Header Status -->
       <div class="bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 class="font-bold text-indigo-900 dark:text-indigo-200 text-sm">Ruang Kerja Terpadu Senior Resident 63 (59 SR & BPH)</h2>
-          <p class="text-xs text-indigo-800 dark:text-indigo-300 mt-0.5">Pusat operasional harian: akses sistem presensi NARASI, SOP lini, rekapitulasi data PPAMB, dan target kerja Triwulan II.</p>
+          <h2 class="font-bold text-indigo-900 dark:text-indigo-200 text-sm">Ruang Kerja Internal Senior Resident 63 (59 SR & BPH)</h2>
+          <p class="text-xs text-indigo-800 dark:text-indigo-300 mt-0.5">Akses SOP, database monitoring presensi, rekap jaga malam, dan tautan cepat sistem NARASI.</p>
         </div>
-        <span class="shrink-0 text-xs font-bold px-3 py-1.5 rounded-full bg-indigo-600 text-white">● Sesi SR 63 Aktif</span>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-600 text-white">Sesi Internal Aktif</span>
       </div>
 
-      <!-- 1. Quick Launch Sistem & Tools Harian SR -->
       <section>
-        <h3 class="font-extrabold text-base mb-4">🚀 Sistem Operasional & Alat Kerja Harian SR</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-gradient-to-br from-indigo-600 to-purple-700 text-white p-5 rounded-2xl shadow-sm flex flex-col justify-between">
-            <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded">BARISTA & PSDM</span>
-              <h4 class="font-extrabold text-base mt-2">Website NARASI SR 63</h4>
-              <p class="text-xs text-indigo-100 mt-1">Presensi kegiatan wajib SR, form perizinan tidak hadir, dan penilaian poin kinerja rekan lini.</p>
-            </div>
-            <span class="mt-4 inline-block text-xs font-bold text-white/90">Gunakan akun @apps.ipb.ac.id →</span>
-          </div>
-
-          <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
-            <div>
-              <span class="text-[11px] font-bold text-rose-600">GDA • Kedisiplinan</span>
-              <h4 class="font-bold text-sm mt-1">Aturan & Tukar Jadwal Jaga Malam</h4>
-              <p class="text-xs text-slate-500 mt-1">Wajib hadir pukul 21.45–23.00 WIB. Konfirmasi tukar jadwal maksimal <b>H-1</b> ke GDA.</p>
-            </div>
-            <span class="mt-3 text-[11px] font-semibold text-slate-400">Standar Operasional GDA 63</span>
-          </div>
-
-          <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
-            <div>
-              <span class="text-[11px] font-bold text-emerald-600">MSK & NOVA • Kesejahteraan</span>
-              <h4 class="font-bold text-sm mt-1">Alur Dana Darurat (Gas Serbu)</h4>
-              <p class="text-xs text-slate-500 mt-1">Pengajuan bantuan darurat kesehatan/musibah Insan Asrama & monitoring stok kotak obat gedung.</p>
-            </div>
-            <span class="mt-3 text-[11px] font-semibold text-slate-400">Koordinasi PJ Gedung & MSK</span>
-          </div>
-
-          <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
-            <div>
-              <span class="text-[11px] font-bold text-amber-600">BPH & MedBrand • Administrasi</span>
-              <h4 class="font-bold text-sm mt-1">SOP Surat & Desain (COPM)</h4>
-              <p class="text-xs text-slate-500 mt-1">Pengajuan surat ke Sekretaris maksimal <b>H-14</b> & request desain/publikasi COPM maksimal <b>H-5</b>.</p>
-            </div>
-            <span class="mt-3 text-[11px] font-semibold text-slate-400">Cek ulang draf sebelum ajukan</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. Filter & Database Dokumen Kerja dari Spreadsheet -->
-      <section class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h3 class="font-extrabold text-base">📂 Direktori Dokumen Kerja, Guidebook & Form Internal</h3>
-            <p class="text-xs text-slate-500">Menampilkan seluruh dokumen terbatas ([LOCK]) serta direktori layanan kerja dari database.</p>
-          </div>
-          <div class="flex gap-2">
-            <input type="text" id="searchInternal" oninput="renderInternalDocs()" placeholder="Cari SOP, rekap, form..."
-              class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            <select id="filterInternalLini" onchange="renderInternalDocs()"
-              class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
-              <option value="ALL">Semua Lini</option>
-              <option value="BPH">BPH</option>
-              <option value="SRPO">SRPO</option>
-              <option value="GDA">GDA</option>
-              <option value="MSK">MSK</option>
-              <option value="The Doctor">The Doctor</option>
-              <option value="BARISTA">BARISTA</option>
-              <option value="MP">MP</option>
-              <option value="PSDM">PSDM</option>
-              <option value="MedBrand">MedBrand</option>
-            </select>
-          </div>
-        </div>
-
+        <h3 class="font-extrabold text-base mb-4">🔐 Dokumen Kerja & Database Internal ([LOCK])</h3>
         <div id="grid-layanan-internal" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      </section>
-
-      <!-- 3. Matriks Target Program Kerja 3 Bulan Ke Depan (Triwulan II) -->
-      <section class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
-        <h3 class="font-extrabold text-base mb-1">🗓️ Radar Program Kerja 3 Bulan Ke Depan (Triwulan II)</h3>
-        <p class="text-xs text-slate-500 mb-4">Daftar agenda strategis lintas lini pasca-evaluasi Triwulan I untuk dipersiapkan oleh seluruh SR.</p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-            <span class="font-extrabold text-resonara-600 dark:text-purple-400">BPH, PSDM & BARISTA</span>
-            <ul class="mt-2 space-y-1.5 text-slate-600 dark:text-slate-300 list-disc list-inside">
-              <li>Temu Angkatan 61 & Forum PJ Gedung #2</li>
-              <li>Rapat General #2 & SR Next Level #2</li>
-              <li>Dormiestime #3-#4 & Regeneration Project</li>
-              <li>Survei Penilaian PPAMB & Finalisasi EC SR</li>
-            </ul>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-            <span class="font-extrabold text-indigo-600 dark:text-indigo-400">MP, SRPO & GDA</span>
-            <ul class="mt-2 space-y-1.5 text-slate-600 dark:text-slate-300 list-disc list-inside">
-              <li>Festival Kuliner IA & IL, Sodung #3, Solong #4</li>
-              <li>Soga All Legian #2-#3 & Soleg Fit & Fun #3</li>
-              <li>Warna-Warni Gedung #2-#3 & Mega Proker DGA 63</li>
-              <li>MACA, APFI, REKSA & Evaluasi Biro Disiplin</li>
-            </ul>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-            <span class="font-extrabold text-emerald-600 dark:text-emerald-400">MSK, The Doctor & MedBrand</span>
-            <ul class="mt-2 space-y-1.5 text-slate-600 dark:text-slate-300 list-disc list-inside">
-              <li>SADAR (Doa Ujian), GELORA, KORSA & Berbagi Takjil</li>
-              <li>Tutor Hunter #6-#10, SOALUTION & TAMARA</li>
-              <li>Pekan Mahasiswa Wirausaha & Company Visit</li>
-              <li>DormLive 13-24, Cengkrama 3 & MedSkill</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. Kontak Cepat Internal -->
-      <section>
-        <h3 class="font-extrabold text-base mb-4">📲 Koordinasi Cepat Kepala / PJ Lini</h3>
-        <div id="grid-kontak-internal" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
     </div>
 
@@ -314,7 +214,7 @@
 
   <script>
     // GANTI DENGAN URL WEB APP APPS SCRIPT KAMU
-    const API_URL = "https://script.google.com/macros/s/AKfycbzAi1VKe6QKHfoeVgmi_BJHaruHDkXW1rcuDss25GZrBnaCQgGIDqW8pJAqQtBiM8uJ/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbzAi1VKeGQKHFoeVgmi_8JHaruHDkXW1rcuDss25G2rBnaCQqGTDqW8p3AqQtBiM8u3/exec";
 
     // KONFIGURASI PIN AKSES
     const PINS = {
@@ -388,7 +288,6 @@
           db = json;
           renderAll();
           renderStakeholder();
-          renderInternalDocs();
         }
       } catch (err) {
         console.error("Gagal memuat data:", err);
@@ -416,13 +315,23 @@
         </div>
       `).join("") || `<p class="text-xs text-slate-500">Belum ada agenda yang cocok.</p>`;
 
-      // 2. Layanan Publik (Tanpa [LOCK])
+      // 2. Layanan Publik vs Internal ([LOCK])
       const layananPublik = db.layanan.filter(l => !JSON.stringify(l).includes("[LOCK]") && match(l));
+      const layananInternal = db.layanan.filter(l => JSON.stringify(l).includes("[LOCK]"));
+
       document.getElementById("grid-layanan-publik").innerHTML = layananPublik.map(l => `
         <a href="${l.Link || '#'}" target="_blank" class="block bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-resonara-500 transition">
           <span class="text-[11px] font-bold text-resonara-600">${l.Lini || 'Layanan'}</span>
           <h3 class="font-bold text-sm mt-1">${l.Nama_Layanan || l.Judul || '-'}</h3>
           <p class="text-xs text-slate-500 mt-1">${l.Deskripsi || 'Klik untuk membuka tautan'}</p>
+        </a>
+      `).join("");
+
+      document.getElementById("grid-layanan-internal").innerHTML = layananInternal.map(l => `
+        <a href="${l.Link || '#'}" target="_blank" class="block bg-white dark:bg-slate-900 p-4 rounded-2xl border border-indigo-200 dark:border-indigo-900 hover:border-indigo-500 transition">
+          <span class="text-[11px] font-bold text-indigo-600">${l.Lini || 'Internal'} • 🔒 Terbatas</span>
+          <h3 class="font-bold text-sm mt-1">${(l.Nama_Layanan || l.Judul || '-').replace('[LOCK]', '').trim()}</h3>
+          <p class="text-xs text-slate-500 mt-1">${l.Deskripsi || 'Dokumen kerja internal SR 63'}</p>
         </a>
       `).join("");
 
@@ -444,8 +353,8 @@
         </div>
       `).join("");
 
-      // 4. Kontak Publik & Internal
-      const kontakHTML = db.kontak.filter(match).map(c => `
+      // 4. Kontak
+      document.getElementById("grid-kontak").innerHTML = db.kontak.filter(match).map(c => `
         <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <div>
             <span class="text-[11px] font-bold text-resonara-600">${c.Lini || ''}</span>
@@ -455,40 +364,6 @@
           ${c.Link_WA ? `<a href="${c.Link_WA}" target="_blank" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">WhatsApp</a>` : ''}
         </div>
       `).join("");
-      document.getElementById("grid-kontak").innerHTML = kontakHTML;
-      document.getElementById("grid-kontak-internal").innerHTML = kontakHTML;
-    }
-
-    function renderInternalDocs() {
-      const q = (document.getElementById("searchInternal")?.value || "").toLowerCase();
-      const lini = document.getElementById("filterInternalLini")?.value || "ALL";
-
-      // Prioritaskan dokumen [LOCK], namun jika belum ada tag [LOCK] tampilkan seluruh isi tab 4_Layanan_Dokumen
-      const lockedDocs = db.layanan.filter(l => JSON.stringify(l).includes("[LOCK]"));
-      const sourceDocs = lockedDocs.length > 0 ? lockedDocs : db.layanan;
-
-      const filtered = sourceDocs.filter(l => {
-        const text = JSON.stringify(l).toLowerCase();
-        const liniVal = (l.Lini || "").toString().toLowerCase();
-        return text.includes(q) && (lini === "ALL" || liniVal.includes(lini.toLowerCase()));
-      });
-
-      document.getElementById("grid-layanan-internal").innerHTML = filtered.map(l => {
-        const isLocked = JSON.stringify(l).includes("[LOCK]");
-        const title = (l.Nama_Layanan || l.Judul || '-').replace('[LOCK]', '').trim();
-        return `
-          <a href="${l.Link || '#'}" target="_blank" class="block bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">${l.Lini || 'Internal SR'}</span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">
-                ${isLocked ? '🔒 Khusus SR' : '📄 Dokumen'}
-              </span>
-            </div>
-            <h4 class="font-bold text-sm mt-1.5">${title}</h4>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${l.Deskripsi || 'Klik untuk membuka dokumen kerja'}</p>
-          </a>
-        `;
-      }).join("") || `<p class="text-xs text-slate-500 col-span-full">Tidak ada dokumen yang sesuai filter.</p>`;
     }
 
     function renderStakeholder() {
