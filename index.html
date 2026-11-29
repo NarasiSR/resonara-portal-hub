@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RESONARA Portal Hub — Senior Resident 63 Digital Ecosystem</title>
+  <title>RESONARA Portal Hub — Kabinet Senior Resident 63</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -13,78 +13,74 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-base: #f6f4ff;
-      --bg-dot: #c4b5fd;
-      --glow-1: rgba(124, 58, 237, 0.14);
-      --glow-2: rgba(79, 70, 229, 0.12);
+      --bg-page: #faf9fc;
+      --surface-card: #ffffff;
+      --border-subtle: #e9e4f5;
+      --accent-primary: #4c1d95;
     }
     html.dark {
-      --bg-base: #070412;
-      --bg-dot: #2e1065;
-      --glow-1: rgba(139, 92, 246, 0.22);
-      --glow-2: rgba(79, 70, 229, 0.18);
+      --bg-page: #0b0816;
+      --surface-card: #130f24;
+      --border-subtle: #261e42;
+      --accent-primary: #7c3aed;
     }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(at 0% 0%, var(--glow-1) 0px, transparent 50%),
-        radial-gradient(at 100% 10%, var(--glow-2) 0px, transparent 45%),
-        radial-gradient(var(--bg-dot) 0.75px, transparent 0.75px);
-      background-size: 100% 100%, 100% 100%, 22px 22px;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      background-color: var(--bg-page);
+      transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
     }
     .font-display {
       font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
     }
+    /* Kartu Lini: Calm & Refined */
     .lini-card {
-      background: linear-gradient(150deg, #1e1344 0%, #120b2e 100%);
-      box-shadow: 0 6px 18px -4px rgba(46, 16, 101, 0.25);
-      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background-color: #16102b;
+      border: 1px solid rgba(167, 139, 250, 0.18);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
     }
     .lini-card:hover {
-      transform: translateY(-4px) scale(1.01);
-      box-shadow: 0 14px 26px -6px rgba(109, 40, 217, 0.45);
-      border-color: #a855f7;
+      transform: translateY(-2px);
+      background-color: #1e163b;
+      border-color: rgba(167, 139, 250, 0.45);
     }
-    .modal-purple {
-      background: linear-gradient(160deg, #1b1042 0%, #0d0722 100%);
+    .modal-surface {
+      background-color: #140f26;
+      border: 1px solid rgba(167, 139, 250, 0.22);
     }
     .modal-item-card {
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(167, 139, 250, 0.25);
-      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(167, 139, 250, 0.16);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
     .modal-item-card:hover:not(.disabled-item) {
-      background: rgba(139, 92, 246, 0.18);
-      border-color: #c084fc;
-      transform: translateX(4px);
+      background: rgba(139, 92, 246, 0.12);
+      border-color: rgba(192, 132, 252, 0.45);
     }
-    .cal-scroll::-webkit-scrollbar { width: 4px; }
-    .cal-scroll::-webkit-scrollbar-track { background: transparent; }
-    .cal-scroll::-webkit-scrollbar-thumb { background: #6d28d9; border-radius: 4px; }
+    .smooth-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .smooth-scroll::-webkit-scrollbar-track { background: transparent; }
+    .smooth-scroll::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.4); border-radius: 6px; }
     mark.hl-match {
-      background-color: #f5d0fe;
-      color: #581c87;
+      background-color: #ede9fe;
+      color: #4c1d95;
       padding: 0 3px;
       border-radius: 4px;
-      font-weight: 800;
+      font-weight: 700;
     }
     html.dark mark.hl-match {
-      background-color: #86198f;
-      color: #fdf4ff;
+      background-color: #4c1d95;
+      color: #f3e8ff;
     }
   </style>
 </head>
 <body class="text-slate-800 dark:text-slate-100 antialiased flex flex-col min-h-screen">
 
-  <!-- TOP HEADER & GLASS NAVBAR -->
-  <header class="pt-5 pb-3 px-4 sm:px-8 max-w-7xl mx-auto w-full">
-    <div class="bg-white/85 dark:bg-[#110a29]/85 backdrop-blur-xl border border-purple-200/80 dark:border-purple-800/60 rounded-3xl p-4 sm:px-6 sm:py-5 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 transition-colors">
+  <!-- TOP NAVIGATION BAR -->
+  <header class="pt-5 pb-2 px-4 sm:px-8 max-w-7xl mx-auto w-full">
+    <div class="bg-white/90 dark:bg-[#130f24]/90 backdrop-blur-md border border-slate-200/80 dark:border-purple-900/40 rounded-3xl p-4 sm:px-6 sm:py-4 shadow-[0_2px_16px_-4px_rgba(20,10,50,0.06)] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
       
-      <!-- Brand Logo RESONARA SR 63 + Judul -->
-      <div class="flex items-center gap-4">
-        <div class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full bg-white border border-purple-200 dark:border-purple-500/40 shadow-md flex items-center justify-center p-1 shrink-0">
+      <!-- Brand Logo Kabinet RESONARA -->
+      <div class="flex items-center gap-3.5">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border border-slate-200 dark:border-purple-500/30 shadow-sm flex items-center justify-center p-1 shrink-0">
           <svg viewBox="0 0 200 200" class="w-full h-full">
             <defs>
               <linearGradient id="resoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -108,214 +104,245 @@
 
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h1 class="font-display text-xl sm:text-3xl font-bold tracking-tight bg-gradient-to-r from-indigo-950 via-purple-800 to-violet-600 dark:from-purple-200 dark:via-violet-300 dark:to-fuchsia-300 bg-clip-text text-transparent">
-              RESONARA Portal Hub
+            <h1 class="font-display text-lg sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Portal Kabinet RESONARA
             </h1>
-            <span id="sync-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-100 text-purple-800 border border-purple-200">
-              <span class="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
-              Syncing...
+            <span id="sync-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-purple-950/60 text-slate-600 dark:text-purple-300 border border-slate-200 dark:border-purple-800/50">
+              <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+              Memuat data
             </span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-purple-300/80 font-medium mt-0.5">
-            Integrated Senior Resident 63 Digital Ecosystem
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+            Pusat Informasi, Matriks PPAMB, & Layanan Senior Resident 63
           </p>
         </div>
       </div>
 
-      <!-- Navigation + Dark Mode + Login SR Portal -->
+      <!-- Navigation + Dark Mode + Login SR -->
       <nav class="flex flex-wrap items-center gap-2">
-        <a href="#beranda" class="px-4 py-2 rounded-full bg-purple-950 text-purple-200 font-bold text-xs sm:text-sm shadow-sm hover:bg-purple-900 transition">
+        <a href="#beranda" class="px-3.5 py-2 rounded-full bg-purple-950 text-purple-100 font-semibold text-xs sm:text-sm hover:bg-purple-900 transition">
           Beranda
         </a>
-        <a href="#berita-section" class="px-4 py-2 rounded-full bg-white dark:bg-purple-950/70 border border-purple-200 dark:border-purple-700/60 text-purple-950 dark:text-purple-100 font-bold text-xs sm:text-sm hover:bg-purple-50 dark:hover:bg-purple-900 transition">
+        <a href="#berita-section" class="px-3.5 py-2 rounded-full bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm hover:bg-slate-200/70 dark:hover:bg-white/10 transition">
           Berita
         </a>
-        <a href="#survei-section" class="px-4 py-2 rounded-full bg-white dark:bg-purple-950/70 border border-purple-200 dark:border-purple-700/60 text-purple-950 dark:text-purple-100 font-bold text-xs sm:text-sm hover:bg-purple-50 dark:hover:bg-purple-900 transition">
+        <a href="#survei-section" class="px-3.5 py-2 rounded-full bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm hover:bg-slate-200/70 dark:hover:bg-white/10 transition">
           Hasil Survei
         </a>
         
-        <!-- Dark Mode Toggle Button -->
-        <button onclick="toggleDarkMode()" id="dark-toggle-btn" title="Ganti Mode Gelap / Terang"
-          class="w-9 h-9 rounded-full bg-white dark:bg-purple-950/80 border border-purple-200 dark:border-purple-700/60 text-purple-900 dark:text-amber-300 flex items-center justify-center hover:bg-purple-50 dark:hover:bg-purple-900 transition shadow-sm">
-          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <!-- Dark Mode Toggle -->
+        <button onclick="toggleDarkMode()" title="Ganti Tampilan Terang / Gelap"
+          class="w-9 h-9 rounded-full bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-amber-300 flex items-center justify-center hover:bg-slate-200/70 dark:hover:bg-white/10 transition">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
         </button>
 
         <a href="https://script.google.com/macros/s/AKfycbzMrbRSXO9dp-_jyfN-c6HZaZ9HdT8KrMhgpHF2of2HkJK63JNXju1ya16H4UqAZiuDrg/exec" target="_blank" rel="noopener"
-           class="px-5 py-2 rounded-full bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-purple-500/25 transition flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
-          Login SR
+           class="px-4 py-2 rounded-full bg-purple-800 hover:bg-purple-700 text-white font-semibold text-xs sm:text-sm transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          Portal SR
         </a>
       </nav>
     </div>
 
-    <!-- LIVE COUNTDOWN BANNER KEGIATAN TERDEKAT -->
-    <div id="countdown-banner" class="hidden mt-3 rounded-2xl bg-gradient-to-r from-[#1c0f45] via-[#341677] to-[#4c1d95] border border-purple-400/40 px-4 py-3 text-white shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-      <div class="flex items-center gap-2.5">
-        <span class="px-2.5 py-0.5 rounded-full bg-fuchsia-500/30 border border-fuchsia-300/40 text-fuchsia-200 text-[10px] font-extrabold uppercase tracking-wider shrink-0 animate-pulse">
-          Next Agenda
+    <!-- COUNTDOWN AGENDA TERDEKAT (Calm & Subtle) -->
+    <div id="countdown-banner" class="hidden mt-3 rounded-2xl bg-[#181130] border border-purple-800/40 px-4 py-2.5 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-200 text-[11px] font-semibold shrink-0">
+          Agenda Terdekat
         </span>
-        <p class="text-xs sm:text-sm font-medium text-purple-100 truncate">
-          Kegiatan berikutnya: <strong id="cd-event-name" class="text-white font-extrabold">-</strong>
-          <span id="cd-event-date" class="text-purple-300 text-xs ml-1"></span>
+        <p class="text-xs sm:text-sm text-slate-200 truncate">
+          <strong id="cd-event-name" class="text-white font-semibold">-</strong>
+          <span id="cd-event-date" class="text-slate-400 text-xs ml-1"></span>
         </p>
       </div>
-      <div class="flex items-center gap-2 self-start sm:self-auto">
-        <div id="cd-timer" class="font-display text-xs sm:text-sm font-bold text-amber-300 bg-black/30 px-3 py-1 rounded-xl border border-purple-400/25">
+      <div class="flex items-center gap-2.5 self-start sm:self-auto shrink-0">
+        <span id="cd-timer" class="font-display text-xs font-semibold text-purple-200 bg-white/5 px-2.5 py-1 rounded-lg">
           Menghitung...
-        </div>
-        <button id="cd-detail-btn" class="px-3 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">
-          Detail
+        </span>
+        <button id="cd-detail-btn" class="text-xs font-semibold text-purple-300 hover:text-white transition">
+          Lihat Detail &rarr;
         </button>
       </div>
     </div>
 
-    <!-- GLOBAL LIVE SEARCH BAR + KEYWORD HIGHLIGHT -->
+    <!-- SEARCH BAR -->
     <div class="mt-3 relative">
       <div class="relative flex items-center">
-        <svg class="w-4 h-4 text-purple-500 absolute left-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 text-slate-400 absolute left-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
         </svg>
         <input id="global-search-input" type="text" oninput="handleGlobalSearch(this.value)"
-          placeholder="Cari dokumen lini (misal: proposal, notulensi), jadwal kegiatan, atau berita..."
-          class="w-full pl-11 pr-20 py-2.5 rounded-2xl bg-white/90 dark:bg-[#130b2e]/90 backdrop-blur-md border border-purple-200/90 dark:border-purple-800/70 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 focus:outline-none text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-purple-400/60 shadow-sm transition">
-        <button id="clear-search-btn" onclick="clearGlobalSearch()" class="hidden absolute right-3 px-2.5 py-1 rounded-lg bg-purple-100 dark:bg-purple-900 hover:bg-purple-200 text-purple-800 dark:text-purple-200 text-[11px] font-bold transition">
+          placeholder="Cari panduan PPAMB, matriks kegiatan, dokumen lini, atau berita..."
+          class="w-full pl-11 pr-20 py-2.5 rounded-2xl bg-white dark:bg-[#130f24] border border-slate-200/90 dark:border-purple-900/50 focus:border-purple-500 focus:outline-none text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition">
+        <button id="clear-search-btn" onclick="clearGlobalSearch()" class="hidden absolute right-3 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-[11px] font-semibold transition">
           Reset
         </button>
       </div>
 
-      <!-- Dropdown Hasil Pencarian Instan -->
-      <div id="search-results-box" class="hidden mt-2 bg-white/95 dark:bg-[#160d36]/95 backdrop-blur-xl border border-purple-200 dark:border-purple-700 rounded-2xl shadow-xl p-3 sm:p-4 space-y-3 z-30 relative">
-        <div class="flex items-center justify-between border-b border-purple-100 dark:border-purple-800 pb-2">
-          <span id="search-results-count" class="text-xs font-extrabold text-purple-900 dark:text-purple-200">Hasil Pencarian</span>
-          <button onclick="clearGlobalSearch()" class="text-xs text-slate-400 hover:text-slate-700 dark:hover:text-white font-semibold">Tutup ✕</button>
+      <div id="search-results-box" class="hidden mt-2 bg-white dark:bg-[#16112b] border border-slate-200 dark:border-purple-800/60 rounded-2xl shadow-lg p-3 sm:p-4 space-y-3 z-30 relative">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-purple-900/50 pb-2">
+          <span id="search-results-count" class="text-xs font-semibold text-slate-700 dark:text-slate-200">Hasil Pencarian</span>
+          <button onclick="clearGlobalSearch()" class="text-xs text-slate-400 hover:text-slate-700 dark:hover:text-white">Tutup ✕</button>
         </div>
-        <div id="search-results-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1"></div>
+        <div id="search-results-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1 smooth-scroll"></div>
       </div>
     </div>
   </header>
 
   <!-- MAIN CONTENT -->
-  <main id="beranda" class="flex-grow px-4 sm:px-8 py-3 max-w-7xl mx-auto w-full space-y-10">
+  <main id="beranda" class="flex-grow px-4 sm:px-8 py-4 max-w-7xl mx-auto w-full space-y-10">
 
-    <!-- HERO GRID: Kiri 9 Tombol Lini | Kanan Kalender Kegiatan -->
+    <!-- HERO GRID: Kiri 9 Lini | Kanan Kalender & Matriks Program PPAMB -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
       
-      <!-- KOLOM KIRI (5 Cols): 9 Tombol Lini 3x3 -->
+      <!-- KOLOM KIRI (5 Cols): Direktori Lini Kabinet -->
       <div class="lg:col-span-5 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-3">
-            <h2 class="text-xs font-extrabold uppercase tracking-wider text-purple-950/70 dark:text-purple-300/80">Direktori Lini & Biro Kabinet</h2>
-            <span class="text-[11px] text-purple-600 dark:text-purple-400 font-semibold">Klik kartu untuk akses &rarr;</span>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Direktori Lini & Biro</h2>
+            <span class="text-[11px] text-slate-400">Pilih lini untuk akses dokumen</span>
           </div>
-          <div id="lini-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div id="lini-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             <!-- Diisi otomatis via JavaScript -->
           </div>
         </div>
 
-        <!-- Quick Info Card -->
-        <div class="mt-4 rounded-2xl bg-gradient-to-br from-indigo-950 via-purple-900 to-violet-900 p-4 text-white border border-purple-400/30 shadow-md flex items-center justify-between gap-3">
+        <!-- Info Box Kabinet -->
+        <div class="mt-4 rounded-2xl bg-[#16102b] p-4 text-white border border-purple-900/40 flex items-center justify-between gap-3">
           <div>
-            <span class="inline-block px-2 py-0.5 rounded-md bg-purple-500/30 border border-purple-300/30 text-[10px] font-bold uppercase tracking-wider text-purple-200 mb-1">
-              Kabinet RESONARA 63
+            <span class="inline-block text-[11px] font-semibold text-purple-300 mb-0.5">
+              Kabinet RESONARA • Angkatan 63
             </span>
-            <p class="text-xs sm:text-sm font-bold text-white leading-snug">
-              Satu pintu akses administrasi, kalender PPAMB, & publikasi asrama.
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Akses panduan standar PPAMB, matriks program, dan publikasi kegiatan asrama dalam satu halaman.
             </p>
           </div>
-          <button onclick="openApiConfigModal()" title="Pengaturan Sinkronisasi Database" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-purple-200 shrink-0 transition">
+          <button onclick="openApiConfigModal()" title="Muat Ulang Data" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 shrink-0 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           </button>
         </div>
       </div>
 
-      <!-- KOLOM KANAN (7 Cols): Kalender Bulanan Cosmic Violet + Multi-Filter + Export .ics -->
+      <!-- KOLOM KANAN (7 Cols): Gabungan Kalender & Matriks Program PPAMB (Poin 1 & 2 MP) -->
       <div class="lg:col-span-7">
-        <div class="rounded-3xl bg-[#130b2e] border border-purple-500/50 p-4 sm:p-5 shadow-xl shadow-purple-950/15 text-white h-full flex flex-col justify-between">
+        <div class="rounded-3xl bg-[#140f26] border border-purple-900/40 p-4 sm:p-5 text-white h-full flex flex-col justify-between">
           
           <div>
-            <!-- Calendar Top Bar Controls -->
-            <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 mb-2.5 border-b border-purple-800/60">
+            <!-- Header Bar: Mode Switcher (Kalender <-> Tabel Matriks) + Export .ics -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 mb-3 border-b border-white/10">
               
-              <!-- Navigasi Bulan -->
-              <div class="flex items-center gap-2">
-                <div class="inline-flex rounded-xl overflow-hidden border border-purple-400/40 bg-purple-900/40">
-                  <button onclick="changeMonth(-1)" class="px-2.5 py-1.5 text-purple-200 hover:bg-purple-600/40 font-bold text-xs transition" title="Bulan Sebelumnya">&lt;</button>
-                  <button onclick="goToToday()" class="px-3 py-1.5 text-white hover:bg-purple-600/40 font-bold text-xs border-x border-purple-400/30 transition">Today</button>
-                  <button onclick="changeMonth(1)" class="px-2.5 py-1.5 text-purple-200 hover:bg-purple-600/40 font-bold text-xs transition" title="Bulan Berikutnya">&gt;</button>
-                </div>
-                <h2 id="cal-month-title" class="font-display text-base sm:text-xl font-bold tracking-tight text-white">
-                  November 2026
-                </h2>
+              <!-- Switcher Tampilan Kalender vs Tabel Matriks -->
+              <div class="inline-flex rounded-xl bg-white/5 p-1 border border-white/10 text-xs">
+                <button onclick="switchProgramView('calendar')" id="view-btn-calendar"
+                  class="px-3 py-1.5 rounded-lg font-semibold bg-purple-700 text-white transition">
+                  Kalender
+                </button>
+                <button onclick="switchProgramView('matrix')" id="view-btn-matrix"
+                  class="px-3 py-1.5 rounded-lg font-medium text-slate-300 hover:text-white transition">
+                  Matriks Program
+                </button>
               </div>
 
-              <!-- Export .ics All Schedule Button -->
-              <button onclick="downloadAllICS()" title="Unduh semua jadwal PPAMB ke kalender HP (.ics)"
-                class="px-3 py-1.5 rounded-xl bg-purple-800/60 hover:bg-purple-700 border border-purple-400/30 text-purple-100 text-[11px] font-bold flex items-center gap-1.5 transition">
-                <svg class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                Export .ics
+              <!-- Export .ics -->
+              <button onclick="downloadAllICS()" title="Unduh seluruh jadwal PPAMB (.ics)"
+                class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-medium flex items-center gap-1.5 transition">
+                <svg class="w-3.5 h-3.5 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                Simpan Jadwal (.ics)
               </button>
             </div>
 
-            <!-- Bar Filter Lengkap Kalender (Sasaran + Lini + Status) -->
+            <!-- Bar Filter Bersama (Sasaran + Lini + Pilar + Status) -->
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <!-- Filter Sasaran -->
-              <div class="flex items-center gap-1 bg-purple-950/90 p-1 rounded-xl text-[11px] border border-purple-700/60">
-                <button onclick="filterTimeline('ALL')" id="btn-tl-ALL" class="tl-filter-btn px-2.5 py-1 rounded-lg font-bold bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white shadow-sm">Semua</button>
-                <button onclick="filterTimeline('Insan Asrama')" id="btn-tl-IA" class="tl-filter-btn px-2.5 py-1 rounded-lg font-semibold text-purple-300 hover:text-white">IA</button>
-                <button onclick="filterTimeline('Insan Legian')" id="btn-tl-IL" class="tl-filter-btn px-2.5 py-1 rounded-lg font-semibold text-purple-300 hover:text-white">IL</button>
+              <div class="flex items-center gap-1 bg-white/5 p-1 rounded-xl text-[11px]">
+                <button onclick="filterTimeline('ALL')" id="btn-tl-ALL" class="tl-filter-btn px-2.5 py-1 rounded-lg font-semibold bg-purple-700 text-white">Semua</button>
+                <button onclick="filterTimeline('Insan Asrama')" id="btn-tl-IA" class="tl-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white">Insan Asrama</button>
+                <button onclick="filterTimeline('Insan Legian')" id="btn-tl-IL" class="tl-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white">Insan Legian</button>
               </div>
 
-              <!-- Dropdown Filter Lini & Status -->
               <div class="flex flex-wrap items-center gap-1.5">
-                <select id="cal-filter-lini" onchange="renderCalendar()" class="px-2.5 py-1.5 rounded-xl bg-purple-950/90 border border-purple-700/60 text-purple-200 text-[11px] font-semibold focus:outline-none focus:border-purple-400">
-                  <option value="ALL">Semua Lini</option>
+                <select id="cal-filter-pilar" onchange="renderProgramSection()" class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-[11px] focus:outline-none focus:border-purple-400">
+                  <option value="ALL" class="bg-[#140f26]">Semua Pilar</option>
                 </select>
-                <select id="cal-filter-status" onchange="renderCalendar()" class="px-2.5 py-1.5 rounded-xl bg-purple-950/90 border border-purple-700/60 text-purple-200 text-[11px] font-semibold focus:outline-none focus:border-purple-400">
-                  <option value="ALL">Semua Status</option>
-                  <option value="Terlaksana">Terlaksana</option>
-                  <option value="Belum">Belum Terlaksana</option>
-                  <option value="Tentatif">Tentatif</option>
+                <select id="cal-filter-lini" onchange="renderProgramSection()" class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-[11px] focus:outline-none focus:border-purple-400">
+                  <option value="ALL" class="bg-[#140f26]">Semua Lini</option>
+                </select>
+                <select id="cal-filter-status" onchange="renderProgramSection()" class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-[11px] focus:outline-none focus:border-purple-400">
+                  <option value="ALL" class="bg-[#140f26]">Semua Status</option>
+                  <option value="Terlaksana" class="bg-[#140f26]">Terlaksana</option>
+                  <option value="Belum" class="bg-[#140f26]">Belum Terlaksana</option>
+                  <option value="Tentatif" class="bg-[#140f26]">Tentatif</option>
                 </select>
               </div>
             </div>
 
-            <!-- Grid Kalender 7 Hari (Sun - Sat) -->
-            <div class="border border-purple-800/70 rounded-2xl overflow-hidden bg-[#0c0620]">
-              <div class="grid grid-cols-7 bg-purple-950/90 border-b border-purple-800/70 text-center text-[11px] font-extrabold uppercase tracking-wider text-purple-200">
-                <div class="py-2 border-r border-purple-800/50 text-pink-300">Sun</div>
-                <div class="py-2 border-r border-purple-800/50">Mon</div>
-                <div class="py-2 border-r border-purple-800/50">Tue</div>
-                <div class="py-2 border-r border-purple-800/50">Wed</div>
-                <div class="py-2 border-r border-purple-800/50">Thu</div>
-                <div class="py-2 border-r border-purple-800/50">Fri</div>
-                <div class="py-2 text-indigo-300">Sat</div>
+            <!-- VIEW A: KALENDER BULANAN -->
+            <div id="program-calendar-view">
+              <div class="flex items-center justify-between mb-2.5">
+                <h2 id="cal-month-title" class="font-display text-base sm:text-lg font-bold text-white">
+                  November 2026
+                </h2>
+                <div class="inline-flex rounded-xl overflow-hidden border border-white/10 bg-white/5">
+                  <button onclick="changeMonth(-1)" class="px-2.5 py-1 text-slate-300 hover:bg-white/10 font-semibold text-xs transition">&lt;</button>
+                  <button onclick="goToToday()" class="px-3 py-1 text-white hover:bg-white/10 font-medium text-xs border-x border-white/10 transition">Hari Ini</button>
+                  <button onclick="changeMonth(1)" class="px-2.5 py-1 text-slate-300 hover:bg-white/10 font-semibold text-xs transition">&gt;</button>
+                </div>
               </div>
 
-              <!-- Sel Tanggal Kalender -->
-              <div id="calendar-days-grid" class="grid grid-cols-7 divide-x divide-y divide-purple-900/60">
-                <!-- Diisi otomatis oleh JS -->
+              <div class="border border-white/10 rounded-2xl overflow-hidden bg-[#0e0a1c]">
+                <div class="grid grid-cols-7 bg-white/[0.04] border-b border-white/10 text-center text-[11px] font-semibold text-slate-400">
+                  <div class="py-2 border-r border-white/5 text-rose-300/80">Min</div>
+                  <div class="py-2 border-r border-white/5">Sen</div>
+                  <div class="py-2 border-r border-white/5">Sel</div>
+                  <div class="py-2 border-r border-white/5">Rab</div>
+                  <div class="py-2 border-r border-white/5">Kam</div>
+                  <div class="py-2 border-r border-white/5">Jum</div>
+                  <div class="py-2 text-indigo-300/80">Sab</div>
+                </div>
+                <div id="calendar-days-grid" class="grid grid-cols-7 divide-x divide-y divide-white/[0.06]"></div>
+              </div>
+            </div>
+
+            <!-- VIEW B: TABEL MATRIKS PROGRAM PPAMB (Poin 1 MP) -->
+            <div id="program-matrix-view" class="hidden">
+              <div class="border border-white/10 rounded-2xl overflow-hidden bg-[#0e0a1c]">
+                <div class="max-h-[430px] overflow-auto smooth-scroll">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead class="bg-[#1b1436] text-slate-300 sticky top-0 z-10 border-b border-white/10">
+                      <tr>
+                        <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Waktu</th>
+                        <th class="py-2.5 px-3 font-semibold">Program / Kegiatan</th>
+                        <th class="py-2.5 px-3 font-semibold">Pilar PPAMB</th>
+                        <th class="py-2.5 px-3 font-semibold">Output yang Diharapkan</th>
+                        <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Sasaran</th>
+                        <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Lini</th>
+                        <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="matrix-table-body" class="divide-y divide-white/[0.06] text-slate-200">
+                      <!-- Diisi otomatis via JS -->
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Footer Bar Kalender: Legend Keterangan + Agenda Tentatif -->
-          <div class="mt-3 pt-2.5 border-t border-purple-800/50 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-            <div class="flex flex-wrap items-center gap-3 text-purple-200">
-              <span class="font-bold text-purple-300">Keterangan:</span>
+          <!-- Footer Bar Kalender/Matriks -->
+          <div class="mt-3 pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <div class="flex flex-wrap items-center gap-3 text-slate-300">
               <span class="inline-flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-sm bg-violet-500 shrink-0"></span>
-                <span>Insan Asrama (IA)</span>
+                <span class="w-2.5 h-2.5 rounded-sm bg-violet-600 shrink-0"></span>
+                <span>Insan Asrama</span>
               </span>
               <span class="inline-flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-sm bg-fuchsia-500 shrink-0"></span>
-                <span>Insan Legian (IL)</span>
+                <span class="w-2.5 h-2.5 rounded-sm bg-fuchsia-600 shrink-0"></span>
+                <span>Insan Legian</span>
               </span>
             </div>
 
-            <!-- Agenda Tentatif -->
             <div id="tentatif-bar" class="hidden flex-wrap items-center gap-1.5">
-              <span class="text-purple-400 font-semibold">Tentatif:</span>
+              <span class="text-slate-400">Tentatif:</span>
               <div id="tentatif-list" class="flex flex-wrap gap-1"></div>
             </div>
           </div>
@@ -328,182 +355,207 @@
     <!-- SECTION TENGAH: Berita Kegiatan & Ringkasan Hasil Survei -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-1">
       
-      <!-- BERITA KEGIATAN YANG DILAKUKAN (8 Cols) -->
+      <!-- BERITA KEGIATAN (8 Cols) -->
       <div id="berita-section" class="lg:col-span-8 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-200 dark:border-purple-800/60 pb-2">
-          <h2 class="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-indigo-950 dark:text-purple-100">
-            BERITA KEGIATAN YANG DILAKUKAN
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-purple-900/40 pb-2.5">
+          <h2 class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            Berita & Dokumentasi Kegiatan
           </h2>
-          <!-- Filter Kategori Berita -->
-          <div id="berita-filter-pills" class="flex flex-wrap items-center gap-1.5">
-            <!-- Diisi otomatis via JS -->
-          </div>
+          <div id="berita-filter-pills" class="flex flex-wrap items-center gap-1.5"></div>
         </div>
 
-        <div id="berita-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Diisi otomatis dari Tab 3_Berita_Kegiatan -->
-        </div>
+        <div id="berita-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
 
-      <!-- INFO & HASIL SURVEI TERVERIFIKASI (4 Cols) -->
+      <!-- HASIL SURVEI (4 Cols) -->
       <div id="survei-section" class="lg:col-span-4 space-y-4">
-        <div class="flex items-center justify-between border-b border-purple-200 dark:border-purple-800/60 pb-2">
-          <h2 class="font-display text-base sm:text-lg font-bold uppercase tracking-wide text-indigo-950 dark:text-purple-100">
-            HASIL SURVEI & EVALUASI
+        <div class="flex items-center justify-between border-b border-slate-200 dark:border-purple-900/40 pb-2.5">
+          <h2 class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            Evaluasi & Hasil Survei
           </h2>
-          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-200 border border-violet-200 dark:border-violet-700 font-bold">Approved</span>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-medium">Terverifikasi</span>
         </div>
 
-        <div id="survei-list" class="bg-white/90 dark:bg-[#130b2e]/90 backdrop-blur-md rounded-2xl border border-purple-200/80 dark:border-purple-800/60 p-4 shadow-sm space-y-4">
-          <!-- Diisi otomatis dari Tab 4_Info_Survei -->
-        </div>
+        <div id="survei-list" class="bg-white dark:bg-[#130f24] rounded-2xl border border-slate-200/80 dark:border-purple-900/40 p-4 space-y-4"></div>
       </div>
 
     </section>
 
   </main>
 
-  <!-- FOOTER: INFORMASI KONTAK -->
-  <footer class="mt-12 bg-[#110929] text-white border-t-4 border-violet-600">
+  <!-- FOOTER -->
+  <footer class="mt-14 bg-[#110c21] text-white border-t border-purple-900/40">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 py-8 text-center">
-      <h3 class="font-display text-sm sm:text-base font-bold uppercase tracking-widest text-purple-300 mb-4">
-        INFORMASI KONTAK
+      <h3 class="font-display text-xs sm:text-sm font-semibold uppercase tracking-widest text-slate-400 mb-4">
+        Informasi Kontak & Narahubung
       </h3>
       
-      <div id="kontak-list" class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 mb-6 text-xs sm:text-sm">
-        <!-- Diisi otomatis dari Tab 5_Informasi_Kontak -->
-      </div>
+      <div id="kontak-list" class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-6 text-xs sm:text-sm"></div>
 
-      <p class="text-xs text-purple-300/60">
-        &copy; 2026 Kabinet RESONARA — Senior Resident 63 Digital Ecosystem. All rights reserved.
+      <p class="text-xs text-slate-500">
+        &copy; 2026 Kabinet RESONARA — Senior Resident 63 Asrama PPKU IPB University.
       </p>
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 1: POPUP DETAIL LINI (Tema Cosmic Violet)                       -->
+  <!-- MODAL 1: POPUP DETAIL LINI (Mendukung Pilar, SOP & [LOCK] Khusus SR)  -->
   <!-- ===================================================================== -->
-  <div id="lini-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/75 backdrop-blur-sm p-4" onclick="closeLiniModal(event)">
-    <div class="modal-purple w-full max-w-lg rounded-3xl border border-purple-400/40 shadow-2xl overflow-hidden text-white p-6 relative" onclick="event.stopPropagation()">
-      <button onclick="hideLiniModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-purple-200 hover:text-white transition">✕</button>
+  <div id="lini-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" onclick="closeLiniModal(event)">
+    <div class="modal-surface w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden text-white p-6 relative" onclick="event.stopPropagation()">
+      <button onclick="hideLiniModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white transition">✕</button>
 
       <div class="flex items-start gap-3.5 mb-4 pr-8">
-        <div class="w-11 h-11 rounded-2xl bg-violet-600/30 border border-purple-400/40 flex items-center justify-center text-purple-200 shrink-0 mt-0.5">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        <div class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-400/25 flex items-center justify-center text-purple-300 shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
         </div>
         <div>
-          <h3 id="modal-lini-title" class="font-display text-lg sm:text-xl font-bold text-white leading-tight">BPH</h3>
-          <p id="modal-lini-sub" class="text-xs text-purple-300 font-medium mt-0.5">Subjudul</p>
+          <h3 id="modal-lini-title" class="font-display text-lg font-bold text-white leading-tight">MP</h3>
+          <p id="modal-lini-sub" class="text-xs text-purple-300 mt-0.5">Subjudul</p>
         </div>
       </div>
 
-      <p id="modal-lini-desc" class="text-xs sm:text-sm text-purple-100/80 leading-relaxed mb-5 pb-4 border-b border-purple-500/25"></p>
+      <p id="modal-lini-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5 pb-4 border-b border-white/10"></p>
 
-      <div id="modal-lini-menus" class="space-y-2.5 mb-6"></div>
+      <div id="modal-lini-menus" class="space-y-2.5 mb-6 max-h-[340px] overflow-y-auto pr-1 smooth-scroll"></div>
 
-      <button onclick="hideLiniModal()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-purple-400/30 text-xs sm:text-sm font-semibold text-purple-100 transition">
-        &larr; Kembali ke Menu Utama
+      <button onclick="hideLiniModal()" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs sm:text-sm font-medium text-slate-200 transition">
+        Tutup
       </button>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 2: POPUP DETAIL AGENDA KALENDER + REMINDER BUTTONS              -->
+  <!-- MODAL 2: POPUP PIN AKSES KHUSUS SR (Poin 5 & 6 MP)                     -->
   <!-- ===================================================================== -->
-  <div id="event-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closeEventModal()">
-    <div class="modal-purple w-full max-w-md rounded-3xl border border-purple-400/40 shadow-2xl text-white p-6 relative" onclick="event.stopPropagation()">
-      <button onclick="closeEventModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-purple-200 hover:text-white">✕</button>
+  <div id="pin-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closePinModal()">
+    <div class="modal-surface w-full max-w-sm rounded-3xl shadow-2xl text-white p-6 relative" onclick="event.stopPropagation()">
+      <button onclick="closePinModal()" class="absolute top-4 right-4 w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-400 hover:text-white text-xs">✕</button>
       
-      <div class="flex items-center gap-2 mb-2">
-        <span id="ev-badge-sasaran" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-violet-600 text-white">Insan Asrama</span>
-        <span id="ev-badge-status" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-200 border border-purple-400/30">Terlaksana</span>
+      <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300 mb-3">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
       </div>
 
-      <h3 id="ev-title" class="font-display text-lg sm:text-xl font-bold text-white mb-1">Nama Kegiatan</h3>
-      <p id="ev-tema" class="text-xs text-fuchsia-300 font-medium mb-4"></p>
+      <h3 class="font-display text-base font-bold text-white mb-1">Akses Terbatas Khusus SR</h3>
+      <p id="pin-target-label" class="text-xs text-slate-300 mb-4 leading-relaxed">
+        Dokumen ini dikhususkan bagi Senior Resident 63. Masukkan kode akses internal untuk melanjutkan.
+      </p>
 
-      <div class="bg-white/5 border border-purple-500/25 rounded-2xl p-3.5 space-y-2 text-xs mb-4">
-        <div class="flex justify-between">
-          <span class="text-purple-300">Waktu Pelaksanaan:</span>
-          <span id="ev-waktu" class="font-bold text-white text-right">-</span>
+      <input id="sr-pin-input" type="password" onkeydown="if(event.key==='Enter') verifySrPin()" placeholder="Masukkan PIN Internal SR..."
+        class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 focus:border-purple-400 focus:outline-none text-sm text-white placeholder-slate-500 mb-2">
+      <p id="sr-pin-error" class="hidden text-xs text-rose-400 mb-3">Kode akses tidak sesuai. Silakan coba lagi.</p>
+
+      <button onclick="verifySrPin()" class="w-full py-2.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-semibold transition mt-1">
+        Buka Dokumen
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: POPUP DETAIL AGENDA (Lengkap dengan Pilar, Output & G-Cal)   -->
+  <!-- ===================================================================== -->
+  <div id="event-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" onclick="if(event.target===this) closeEventModal()">
+    <div class="modal-surface w-full max-w-md rounded-3xl shadow-2xl text-white p-6 relative" onclick="event.stopPropagation()">
+      <button onclick="closeEventModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white">✕</button>
+      
+      <div class="flex flex-wrap items-center gap-2 mb-2.5">
+        <span id="ev-badge-sasaran" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-600 text-white">Insan Asrama</span>
+        <span id="ev-badge-status" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/10 text-slate-200">Terlaksana</span>
+        <span id="ev-badge-pilar" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-purple-500/20 text-purple-200 border border-purple-400/25">Pilar</span>
+      </div>
+
+      <h3 id="ev-title" class="font-display text-lg font-bold text-white mb-1">Nama Kegiatan</h3>
+      <p id="ev-tema" class="text-xs text-purple-300 mb-4"></p>
+
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-3.5 space-y-2 text-xs mb-4">
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">Waktu:</span>
+          <span id="ev-waktu" class="font-semibold text-white text-right">-</span>
         </div>
-        <div class="flex justify-between">
-          <span class="text-purple-300">Lini Pelaksana:</span>
-          <span id="ev-lini" class="font-bold text-violet-300">-</span>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">Lini Pelaksana:</span>
+          <span id="ev-lini" class="font-semibold text-purple-300">-</span>
         </div>
-        <div class="flex justify-between">
-          <span class="text-purple-300">Bobot Learning Hours:</span>
-          <span id="ev-lh" class="font-bold text-fuchsia-300">-</span>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">Learning Hours:</span>
+          <span id="ev-lh" class="font-semibold text-slate-200">-</span>
         </div>
       </div>
 
-      <p id="ev-desc" class="text-xs text-purple-100/85 leading-relaxed max-h-36 overflow-y-auto pr-1 cal-scroll mb-4"></p>
+      <!-- Output yang Diharapkan (Poin 3 MP) -->
+      <div id="ev-output-box" class="hidden bg-purple-950/50 border border-purple-500/25 rounded-xl p-3 mb-4">
+        <p class="text-[11px] font-semibold text-purple-300 mb-0.5">Output yang Diharapkan:</p>
+        <p id="ev-output-text" class="text-xs text-slate-200 leading-relaxed"></p>
+      </div>
 
-      <!-- Tombol Pengingat (Google Calendar & Single .ics) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
+      <p id="ev-desc" class="text-xs text-slate-300 leading-relaxed max-h-32 overflow-y-auto pr-1 smooth-scroll mb-4"></p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2.5">
         <a id="ev-gcal-link" href="#" target="_blank" rel="noopener"
-           class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow transition">
+           class="py-2.5 px-3 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          Ingatkan (G-Cal)
+          Tambah ke G-Cal
         </a>
         <button id="ev-ics-btn"
-           class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-purple-400/30 text-purple-100 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-          <svg class="w-4 h-4 shrink-0 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-          Simpan .ics
+           class="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+          <svg class="w-4 h-4 shrink-0 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Unduh .ics
         </button>
       </div>
 
-      <button onclick="closeEventModal()" class="w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-purple-300 transition">Tutup Detail</button>
+      <button onclick="closeEventModal()" class="w-full py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white transition">Tutup</button>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 3: POPUP DETAIL BERITA                                          -->
+  <!-- MODAL 4: POPUP DETAIL BERITA                                          -->
   <!-- ===================================================================== -->
-  <div id="berita-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closeBeritaModal()">
-    <div class="bg-white dark:bg-[#160d36] w-full max-w-xl rounded-3xl shadow-2xl overflow-hidden text-slate-800 dark:text-slate-100 border border-purple-200 dark:border-purple-700 relative" onclick="event.stopPropagation()">
-      <img id="bmodal-img" src="" alt="Foto Berita" class="w-full h-56 object-cover bg-purple-100">
-      <button onclick="closeBeritaModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-indigo-950/75 text-white hover:bg-indigo-950 flex items-center justify-center">✕</button>
+  <div id="berita-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" onclick="if(event.target===this) closeBeritaModal()">
+    <div class="bg-white dark:bg-[#140f26] w-full max-w-xl rounded-3xl shadow-2xl overflow-hidden text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-purple-900/50 relative" onclick="event.stopPropagation()">
+      <img id="bmodal-img" src="" alt="Foto Berita" class="w-full h-56 object-cover bg-slate-100 dark:bg-purple-950">
+      <button onclick="closeBeritaModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 text-white hover:bg-black/80 flex items-center justify-center transition">✕</button>
       <div class="p-6">
-        <div class="flex items-center gap-2 text-xs text-purple-700 dark:text-purple-300 font-bold mb-1.5">
+        <div class="flex items-center gap-2 text-xs text-purple-700 dark:text-purple-300 font-semibold mb-1.5">
           <span id="bmodal-cat">Kategori</span>
           <span>•</span>
-          <span id="bmodal-date" class="text-slate-500 dark:text-slate-400 font-medium">Tanggal</span>
+          <span id="bmodal-date" class="text-slate-500 dark:text-slate-400 font-normal">Tanggal</span>
         </div>
-        <h3 id="bmodal-title" class="font-display text-lg sm:text-xl font-bold text-indigo-950 dark:text-white mb-3">Judul Berita</h3>
-        <p id="bmodal-body" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line mb-5">Isi berita lengkap.</p>
-        <button onclick="closeBeritaModal()" class="px-5 py-2 rounded-xl bg-purple-900 hover:bg-purple-800 text-white text-xs font-bold">Tutup Berita</button>
+        <h3 id="bmodal-title" class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-3">Judul Berita</h3>
+        <p id="bmodal-body" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line mb-5 max-h-64 overflow-y-auto smooth-scroll">Isi berita lengkap.</p>
+        <button onclick="closeBeritaModal()" class="px-5 py-2 rounded-xl bg-purple-900 hover:bg-purple-800 text-white text-xs font-semibold transition">Tutup Berita</button>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 4: STATUS & KONFIGURASI API SPREADSHEET                         -->
+  <!-- MODAL 5: KONFIGURASI SINKRONISASI                                     -->
   <!-- ===================================================================== -->
-  <div id="api-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closeApiConfigModal()">
-    <div class="bg-white dark:bg-[#160d36] w-full max-w-md rounded-3xl shadow-2xl p-6 text-slate-800 dark:text-slate-100 border border-purple-200 dark:border-purple-700" onclick="event.stopPropagation()">
+  <div id="api-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" onclick="if(event.target===this) closeApiConfigModal()">
+    <div class="bg-white dark:bg-[#140f26] w-full max-w-md rounded-3xl shadow-2xl p-6 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-purple-900/50" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="font-display text-base font-bold text-indigo-950 dark:text-white">Sinkronisasi Database</h3>
+        <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Pembaruan Data Portal</h3>
         <button onclick="closeApiConfigModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white">✕</button>
       </div>
       <p class="text-xs text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">
-        Data portal ini terhubung otomatis ke Google Spreadsheet <strong>DB_RESONARA_PORTAL_HUB-v2</strong>. Klik tombol di bawah untuk memuat ulang data terbaru.
+        Data portal diambil secara otomatis dari database Kabinet RESONARA. Klik tombol di bawah untuk menyinkronkan pembaruan terbaru.
       </p>
-      <input id="api-url-input" type="url" class="w-full px-3 py-2 text-xs border border-purple-200 dark:border-purple-700 rounded-xl focus:outline-none focus:border-purple-600 mb-4 font-mono bg-purple-50/50 dark:bg-purple-950/60 dark:text-white">
+      <input id="api-url-input" type="url" class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-purple-800 rounded-xl focus:outline-none focus:border-purple-600 mb-4 font-mono bg-slate-50 dark:bg-white/5 dark:text-white">
       <div class="flex items-center justify-end gap-2">
-        <button onclick="resetApiUrl()" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-purple-900">Reset Default</button>
-        <button onclick="saveAndSyncApi()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-bold shadow">Sinkronkan Sekarang</button>
+        <button onclick="resetApiUrl()" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5">Reset Default</button>
+        <button onclick="saveAndSyncApi()" class="px-4 py-2 rounded-xl bg-purple-800 hover:bg-purple-700 text-white text-xs font-semibold">Muat Ulang Data</button>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT ENGINE: DARK MODE, COUNTDOWN, REMINDER, SEARCH & CALENDAR  -->
+  <!-- JAVASCRIPT ENGINE                                                     -->
   <!-- ===================================================================== -->
   <script>
     const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAi1VKeGQKHFoeVgmi_8JHaruHDkXW1rcuDss25G2rBnaCQqGTDqW8p3AqQtBiM8u3/exec";
+    
+    // PIN Akses untuk dokumen bertanda [LOCK] (Panduan SR & Dashboard Monitoring)
+    const SR_ACCESS_PIN = "RESONARA63";
 
-    // Inisialisasi Dark Mode dari localStorage
     if (localStorage.getItem('resonara_theme') === 'dark') {
       document.documentElement.classList.add('dark');
     }
@@ -514,28 +566,27 @@
       localStorage.setItem('resonara_theme', html.classList.contains('dark') ? 'dark' : 'light');
     }
 
-    const FALLBACK_DATA = {
-      lini: [
-        { Kode_Lini: "BPH", Nama_Lini: "Badan Pengurus Harian", Subjudul_Singkat: "Manajemen Utama & Koordinasi Kabinet", Deskripsi_Lini: "Bertanggung jawab atas arah kebijakan strategis, koordinasi lintas lini/biro, administrasi kesekretariatan, serta pengelolaan keuangan organisasi.", Menu1_Judul: "Struktur Kabinet & Tupoksi", Menu1_Sub: "Bagan kepengurusan & pembagian kerja", Menu1_Link: "COMING_SOON" }
-      ],
+    let appState = {
+      lini: [],
       timeline: [],
       berita: [],
       survei: [],
       kontak: []
     };
 
-    let appState = { ...FALLBACK_DATA };
     let currentTimelineFilter = 'ALL';
     let currentBeritaFilter = 'ALL';
+    let currentProgramView = 'calendar';
     let countdownInterval = null;
+    let pendingLockedUrl = '';
 
     const todayDate = new Date();
     let calYear = todayDate.getFullYear();
     let calMonth = todayDate.getMonth();
 
     const MONTH_NAMES_FULL = [
-      "January", "February", "March", "April", "May", "June",
-      "July", "August", "September", "October", "November", "December"
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
     ];
 
     const SHORT_MONTH_TO_INDEX = {
@@ -557,21 +608,21 @@
         const json = await res.json();
 
         if (json.status === 'success' && json.data) {
-          appState.lini = json.data.lini || appState.lini;
+          appState.lini = json.data.lini || [];
           appState.timeline = json.data.timeline || [];
           appState.berita = json.data.berita || [];
           appState.survei = json.data.survei || [];
           appState.kontak = json.data.kontak || [];
 
-          badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-100 dark:bg-violet-950 text-violet-800 dark:text-violet-200 border border-violet-300 dark:border-violet-700";
-          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-violet-600"></span> Live Google Sheets`;
+          badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50";
+          badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Terhubung`;
         } else {
           throw new Error(json.message || "Respon tidak valid");
         }
       } catch (err) {
-        console.warn("Gagal sync API:", err);
-        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-800 border border-rose-300";
-        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span> Gagal Sync`;
+        console.warn("Gagal memuat data:", err);
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-rose-50 text-rose-700 border border-rose-200";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Offline`;
       }
 
       populateDynamicFilters();
@@ -581,18 +632,22 @@
 
     function renderAll() {
       renderLiniGrid();
-      renderCalendar();
+      renderProgramSection();
       renderBeritaList();
       renderSurveiList();
       renderKontakList();
     }
 
-    // Isi opsi dropdown Lini di kalender & pill kategori di berita
     function populateDynamicFilters() {
       const liniSelect = document.getElementById('cal-filter-lini');
       const uniqueLinis = [...new Set(appState.timeline.map(t => String(t.Lini_Pelaksana || '').trim()).filter(Boolean))];
-      liniSelect.innerHTML = `<option value="ALL">Semua Lini</option>` +
-        uniqueLinis.map(l => `<option value="${l}">${l}</option>`).join('');
+      liniSelect.innerHTML = `<option value="ALL" class="bg-[#140f26]">Semua Lini</option>` +
+        uniqueLinis.map(l => `<option value="${l}" class="bg-[#140f26]">${l}</option>`).join('');
+
+      const pilarSelect = document.getElementById('cal-filter-pilar');
+      const uniquePilars = [...new Set(appState.timeline.map(t => String(t.Pilar_PPAMB || '').trim()).filter(p => p && p !== '-'))];
+      pilarSelect.innerHTML = `<option value="ALL" class="bg-[#140f26]">Semua Pilar</option>` +
+        uniquePilars.map(p => `<option value="${p}" class="bg-[#140f26]">${p}</option>`).join('');
 
       const beritaPills = document.getElementById('berita-filter-pills');
       const uniqueCats = [...new Set(appState.berita.map(b => String(b.Kategori_Lini || '').trim()).filter(Boolean))];
@@ -600,8 +655,8 @@
         const label = cat === 'ALL' ? 'Semua' : cat;
         const active = currentBeritaFilter === cat;
         const cls = active
-          ? 'bg-purple-700 text-white font-bold'
-          : 'bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-200 hover:bg-purple-200 font-semibold';
+          ? 'bg-purple-800 text-white font-semibold'
+          : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 font-medium';
         return `<button onclick="setBeritaFilter('${cat}')" class="px-2.5 py-1 rounded-full text-[11px] transition ${cls}">${label}</button>`;
       }).join('');
     }
@@ -612,9 +667,95 @@
       renderBeritaList();
     }
 
-    // =========================================================================
-    // LIVE COUNTDOWN BANNER KEGIATAN TERDEKAT
-    // =========================================================================
+    // SWITCHER KALENDER <-> TABEL MATRIKS PROGRAM
+    function switchProgramView(mode) {
+      currentProgramView = mode;
+      const calView = document.getElementById('program-calendar-view');
+      const matView = document.getElementById('program-matrix-view');
+      const btnCal = document.getElementById('view-btn-calendar');
+      const btnMat = document.getElementById('view-btn-matrix');
+
+      if (mode === 'calendar') {
+        calView.classList.remove('hidden');
+        matView.classList.add('hidden');
+        btnCal.className = "px-3 py-1.5 rounded-lg font-semibold bg-purple-700 text-white transition";
+        btnMat.className = "px-3 py-1.5 rounded-lg font-medium text-slate-300 hover:text-white transition";
+      } else {
+        calView.classList.add('hidden');
+        matView.classList.remove('hidden');
+        btnMat.className = "px-3 py-1.5 rounded-lg font-semibold bg-purple-700 text-white transition";
+        btnCal.className = "px-3 py-1.5 rounded-lg font-medium text-slate-300 hover:text-white transition";
+      }
+      renderProgramSection();
+    }
+
+    function getFilteredTimelineEvents() {
+      const selectedLini = document.getElementById('cal-filter-lini').value;
+      const selectedPilar = document.getElementById('cal-filter-pilar').value;
+      const selectedStatus = document.getElementById('cal-filter-status').value;
+
+      return appState.timeline
+        .map((ev, originalIdx) => ({ ...ev, _idx: originalIdx }))
+        .filter(ev => {
+          const matchSasaran = currentTimelineFilter === 'ALL' ||
+            String(ev.Sasaran || '').toLowerCase().includes(currentTimelineFilter.toLowerCase());
+          const matchLini = selectedLini === 'ALL' ||
+            String(ev.Lini_Pelaksana || '').trim() === selectedLini;
+          const matchPilar = selectedPilar === 'ALL' ||
+            String(ev.Pilar_PPAMB || '').trim() === selectedPilar;
+
+          const parsed = parseEventDays(ev);
+          const rawStatus = String(ev.Status_Pelaksanaan || '').toLowerCase();
+          let matchStatus = true;
+          if (selectedStatus === 'Terlaksana') {
+            matchStatus = rawStatus.includes('terlaksana') && !rawStatus.includes('belum');
+          } else if (selectedStatus === 'Belum') {
+            matchStatus = rawStatus.includes('belum') || (!rawStatus.includes('terlaksana') && parsed.monthIdx !== null);
+          } else if (selectedStatus === 'Tentatif') {
+            matchStatus = parsed.monthIdx === null || rawStatus.includes('tentatif');
+          }
+
+          return matchSasaran && matchLini && matchPilar && matchStatus;
+        });
+    }
+
+    function renderProgramSection() {
+      const filtered = getFilteredTimelineEvents();
+      if (currentProgramView === 'calendar') {
+        renderCalendar(filtered);
+      } else {
+        renderMatrixTable(filtered);
+      }
+    }
+
+    function renderMatrixTable(filteredEvents) {
+      const tbody = document.getElementById('matrix-table-body');
+      if (filteredEvents.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Tidak ada program yang sesuai dengan filter yang dipilih.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filteredEvents.map(ev => {
+        const isIL = String(ev.Sasaran || '').toLowerCase().includes('legian');
+        const sasaranBadge = isIL
+          ? `<span class="px-2 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300 text-[10px] font-semibold">IL</span>`
+          : `<span class="px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 text-[10px] font-semibold">IA</span>`;
+
+        return `
+          <tr onclick="openEventModal(${ev._idx})" class="hover:bg-white/[0.04] cursor-pointer transition">
+            <td class="py-2.5 px-3 whitespace-nowrap text-slate-300">${ev.Waktu_Pelaksanaan_Lengkap || `${ev.Tanggal_Angka} ${ev.Bulan_Singkat}`}</td>
+            <td class="py-2.5 px-3 font-semibold text-white">${ev.Nama_Kegiatan}</td>
+            <td class="py-2.5 px-3 text-purple-300">${ev.Pilar_PPAMB || '-'}</td>
+            <td class="py-2.5 px-3 text-slate-300 max-w-[220px] line-clamp-2">${ev.Output_Kegiatan || ev.Deskripsi_Kegiatan || '-'}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap">${sasaranBadge}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap text-slate-300">${ev.Lini_Pelaksana || '-'}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap text-slate-400">${ev.Status_Pelaksanaan || '-'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // COUNTDOWN AGENDA TERDEKAT
     function initCountdownBanner() {
       const now = new Date();
       let upcoming = [];
@@ -641,7 +782,7 @@
       banner.classList.remove('hidden');
       banner.classList.add('flex');
       document.getElementById('cd-event-name').textContent = next.ev.Nama_Kegiatan;
-      document.getElementById('cd-event-date').textContent = `(${next.ev.Waktu_Pelaksanaan_Lengkap || `${next.ev.Tanggal_Angka} ${next.ev.Bulan_Singkat}`})`;
+      document.getElementById('cd-event-date').textContent = `• ${next.ev.Waktu_Pelaksanaan_Lengkap || `${next.ev.Tanggal_Angka} ${next.ev.Bulan_Singkat}`}`;
       document.getElementById('cd-detail-btn').onclick = () => openEventModal(next.idx);
 
       if (countdownInterval) clearInterval(countdownInterval);
@@ -649,23 +790,20 @@
       function updateTick() {
         const diff = next.startDate - new Date();
         if (diff <= 0) {
-          document.getElementById('cd-timer').textContent = "Sedang Berlangsung!";
+          document.getElementById('cd-timer').textContent = "Hari Ini";
           return;
         }
         const days = Math.floor(diff / (1000 * 60 * 60 * 24));
         const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
         const mins = Math.floor((diff / (1000 * 60)) % 60);
-        const secs = Math.floor((diff / 1000) % 60);
-        document.getElementById('cd-timer').textContent = `dalam ${days}h ${hours}j ${mins}m ${secs}d`;
+        document.getElementById('cd-timer').textContent = `${days} hari ${hours} jam ${mins} mnt`;
       }
 
       updateTick();
-      countdownInterval = setInterval(updateTick, 1000);
+      countdownInterval = setInterval(updateTick, 30000);
     }
 
-    // =========================================================================
-    // GLOBAL LIVE SEARCH + KEYWORD HIGHLIGHT
-    // =========================================================================
+    // SEARCH + KEYWORD HIGHLIGHT
     function highlightMatch(text, query) {
       const safeText = String(text || '');
       if (!query) return safeText;
@@ -694,25 +832,22 @@
       let results = [];
 
       appState.lini.forEach((lini, lIdx) => {
-        const liniMatch = `${lini.Kode_Lini} ${lini.Nama_Lini} ${lini.Deskripsi_Lini}`.toLowerCase().includes(q);
-        if (liniMatch) {
+        if (`${lini.Kode_Lini} ${lini.Nama_Lini} ${lini.Deskripsi_Lini}`.toLowerCase().includes(q)) {
           results.push({
             type: 'Lini Kabinet',
-            badgeClass: 'bg-indigo-100 text-indigo-800',
             title: `${lini.Kode_Lini} — ${lini.Nama_Lini}`,
-            sub: lini.Subjudul_Singkat || 'Klik untuk buka dokumen lini',
+            sub: lini.Subjudul_Singkat || 'Buka direktori lini',
             action: `openLiniModal(${lIdx})`
           });
         }
-        [1, 2, 3, 4].forEach(num => {
+        [1, 2, 3, 4, 5, 6].forEach(num => {
           const mTitle = lini[`Menu${num}_Judul`];
           const mSub = lini[`Menu${num}_Sub`];
           if (mTitle && `${mTitle} ${mSub}`.toLowerCase().includes(q)) {
             results.push({
               type: `Dokumen (${lini.Kode_Lini})`,
-              badgeClass: 'bg-purple-100 text-purple-800',
-              title: mTitle,
-              sub: mSub || `Tersedia di menu ${lini.Kode_Lini}`,
+              title: mTitle.replace(/^\[LOCK\]\s*/i, ''),
+              sub: mSub || `Menu ${lini.Kode_Lini}`,
               action: `openLiniModal(${lIdx})`
             });
           }
@@ -720,12 +855,11 @@
       });
 
       appState.timeline.forEach((ev, eIdx) => {
-        if (`${ev.Nama_Kegiatan} ${ev.Lini_Pelaksana} ${ev.Tema_Kegiatan} ${ev.Sasaran}`.toLowerCase().includes(q)) {
+        if (`${ev.Nama_Kegiatan} ${ev.Lini_Pelaksana} ${ev.Pilar_PPAMB || ''} ${ev.Output_Kegiatan || ''} ${ev.Sasaran}`.toLowerCase().includes(q)) {
           results.push({
-            type: 'Agenda Kalender',
-            badgeClass: 'bg-fuchsia-100 text-fuchsia-800',
+            type: 'Program PPAMB',
             title: ev.Nama_Kegiatan,
-            sub: `${ev.Waktu_Pelaksanaan_Lengkap || ev.Bulan_Singkat} • ${ev.Sasaran}`,
+            sub: `${ev.Waktu_Pelaksanaan_Lengkap || ev.Bulan_Singkat} • ${ev.Pilar_PPAMB || ev.Sasaran}`,
             action: `openEventModal(${eIdx})`
           });
         }
@@ -734,8 +868,7 @@
       appState.berita.forEach((b, bIdx) => {
         if (`${b.Judul_Berita} ${b.Ringkasan_Singkat} ${b.Kategori_Lini}`.toLowerCase().includes(q)) {
           results.push({
-            type: 'Berita Kegiatan',
-            badgeClass: 'bg-violet-100 text-violet-800',
+            type: 'Berita',
             title: b.Judul_Berita,
             sub: `${b.Kategori_Lini} • ${b.Tanggal}`,
             action: `openBeritaModal(${bIdx})`
@@ -743,84 +876,74 @@
         }
       });
 
-      countEl.textContent = `Ditemukan ${results.length} hasil untuk "${rawQ}"`;
+      countEl.textContent = `${results.length} hasil ditemukan`;
 
       if (results.length === 0) {
-        list.innerHTML = `<p class="text-xs text-slate-500 dark:text-purple-300 col-span-2 py-2">Tidak ditemukan dokumen, jadwal, atau berita dengan kata kunci tersebut.</p>`;
+        list.innerHTML = `<p class="text-xs text-slate-500 col-span-2 py-2">Tidak ditemukan hasil untuk "${rawQ}".</p>`;
         return;
       }
 
       list.innerHTML = results.map(r => `
-        <button onclick="${r.action}; clearGlobalSearch();" class="text-left p-3 rounded-xl border border-purple-100 dark:border-purple-800 hover:border-purple-400 bg-purple-50/40 dark:bg-purple-950/50 hover:bg-purple-50 dark:hover:bg-purple-900/50 transition flex flex-col justify-between">
+        <button onclick="${r.action}; clearGlobalSearch();" class="text-left p-3 rounded-xl border border-slate-200/80 dark:border-purple-900/50 hover:border-purple-400 bg-slate-50/70 dark:bg-white/[0.03] transition">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${r.badgeClass}">${r.type}</span>
-            <span class="text-xs text-purple-600 dark:text-purple-300 font-bold">Buka &rarr;</span>
+            <span class="text-[10px] font-semibold text-purple-700 dark:text-purple-300">${r.type}</span>
+            <span class="text-xs text-slate-400">&rarr;</span>
           </div>
-          <p class="text-xs font-extrabold text-slate-900 dark:text-white line-clamp-1">${highlightMatch(r.title, rawQ)}</p>
-          <p class="text-[11px] text-slate-500 dark:text-purple-300/80 line-clamp-1">${highlightMatch(r.sub, rawQ)}</p>
+          <p class="text-xs font-bold text-slate-900 dark:text-white line-clamp-1">${highlightMatch(r.title, rawQ)}</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">${highlightMatch(r.sub, rawQ)}</p>
         </button>
       `).join('');
     }
 
     function clearGlobalSearch() {
-      const input = document.getElementById('global-search-input');
-      input.value = '';
+      document.getElementById('global-search-input').value = '';
       document.getElementById('search-results-box').classList.add('hidden');
       document.getElementById('clear-search-btn').classList.add('hidden');
     }
 
-    // =========================================================================
-    // 1. RENDER 9 TOMBOL LINI
-    // =========================================================================
+    // 1. RENDER 9 LINI
     function renderLiniGrid() {
       const container = document.getElementById('lini-grid');
       container.innerHTML = appState.lini.map((item, idx) => `
-        <button onclick="openLiniModal(${idx})" class="lini-card text-left p-3.5 rounded-2xl border border-purple-500/30 text-white flex flex-col justify-between min-h-[104px] group">
+        <button onclick="openLiniModal(${idx})" class="lini-card text-left p-3.5 rounded-2xl text-white flex flex-col justify-between min-h-[96px] group">
           <div class="flex items-center justify-between w-full mb-1.5">
-            <span class="font-display text-xs sm:text-sm font-bold text-purple-300 tracking-wide group-hover:text-fuchsia-300 transition">
-              &lt; ${item.Kode_Lini}
+            <span class="font-display text-xs sm:text-sm font-bold text-purple-300 tracking-wide">
+              ${item.Kode_Lini}
             </span>
-            <span class="w-6 h-6 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-200 group-hover:bg-violet-600 group-hover:text-white transition text-xs">
-              ↗
+            <span class="text-slate-400 group-hover:text-purple-300 group-hover:translate-x-0.5 transition text-xs">
+              &rarr;
             </span>
           </div>
-          <p class="text-[11px] sm:text-xs font-semibold text-slate-100 leading-snug line-clamp-2">
+          <p class="text-[11px] sm:text-xs font-medium text-slate-200 leading-snug line-clamp-2">
             ${item.Nama_Lini}
           </p>
         </button>
       `).join('');
     }
 
-    // =========================================================================
-    // 2. CALENDAR ENGINE + MULTI-FILTER + GOOGLE CALENDAR & .ICS EXPORT
-    // =========================================================================
+    // 2. CALENDAR ENGINE
     function changeMonth(delta) {
       calMonth += delta;
-      if (calMonth > 11) {
-        calMonth = 0;
-        calYear++;
-      } else if (calMonth < 0) {
-        calMonth = 11;
-        calYear--;
-      }
-      renderCalendar();
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      else if (calMonth < 0) { calMonth = 11; calYear--; }
+      renderProgramSection();
     }
 
     function goToToday() {
       const now = new Date();
       calYear = now.getFullYear();
       calMonth = now.getMonth();
-      renderCalendar();
+      renderProgramSection();
     }
 
     function filterTimeline(sasaran) {
       currentTimelineFilter = sasaran;
       document.querySelectorAll('.tl-filter-btn').forEach(btn => {
-        btn.className = "tl-filter-btn px-2.5 py-1 rounded-lg font-semibold text-purple-300 hover:text-white";
+        btn.className = "tl-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white";
       });
       const activeId = sasaran === 'ALL' ? 'btn-tl-ALL' : (sasaran.includes('Asrama') ? 'btn-tl-IA' : 'btn-tl-IL');
-      document.getElementById(activeId).className = "tl-filter-btn px-2.5 py-1 rounded-lg font-bold bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white shadow-sm";
-      renderCalendar();
+      document.getElementById(activeId).className = "tl-filter-btn px-2.5 py-1 rounded-lg font-semibold bg-purple-700 text-white";
+      renderProgramSection();
     }
 
     function parseEventDays(row) {
@@ -850,16 +973,13 @@
     }
 
     function pad2(n) { return String(n).padStart(2, '0'); }
-
-    function formatGCalDate(year, monthIdx, day) {
-      return `${year}${pad2(monthIdx + 1)}${pad2(day)}`;
-    }
+    function formatGCalDate(year, monthIdx, day) { return `${year}${pad2(monthIdx + 1)}${pad2(day)}`; }
 
     function buildGoogleCalendarUrl(ev) {
       const parsed = parseEventDays(ev);
       const title = encodeURIComponent(`[RESONARA] ${ev.Nama_Kegiatan}`);
       const details = encodeURIComponent(
-        `Sasaran: ${ev.Sasaran || '-'}\nLini Pelaksana: ${ev.Lini_Pelaksana || '-'}\nLearning Hours: ${ev.Learning_Hours || 0} Jam\n\n${ev.Deskripsi_Kegiatan || ''}`
+        `Pilar: ${ev.Pilar_PPAMB || '-'}\nSasaran: ${ev.Sasaran || '-'}\nLini: ${ev.Lini_Pelaksana || '-'}\nOutput: ${ev.Output_Kegiatan || '-'}\n\n${ev.Deskripsi_Kegiatan || ''}`
       );
       const location = encodeURIComponent("Asrama PPKU IPB University");
 
@@ -896,7 +1016,7 @@
           `DTSTART;VALUE=DATE:${startStr}`,
           `DTEND;VALUE=DATE:${endStr}`,
           `SUMMARY:[RESONARA] ${ev.Nama_Kegiatan}`,
-          `DESCRIPTION:Sasaran: ${ev.Sasaran || '-'} | Lini: ${ev.Lini_Pelaksana || '-'} | ${desc}`,
+          `DESCRIPTION:Pilar: ${ev.Pilar_PPAMB || '-'} | Sasaran: ${ev.Sasaran || '-'} | ${desc}`,
           "LOCATION:Asrama PPKU IPB University",
           "END:VEVENT"
         );
@@ -926,40 +1046,15 @@
 
     function downloadAllICS() {
       const ics = generateICSText(appState.timeline);
-      triggerICSDownload("Jadwal-PPAMB63-RESONARA.ics", ics);
+      triggerICSDownload("Matriks-Kalender-PPAMB63-RESONARA.ics", ics);
     }
 
-    function renderCalendar() {
+    function renderCalendar(filteredEvents) {
       document.getElementById('cal-month-title').textContent = `${MONTH_NAMES_FULL[calMonth]} ${calYear}`;
 
       const firstDayOfWeek = new Date(calYear, calMonth, 1).getDay();
       const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
       const prevMonthDays = new Date(calYear, calMonth, 0).getDate();
-
-      const selectedLini = document.getElementById('cal-filter-lini').value;
-      const selectedStatus = document.getElementById('cal-filter-status').value;
-
-      const filteredEvents = appState.timeline
-        .map((ev, originalIdx) => ({ ...ev, _idx: originalIdx }))
-        .filter(ev => {
-          const matchSasaran = currentTimelineFilter === 'ALL' ||
-            String(ev.Sasaran || '').toLowerCase().includes(currentTimelineFilter.toLowerCase());
-          const matchLini = selectedLini === 'ALL' ||
-            String(ev.Lini_Pelaksana || '').trim() === selectedLini;
-
-          const parsed = parseEventDays(ev);
-          const rawStatus = String(ev.Status_Pelaksanaan || '').toLowerCase();
-          let matchStatus = true;
-          if (selectedStatus === 'Terlaksana') {
-            matchStatus = rawStatus.includes('terlaksana') && !rawStatus.includes('belum');
-          } else if (selectedStatus === 'Belum') {
-            matchStatus = rawStatus.includes('belum') || (!rawStatus.includes('terlaksana') && parsed.monthIdx !== null);
-          } else if (selectedStatus === 'Tentatif') {
-            matchStatus = parsed.monthIdx === null || rawStatus.includes('tentatif');
-          }
-
-          return matchSasaran && matchLini && matchStatus;
-        });
 
       const eventsByDay = {};
       const tentativeEvents = [];
@@ -1002,20 +1097,20 @@
         const dayEvents = isCurrentMonth ? (eventsByDay[dayNum] || []) : [];
 
         const cellBg = !isCurrentMonth
-          ? 'bg-[#090418] text-purple-900'
-          : (isToday ? 'bg-violet-600/20 ring-1 ring-inset ring-fuchsia-400/70' : 'bg-[#110829] hover:bg-purple-950/70');
+          ? 'bg-[#0a0714] text-slate-700'
+          : (isToday ? 'bg-purple-900/25 ring-1 ring-inset ring-purple-400/50' : 'bg-[#0e0a1c] hover:bg-white/[0.03]');
 
         const dateBadge = isToday
-          ? `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white font-extrabold text-[11px] shadow">${dayNum}</span>`
-          : `<span class="text-[11px] font-bold ${isCurrentMonth ? 'text-purple-200' : 'text-purple-900'}">${dayNum}</span>`;
+          ? `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-purple-600 text-white font-bold text-[11px]">${dayNum}</span>`
+          : `<span class="text-[11px] font-medium ${isCurrentMonth ? 'text-slate-300' : 'text-slate-700'}">${dayNum}</span>`;
 
         const eventChips = dayEvents.map(ev => {
           const isIL = String(ev.Sasaran || '').toLowerCase().includes('legian');
           const chipStyle = isIL
-            ? 'bg-fuchsia-500/90 hover:bg-fuchsia-400 text-white font-bold'
-            : 'bg-violet-600/90 hover:bg-violet-500 text-white font-semibold';
+            ? 'bg-fuchsia-600/85 hover:bg-fuchsia-500 text-white font-medium'
+            : 'bg-violet-600/85 hover:bg-violet-500 text-white font-medium';
           return `
-            <button onclick="openEventModal(${ev._idx})" title="${ev.Nama_Kegiatan} (${ev.Sasaran})"
+            <button onclick="openEventModal(${ev._idx})" title="${ev.Nama_Kegiatan}"
               class="w-full text-left px-1.5 py-0.5 rounded text-[10px] leading-tight truncate block transition ${chipStyle}">
               ${ev.Nama_Kegiatan}
             </button>
@@ -1023,13 +1118,9 @@
         }).join('');
 
         cellsHtml += `
-          <div class="min-h-[74px] sm:min-h-[82px] p-1.5 flex flex-col justify-between transition ${cellBg}">
-            <div class="flex justify-end mb-1">
-              ${dateBadge}
-            </div>
-            <div class="space-y-1 max-h-[52px] overflow-y-auto cal-scroll">
-              ${eventChips}
-            </div>
+          <div class="min-h-[72px] sm:min-h-[80px] p-1.5 flex flex-col justify-between transition ${cellBg}">
+            <div class="flex justify-end mb-1">${dateBadge}</div>
+            <div class="space-y-1 max-h-[50px] overflow-y-auto smooth-scroll">${eventChips}</div>
           </div>
         `;
       }
@@ -1042,7 +1133,7 @@
         tentatifBar.classList.remove('hidden');
         tentatifBar.classList.add('flex');
         tentatifList.innerHTML = tentativeEvents.map(ev => `
-          <button onclick="openEventModal(${ev._idx})" class="px-2 py-0.5 rounded-md bg-purple-900 hover:bg-violet-600 text-purple-200 hover:text-white text-[10px] font-semibold transition">
+          <button onclick="openEventModal(${ev._idx})" class="px-2 py-0.5 rounded-md bg-white/5 hover:bg-purple-700 text-slate-300 hover:text-white text-[10px] transition">
             ${ev.Nama_Kegiatan}
           </button>
         `).join('');
@@ -1059,10 +1150,19 @@
       const badgeSasaran = document.getElementById('ev-badge-sasaran');
       badgeSasaran.textContent = ev.Sasaran || 'Umum';
       badgeSasaran.className = isIL
-        ? "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-fuchsia-500 text-white"
-        : "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-violet-600 text-white";
+        ? "px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-fuchsia-600 text-white"
+        : "px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-600 text-white";
 
       document.getElementById('ev-badge-status').textContent = ev.Status_Pelaksanaan || 'Terjadwal';
+
+      const pilarBadge = document.getElementById('ev-badge-pilar');
+      if (ev.Pilar_PPAMB && ev.Pilar_PPAMB !== '-') {
+        pilarBadge.textContent = ev.Pilar_PPAMB;
+        pilarBadge.classList.remove('hidden');
+      } else {
+        pilarBadge.classList.add('hidden');
+      }
+
       document.getElementById('ev-title').textContent = ev.Nama_Kegiatan || '-';
       
       const temaEl = document.getElementById('ev-tema');
@@ -1076,9 +1176,16 @@
       document.getElementById('ev-waktu').textContent = ev.Waktu_Pelaksanaan_Lengkap || `${ev.Tanggal_Angka} ${ev.Bulan_Singkat}`;
       document.getElementById('ev-lini').textContent = ev.Lini_Pelaksana || 'Senior Resident';
       document.getElementById('ev-lh').textContent = `${ev.Learning_Hours || 0} Jam`;
-      document.getElementById('ev-desc').textContent = ev.Deskripsi_Kegiatan || 'Tidak ada deskripsi tambahan.';
 
-      // Pasang Link Google Calendar & Tombol Single .ics
+      const outputBox = document.getElementById('ev-output-box');
+      if (ev.Output_Kegiatan && ev.Output_Kegiatan !== '-') {
+        document.getElementById('ev-output-text').textContent = ev.Output_Kegiatan;
+        outputBox.classList.remove('hidden');
+      } else {
+        outputBox.classList.add('hidden');
+      }
+
+      document.getElementById('ev-desc').textContent = ev.Deskripsi_Kegiatan || '';
       document.getElementById('ev-gcal-link').href = buildGoogleCalendarUrl(ev);
       document.getElementById('ev-ics-btn').onclick = () => downloadSingleICS(ev);
 
@@ -1093,7 +1200,6 @@
       modal.classList.remove('flex');
     }
 
-    // KONVERTER OTOMATIS LINK GOOGLE DRIVE KE DIRECT IMAGE URL
     function formatDriveImageUrl(url) {
       const fallbackImg = 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800';
       if (!url) return fallbackImg;
@@ -1106,7 +1212,7 @@
       return str;
     }
 
-    // 3. RENDER BERITA KEGIATAN (DENGAN FILTER KATEGORI)
+    // 3. BERITA
     function renderBeritaList() {
       const container = document.getElementById('berita-list');
       const filteredBerita = appState.berita
@@ -1114,39 +1220,39 @@
         .filter(b => currentBeritaFilter === 'ALL' || String(b.Kategori_Lini || '').trim() === currentBeritaFilter);
 
       if (filteredBerita.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-500 dark:text-purple-300">Belum ada berita kegiatan pada kategori ini.</p>`;
+        container.innerHTML = `<p class="text-xs text-slate-500">Belum ada berita pada kategori ini.</p>`;
         return;
       }
       container.innerHTML = filteredBerita.map(b => `
-        <article class="bg-white/95 dark:bg-[#130b2e]/95 rounded-3xl border border-purple-200/80 dark:border-purple-800/70 overflow-hidden shadow-sm hover:shadow-md hover:border-purple-400 transition flex flex-col">
-          <img src="${formatDriveImageUrl(b.URL_Foto)}" onerror="this.src='https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800'" alt="${b.Judul_Berita}" class="w-full h-44 object-cover bg-purple-100">
+        <article class="bg-white dark:bg-[#130f24] rounded-3xl border border-slate-200/80 dark:border-purple-900/40 overflow-hidden hover:border-purple-400/60 transition flex flex-col">
+          <img src="${formatDriveImageUrl(b.URL_Foto)}" onerror="this.src='https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800'" alt="${b.Judul_Berita}" class="w-full h-44 object-cover bg-slate-100 dark:bg-purple-950">
           <div class="p-4 flex-grow flex flex-col justify-between">
             <div>
-              <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-purple-300 font-semibold mb-1.5">
-                <span class="px-2 py-0.5 rounded-md bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 font-bold">${b.Kategori_Lini || 'Kegiatan SR'}</span>
+              <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 mb-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/80 text-purple-800 dark:text-purple-300 font-semibold">${b.Kategori_Lini || 'Kegiatan'}</span>
                 <span>•</span>
                 <span>${b.Tanggal || ''}</span>
               </div>
-              <h3 class="font-display text-sm sm:text-base font-bold text-indigo-950 dark:text-white leading-snug mb-1.5 line-clamp-2">
+              <h3 class="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug mb-1.5 line-clamp-2">
                 ${b.Judul_Berita}
               </h3>
-              <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 mb-3">
+              <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 mb-3">
                 ${b.Ringkasan_Singkat}
               </p>
             </div>
-            <button onclick="openBeritaModal(${b._idx})" class="self-start px-4 py-1.5 rounded-xl bg-gradient-to-r from-indigo-900 to-purple-800 hover:from-indigo-800 hover:to-purple-700 text-white text-xs font-bold transition">
-              Read More
+            <button onclick="openBeritaModal(${b._idx})" class="self-start text-xs font-semibold text-purple-700 dark:text-purple-300 hover:underline">
+              Baca selengkapnya &rarr;
             </button>
           </div>
         </article>
       `).join('');
     }
 
-    // 4. RENDER HASIL SURVEI
+    // 4. SURVEI
     function renderSurveiList() {
       const container = document.getElementById('survei-list');
       if (!appState.survei || appState.survei.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-500 dark:text-purple-300 text-center py-4">Belum ada hasil survei yang dipublikasikan.</p>`;
+        container.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">Belum ada data survei.</p>`;
         return;
       }
 
@@ -1154,72 +1260,88 @@
         const pct = Math.min(100, Math.max(0, Number(s.Persentase) || 0));
         return `
           <div>
-            <div class="flex items-center justify-between text-xs font-bold mb-1">
-              <span class="text-indigo-950 dark:text-white">${s.Label_Indikator}</span>
-              <span class="text-purple-700 dark:text-fuchsia-300">${pct}%</span>
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-slate-800 dark:text-slate-200">${s.Label_Indikator}</span>
+              <span class="text-purple-700 dark:text-purple-300">${pct}%</span>
             </div>
-            <div class="w-full h-2 bg-purple-100 dark:bg-purple-950 rounded-full overflow-hidden mb-1">
-              <div class="h-full bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-500 rounded-full" style="width: ${pct}%"></div>
+            <div class="w-full h-1.5 bg-slate-100 dark:bg-white/10 rounded-full overflow-hidden mb-1">
+              <div class="h-full bg-purple-700 dark:bg-purple-500 rounded-full" style="width: ${pct}%"></div>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-purple-300/80 leading-snug">${s.Keterangan || ''}</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">${s.Keterangan || ''}</p>
           </div>
         `;
       }).join('');
     }
 
-    // 5. RENDER KONTAK FOOTER
+    // 5. KONTAK
     function renderKontakList() {
       const container = document.getElementById('kontak-list');
       container.innerHTML = appState.kontak.map(k => `
-        <a href="${k.Link_Tujuan || '#'}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/5 hover:bg-purple-800/40 border border-purple-500/30 text-purple-100 hover:text-white transition">
-          <span class="font-bold text-purple-300">${k.Label_Kontak}:</span>
+        <a href="${k.Link_Tujuan || '#'}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-slate-200 transition">
+          <span class="font-semibold text-purple-300">${k.Label_Kontak}:</span>
           <span class="text-slate-300">${k.Nomor_WA_atau_Email || k.Keterangan_PIC}</span>
         </a>
       `).join('');
     }
 
-    // POPUP LINI HANDLERS
+    // POPUP LINI + FITUR [LOCK] KHUSUS SR
     function openLiniModal(index) {
       const item = appState.lini[index];
       if (!item) return;
 
-      document.getElementById('modal-lini-title').textContent = `${item.Kode_Lini} (${item.Nama_Lini})`;
+      document.getElementById('modal-lini-title').textContent = `${item.Kode_Lini} — ${item.Nama_Lini}`;
       document.getElementById('modal-lini-sub').textContent = item.Subjudul_Singkat || '';
       document.getElementById('modal-lini-desc').textContent = item.Deskripsi_Lini || '';
 
-      const menus = [
-        { title: item.Menu1_Judul, sub: item.Menu1_Sub, link: item.Menu1_Link },
-        { title: item.Menu2_Judul, sub: item.Menu2_Sub, link: item.Menu2_Link },
-        { title: item.Menu3_Judul, sub: item.Menu3_Sub, link: item.Menu3_Link },
-        { title: item.Menu4_Judul, sub: item.Menu4_Sub, link: item.Menu4_Link }
-      ].filter(m => m.title && String(m.title).trim() !== '');
+      const menus = [1, 2, 3, 4, 5, 6]
+        .map(n => ({ title: item[`Menu${n}_Judul`], sub: item[`Menu${n}_Sub`], link: item[`Menu${n}_Link`] }))
+        .filter(m => m.title && String(m.title).trim() !== '');
 
       const menuContainer = document.getElementById('modal-lini-menus');
       menuContainer.innerHTML = menus.map(m => {
+        const rawTitle = String(m.title).trim();
+        const isLocked = /^\[LOCK\]/i.test(rawTitle);
+        const cleanTitle = rawTitle.replace(/^\[LOCK\]\s*/i, '');
         const rawLink = String(m.link || '').trim();
         const isComingSoon = !rawLink || rawLink === '-' || rawLink.toUpperCase() === 'COMING_SOON';
 
         if (isComingSoon) {
           return `
-            <div class="modal-item-card disabled-item rounded-2xl p-3.5 flex items-center justify-between opacity-65 cursor-not-allowed">
+            <div class="modal-item-card disabled-item rounded-2xl p-3.5 flex items-center justify-between opacity-60 cursor-not-allowed">
               <div class="pr-3">
-                <h4 class="text-xs sm:text-sm font-bold text-purple-100">${m.title}</h4>
-                <p class="text-[11px] text-purple-300/70 mt-0.5">${m.sub || 'Sedang dalam tahap penyusunan'}</p>
+                <h4 class="text-xs sm:text-sm font-semibold text-slate-200">${cleanTitle}</h4>
+                <p class="text-[11px] text-slate-400 mt-0.5">${m.sub || 'Sedang disiapkan'}</p>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-fuchsia-500/20 border border-fuchsia-400/40 text-fuchsia-300 text-[10px] font-extrabold uppercase tracking-wider shrink-0">
-                Coming Soon
+              <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 text-[10px] font-medium shrink-0">
+                Segera Hadir
               </span>
             </div>
+          `;
+        }
+
+        if (isLocked) {
+          return `
+            <button onclick="requestLockedAccess('${rawLink.replace(/'/g, "\\'")}', '${cleanTitle.replace(/'/g, "\\'")}')"
+              class="w-full text-left modal-item-card rounded-2xl p-3.5 flex items-center justify-between group">
+              <div class="pr-3">
+                <div class="flex items-center gap-2">
+                  <h4 class="text-xs sm:text-sm font-semibold text-white group-hover:text-amber-300 transition">${cleanTitle}</h4>
+                  <span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[10px] font-semibold">Khusus SR</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-0.5">${m.sub || 'Memerlukan kode akses internal SR'}</p>
+              </div>
+              <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </button>
           `;
         }
 
         return `
           <a href="${rawLink}" target="_blank" rel="noopener" class="modal-item-card rounded-2xl p-3.5 flex items-center justify-between block group">
             <div class="pr-3">
-              <h4 class="text-xs sm:text-sm font-bold text-white group-hover:text-fuchsia-300 transition">${m.title}</h4>
-              <p class="text-[11px] text-purple-200/80 mt-0.5">${m.sub || 'Klik untuk membuka tautan'}</p>
+              <h4 class="text-xs sm:text-sm font-semibold text-white group-hover:text-purple-300 transition">${cleanTitle}</h4>
+              <p class="text-[11px] text-slate-400 mt-0.5">${m.sub || 'Buka dokumen'}</p>
             </div>
-            <span class="text-purple-300 group-hover:text-fuchsia-300 group-hover:translate-x-1 transition font-bold text-sm shrink-0">
+            <span class="text-slate-400 group-hover:text-purple-300 group-hover:translate-x-0.5 transition text-sm shrink-0">
               &rarr;
             </span>
           </a>
@@ -1241,7 +1363,41 @@
       if (e.target.id === 'lini-modal') hideLiniModal();
     }
 
-    // POPUP BERITA HANDLERS
+    // PIN MODAL HANDLERS
+    function requestLockedAccess(url, title) {
+      if (sessionStorage.getItem('resonara_sr_unlocked') === 'true') {
+        window.open(url, '_blank', 'noopener');
+        return;
+      }
+      pendingLockedUrl = url;
+      document.getElementById('pin-target-label').textContent = `Dokumen "${title}" dikhususkan untuk Senior Resident 63. Masukkan kode akses internal:`;
+      document.getElementById('sr-pin-input').value = '';
+      document.getElementById('sr-pin-error').classList.add('hidden');
+
+      const modal = document.getElementById('pin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('sr-pin-input').focus(), 100);
+    }
+
+    function closePinModal() {
+      const modal = document.getElementById('pin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function verifySrPin() {
+      const val = document.getElementById('sr-pin-input').value.trim();
+      if (val.toUpperCase() === SR_ACCESS_PIN.toUpperCase()) {
+        sessionStorage.setItem('resonara_sr_unlocked', 'true');
+        closePinModal();
+        if (pendingLockedUrl) window.open(pendingLockedUrl, '_blank', 'noopener');
+      } else {
+        document.getElementById('sr-pin-error').classList.remove('hidden');
+      }
+    }
+
+    // POPUP BERITA
     function openBeritaModal(idx) {
       const b = appState.berita[idx];
       if (!b) return;
@@ -1262,7 +1418,7 @@
       modal.classList.remove('flex');
     }
 
-    // MODAL API CONFIG HANDLERS
+    // MODAL API CONFIG
     function openApiConfigModal() {
       document.getElementById('api-url-input').value = getActiveApiUrl();
       const modal = document.getElementById('api-modal');
