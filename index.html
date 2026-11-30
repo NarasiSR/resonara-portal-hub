@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>RESONARA Portal Hub — Kabinet Senior Resident 63</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -32,7 +33,6 @@
     .font-display {
       font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
     }
-    /* Kartu Lini: Calm & Refined */
     .lini-card {
       background-color: #16102b;
       border: 1px solid rgba(167, 139, 250, 0.18);
@@ -131,7 +131,7 @@
       </nav>
     </div>
 
-    <!-- COUNTDOWN AGENDA TERDEKAT (Calm & Subtle) -->
+    <!-- COUNTDOWN AGENDA TERDEKAT -->
     <div id="countdown-banner" class="hidden mt-3 rounded-2xl bg-[#181130] border border-purple-800/40 px-4 py-2.5 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <span class="px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-200 text-[11px] font-semibold shrink-0">
@@ -196,9 +196,7 @@
         </button>
       </div>
       
-      <div id="kpi-cards-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <!-- Diisi otomatis dari kategori KPI -->
-      </div>
+      <div id="kpi-cards-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
     </section>
 
     <!-- HERO GRID: Kiri 9 Lini | Kanan Kalender & Matriks Program PPAMB -->
@@ -211,9 +209,7 @@
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Direktori Lini & Biro</h2>
             <span class="text-[11px] text-slate-400">Pilih lini untuk akses dokumen</span>
           </div>
-          <div id="lini-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-            <!-- Diisi otomatis via JavaScript -->
-          </div>
+          <div id="lini-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
         </div>
 
         <!-- Info Box Kabinet -->
@@ -232,15 +228,13 @@
         </div>
       </div>
 
-      <!-- KOLOM KANAN (7 Cols): Gabungan Kalender & Matriks Program PPAMB (Poin 1 & 2 MP) -->
+      <!-- KOLOM KANAN (7 Cols): Gabungan Kalender & Matriks Program PPAMB -->
       <div class="lg:col-span-7">
         <div class="rounded-3xl bg-[#140f26] border border-purple-900/40 p-4 sm:p-5 text-white h-full flex flex-col justify-between">
           
           <div>
             <!-- Header Bar: Mode Switcher (Kalender <-> Tabel Matriks) + Export .ics -->
             <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 mb-3 border-b border-white/10">
-              
-              <!-- Switcher Tampilan Kalender vs Tabel Matriks -->
               <div class="inline-flex rounded-xl bg-white/5 p-1 border border-white/10 text-xs">
                 <button onclick="switchProgramView('calendar')" id="view-btn-calendar"
                   class="px-3 py-1.5 rounded-lg font-semibold bg-purple-700 text-white transition">
@@ -252,7 +246,6 @@
                 </button>
               </div>
 
-              <!-- Export .ics -->
               <button onclick="downloadAllICS()" title="Unduh seluruh jadwal PPAMB (.ics)"
                 class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-medium flex items-center gap-1.5 transition">
                 <svg class="w-3.5 h-3.5 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
@@ -260,7 +253,7 @@
               </button>
             </div>
 
-            <!-- Bar Filter Bersama (Sasaran + Lini + Pilar + Status) -->
+            <!-- Bar Filter Bersama -->
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div class="flex items-center gap-1 bg-white/5 p-1 rounded-xl text-[11px]">
                 <button onclick="filterTimeline('ALL')" id="btn-tl-ALL" class="tl-filter-btn px-2.5 py-1 rounded-lg font-semibold bg-purple-700 text-white">Semua</button>
@@ -311,7 +304,7 @@
               </div>
             </div>
 
-            <!-- VIEW B: TABEL MATRIKS PROGRAM PPAMB (Poin 1 MP) -->
+            <!-- VIEW B: TABEL MATRIKS PROGRAM PPAMB -->
             <div id="program-matrix-view" class="hidden">
               <div class="border border-white/10 rounded-2xl overflow-hidden bg-[#0e0a1c]">
                 <div class="max-h-[430px] overflow-auto smooth-scroll">
@@ -327,9 +320,7 @@
                         <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Status</th>
                       </tr>
                     </thead>
-                    <tbody id="matrix-table-body" class="divide-y divide-white/[0.06] text-slate-200">
-                      <!-- Diisi otomatis via JS -->
-                    </tbody>
+                    <tbody id="matrix-table-body" class="divide-y divide-white/[0.06] text-slate-200"></tbody>
                   </table>
                 </div>
               </div>
@@ -407,7 +398,7 @@
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 1: POPUP DETAIL LINI (Mendukung Pilar, SOP & [LOCK] Khusus SR)  -->
+  <!-- MODAL 1: POPUP DETAIL LINI                                            -->
   <!-- ===================================================================== -->
   <div id="lini-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" onclick="closeLiniModal(event)">
     <div class="modal-surface w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden text-white p-6 relative" onclick="event.stopPropagation()">
@@ -434,7 +425,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 2: POPUP PIN AKSES KHUSUS SR (Poin 5 & 6 MP)                     -->
+  <!-- MODAL 2: POPUP PIN AKSES KHUSUS SR (Server-Verified)                  -->
   <!-- ===================================================================== -->
   <div id="pin-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closePinModal()">
     <div class="modal-surface w-full max-w-sm rounded-3xl shadow-2xl text-white p-6 relative" onclick="event.stopPropagation()">
@@ -453,14 +444,14 @@
         class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 focus:border-purple-400 focus:outline-none text-sm text-white placeholder-slate-500 mb-2">
       <p id="sr-pin-error" class="hidden text-xs text-rose-400 mb-3">Kode akses tidak sesuai. Silakan coba lagi.</p>
 
-      <button onclick="verifySrPin()" class="w-full py-2.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-semibold transition mt-1">
+      <button id="sr-pin-submit-btn" onclick="verifySrPin()" class="w-full py-2.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-semibold transition mt-1">
         Buka Dokumen
       </button>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 3: POPUP DETAIL AGENDA (Lengkap dengan Pilar, Output & G-Cal)   -->
+  <!-- MODAL 3: POPUP DETAIL AGENDA                                          -->
   <!-- ===================================================================== -->
   <div id="event-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" onclick="if(event.target===this) closeEventModal()">
     <div class="modal-surface w-full max-w-md rounded-3xl shadow-2xl text-white p-6 relative" onclick="event.stopPropagation()">
@@ -490,7 +481,6 @@
         </div>
       </div>
 
-      <!-- Output yang Diharapkan (Poin 3 MP) -->
       <div id="ev-output-box" class="hidden bg-purple-950/50 border border-purple-500/25 rounded-xl p-3 mb-4">
         <p class="text-[11px] font-semibold text-purple-300 mb-0.5">Output yang Diharapkan:</p>
         <p id="ev-output-text" class="text-xs text-slate-200 leading-relaxed"></p>
@@ -567,15 +557,10 @@
           <span class="text-[11px] font-semibold text-purple-300 uppercase tracking-wider">Laporan Kepengurusan & Stakeholder</span>
           <h3 class="font-display text-lg sm:text-xl font-bold text-white">Realisasi Program Kerja Lini</h3>
         </div>
-        <select id="laporan-periode-filter" onchange="renderLaporanModalContent()" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs text-white focus:outline-none focus:border-purple-400">
-          <!-- Opsi Periode diisi otomatis -->
-        </select>
+        <select id="laporan-periode-filter" onchange="renderLaporanModalContent()" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs text-white focus:outline-none focus:border-purple-400"></select>
       </div>
 
-      <!-- Highlight KPI di dalam Modal -->
       <div id="modal-kpi-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4 pb-4 border-b border-white/10"></div>
-
-      <!-- Daftar Capaian Per Lini -->
       <div id="modal-laporan-lini-list" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1 smooth-scroll mb-5"></div>
 
       <div class="flex items-center justify-between gap-3">
@@ -595,9 +580,6 @@
   <!-- ===================================================================== -->
   <script>
     const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAi1VKeGQKHFoeVgmi_8JHaruHDkXW1rcuDss25G2rBnaCQqGTDqW8p3AqQtBiM8u3/exec";
-    
-    // PIN Akses untuk dokumen bertanda [LOCK] (Panduan SR & Dashboard Monitoring)
-    const SR_ACCESS_PIN = "RESONARA63";
 
     if (localStorage.getItem('resonara_theme') === 'dark') {
       document.documentElement.classList.add('dark');
@@ -622,7 +604,7 @@
     let currentBeritaFilter = 'ALL';
     let currentProgramView = 'calendar';
     let countdownInterval = null;
-    let pendingLockedUrl = '';
+    let pendingLockTarget = { liniIdx: null, menuNum: null };
 
     const todayDate = new Date();
     let calYear = todayDate.getFullYear();
@@ -1339,7 +1321,6 @@
         return;
       }
 
-      // Ambil periode terbaru yang ada di sheet
       const periodes = [...new Set(appState.laporan.map(r => String(r.Periode || '').trim()).filter(Boolean))];
       const latestPeriode = periodes[periodes.length - 1] || 'Triwulan I';
       document.getElementById('kpi-periode-badge').textContent = latestPeriode;
@@ -1411,7 +1392,6 @@
         </div>
       `).join('');
 
-      // Cek apakah ada Link_Dokumen pada salah satu baris periode tersebut
       const docRow = items.find(r => r.Link_Dokumen && String(r.Link_Dokumen).trim() !== '' && String(r.Link_Dokumen).trim() !== '-');
       const docBtn = document.getElementById('modal-laporan-doc-btn');
       if (docRow) {
@@ -1424,7 +1404,7 @@
       }
     }
 
-    // POPUP LINI + FITUR [LOCK] KHUSUS SR
+    // POPUP LINI + FITUR [LOCK] TERVERIFIKASI SERVER
     function openLiniModal(index) {
       const item = appState.lini[index];
       if (!item) return;
@@ -1434,7 +1414,7 @@
       document.getElementById('modal-lini-desc').textContent = item.Deskripsi_Lini || '';
 
       const menus = [1, 2, 3, 4, 5, 6]
-        .map(n => ({ title: item[`Menu${n}_Judul`], sub: item[`Menu${n}_Sub`], link: item[`Menu${n}_Link`] }))
+        .map(n => ({ num: n, title: item[`Menu${n}_Judul`], sub: item[`Menu${n}_Sub`], link: item[`Menu${n}_Link`] }))
         .filter(m => m.title && String(m.title).trim() !== '');
 
       const menuContainer = document.getElementById('modal-lini-menus');
@@ -1461,7 +1441,7 @@
 
         if (isLocked) {
           return `
-            <button onclick="requestLockedAccess('${rawLink.replace(/'/g, "\\'")}', '${cleanTitle.replace(/'/g, "\\'")}')"
+            <button onclick="requestLockedAccess(${index}, ${m.num}, '${cleanTitle.replace(/'/g, "\\'")}')"
               class="w-full text-left modal-item-card rounded-2xl p-3.5 flex items-center justify-between group">
               <div class="pr-3">
                 <div class="flex items-center gap-2">
@@ -1503,13 +1483,15 @@
       if (e.target.id === 'lini-modal') hideLiniModal();
     }
 
-    // PIN MODAL HANDLERS
-    function requestLockedAccess(url, title) {
-      if (sessionStorage.getItem('resonara_sr_unlocked') === 'true') {
-        window.open(url, '_blank', 'noopener');
+    // PIN MODAL HANDLERS (SERVER-SIDE VERIFICATION)
+    function requestLockedAccess(liniIdx, menuNum, title) {
+      const savedPin = sessionStorage.getItem('resonara_sr_pin');
+      if (savedPin) {
+        fetchAndOpenLockedUrl(liniIdx, menuNum, savedPin);
         return;
       }
-      pendingLockedUrl = url;
+
+      pendingLockTarget = { liniIdx, menuNum };
       document.getElementById('pin-target-label').textContent = `Dokumen "${title}" dikhususkan untuk Senior Resident 63. Masukkan kode akses internal:`;
       document.getElementById('sr-pin-input').value = '';
       document.getElementById('sr-pin-error').classList.add('hidden');
@@ -1526,14 +1508,41 @@
       modal.classList.remove('flex');
     }
 
-    function verifySrPin() {
+    async function verifySrPin() {
       const val = document.getElementById('sr-pin-input').value.trim();
-      if (val.toUpperCase() === SR_ACCESS_PIN.toUpperCase()) {
-        sessionStorage.setItem('resonara_sr_unlocked', 'true');
-        closePinModal();
-        if (pendingLockedUrl) window.open(pendingLockedUrl, '_blank', 'noopener');
-      } else {
-        document.getElementById('sr-pin-error').classList.remove('hidden');
+      if (!val) return;
+      await fetchAndOpenLockedUrl(pendingLockTarget.liniIdx, pendingLockTarget.menuNum, val);
+    }
+
+    async function fetchAndOpenLockedUrl(liniIdx, menuNum, pin) {
+      const btn = document.getElementById('sr-pin-submit-btn');
+      const errEl = document.getElementById('sr-pin-error');
+      const originalText = btn.textContent;
+
+      btn.disabled = true;
+      btn.textContent = 'Memverifikasi...';
+      errEl.classList.add('hidden');
+
+      try {
+        const url = `${getActiveApiUrl()}?action=unlock&pin=${encodeURIComponent(pin)}&liniIdx=${liniIdx}&menuNum=${menuNum}`;
+        const res = await fetch(url);
+        const json = await res.json();
+
+        if (json.status === 'success' && json.url) {
+          sessionStorage.setItem('resonara_sr_pin', pin);
+          closePinModal();
+          window.open(json.url, '_blank', 'noopener');
+        } else {
+          sessionStorage.removeItem('resonara_sr_pin');
+          errEl.textContent = json.message || 'Kode akses tidak sesuai. Silakan coba lagi.';
+          errEl.classList.remove('hidden');
+        }
+      } catch (e) {
+        errEl.textContent = 'Gagal memverifikasi akses ke server.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
       }
     }
 
