@@ -79,14 +79,14 @@
     <div class="bg-white/90 dark:bg-[#130f24]/90 backdrop-blur-md border border-slate-200/80 dark:border-purple-900/40 rounded-3xl p-4 sm:px-6 sm:py-4 shadow-[0_2px_16px_-4px_rgba(20,10,50,0.06)] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
       
       <!-- Brand Logo Kabinet RESONARA -->
-<div class="flex items-center gap-3.5">
-  <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border border-slate-200 dark:border-purple-500/30 shadow-sm flex items-center justify-center overflow-hidden p-1 shrink-0">
-    <img 
-      src="https://drive.google.com/thumbnail?id=1zii4kwTK2mVawn11Ld_svlyfVw4S6htK&sz=w500" 
-      alt="Logo Kabinet RESONARA" 
-      class="w-full h-full object-contain rounded-full"
-    >
-  </div>
+      <div class="flex items-center gap-3.5">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border border-slate-200 dark:border-purple-500/30 shadow-sm flex items-center justify-center overflow-hidden p-1 shrink-0">
+          <img 
+            src="https://drive.google.com/thumbnail?id=1zii4kwTK2mVawn11Ld_svlyfVw4S6htK&sz=w500" 
+            alt="Logo Kabinet RESONARA" 
+            class="w-full h-full object-contain rounded-full"
+          >
+        </div>
 
         <div>
           <div class="flex flex-wrap items-center gap-2">
@@ -200,7 +200,7 @@
         <!-- Diisi otomatis dari kategori KPI -->
       </div>
     </section>
-    
+
     <!-- HERO GRID: Kiri 9 Lini | Kanan Kalender & Matriks Program PPAMB -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
       
@@ -614,7 +614,7 @@
       timeline: [],
       berita: [],
       survei: [],
-      kontak: []
+      kontak: [],
       laporan: []
     };
 
@@ -1330,6 +1330,100 @@
       `).join('');
     }
 
+    // 6. LAPORAN STAKEHOLDER & KPI STRIP
+    function renderStakeholderKPI() {
+      const section = document.getElementById('stakeholder-kpi-section');
+      const grid = document.getElementById('kpi-cards-grid');
+      if (!appState.laporan || appState.laporan.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      // Ambil periode terbaru yang ada di sheet
+      const periodes = [...new Set(appState.laporan.map(r => String(r.Periode || '').trim()).filter(Boolean))];
+      const latestPeriode = periodes[periodes.length - 1] || 'Triwulan I';
+      document.getElementById('kpi-periode-badge').textContent = latestPeriode;
+
+      const kpiItems = appState.laporan.filter(r =>
+        String(r.Kategori || '').trim().toUpperCase() === 'KPI' &&
+        String(r.Periode || '').trim() === latestPeriode
+      );
+
+      if (kpiItems.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      section.classList.remove('hidden');
+      grid.innerHTML = kpiItems.map(item => `
+        <div onclick="openLaporanModal()" class="cursor-pointer bg-white dark:bg-[#130f24] border border-slate-200/80 dark:border-purple-900/40 hover:border-purple-400/70 rounded-2xl p-3.5 transition">
+          <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">${item.Judul_Indikator}</p>
+          <p class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-0.5">${item.Nilai_Utama}</p>
+          <p class="text-[10px] text-purple-700 dark:text-purple-300 mt-1 line-clamp-1">${item.Sub_Keterangan || ''}</p>
+        </div>
+      `).join('');
+    }
+
+    function openLaporanModal() {
+      const select = document.getElementById('laporan-periode-filter');
+      const periodes = [...new Set(appState.laporan.map(r => String(r.Periode || '').trim()).filter(Boolean))];
+      select.innerHTML = periodes.map(p => `<option value="${p}" class="bg-[#140f26]">${p}</option>`).join('');
+      if (periodes.length > 0) select.value = periodes[periodes.length - 1];
+
+      renderLaporanModalContent();
+      const modal = document.getElementById('laporan-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLaporanModal() {
+      const modal = document.getElementById('laporan-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderLaporanModalContent() {
+      const selectedPeriode = document.getElementById('laporan-periode-filter').value;
+      const items = appState.laporan.filter(r => String(r.Periode || '').trim() === selectedPeriode);
+
+      const kpis = items.filter(r => String(r.Kategori || '').trim().toUpperCase() === 'KPI');
+      const linis = items.filter(r => String(r.Kategori || '').trim().toUpperCase() === 'LINI');
+
+      document.getElementById('modal-kpi-summary').innerHTML = kpis.map(k => `
+        <div class="bg-white/[0.04] border border-white/10 rounded-xl p-2.5">
+          <p class="text-[10px] text-slate-400 truncate">${k.Judul_Indikator}</p>
+          <p class="font-display text-sm font-bold text-white mt-0.5">${k.Nilai_Utama}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('modal-laporan-lini-list').innerHTML = linis.map(l => `
+        <div class="modal-item-card rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-bold">${l.Lini_Terkait || 'LINI'}</span>
+              <h4 class="text-xs sm:text-sm font-semibold text-white">${l.Judul_Indikator}</h4>
+            </div>
+            <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">${l.Sub_Keterangan || '-'}</p>
+          </div>
+          <span class="self-start sm:self-center px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold shrink-0">
+            ${l.Nilai_Utama}
+          </span>
+        </div>
+      `).join('');
+
+      // Cek apakah ada Link_Dokumen pada salah satu baris periode tersebut
+      const docRow = items.find(r => r.Link_Dokumen && String(r.Link_Dokumen).trim() !== '' && String(r.Link_Dokumen).trim() !== '-');
+      const docBtn = document.getElementById('modal-laporan-doc-btn');
+      if (docRow) {
+        docBtn.href = String(docRow.Link_Dokumen).trim();
+        docBtn.classList.remove('hidden');
+        docBtn.classList.add('inline-flex');
+      } else {
+        docBtn.classList.add('hidden');
+        docBtn.classList.remove('inline-flex');
+      }
+    }
+
     // POPUP LINI + FITUR [LOCK] KHUSUS SR
     function openLiniModal(index) {
       const item = appState.lini[index];
@@ -1493,99 +1587,6 @@
     }
 
     document.addEventListener('DOMContentLoaded', loadPortalData);
-    // 6. LAPORAN STAKEHOLDER & KPI STRIP
-    function renderStakeholderKPI() {
-      const section = document.getElementById('stakeholder-kpi-section');
-      const grid = document.getElementById('kpi-cards-grid');
-      if (!appState.laporan || appState.laporan.length === 0) {
-        section.classList.add('hidden');
-        return;
-      }
-
-      // Ambil periode terbaru yang ada di sheet
-      const periodes = [...new Set(appState.laporan.map(r => String(r.Periode || '').trim()).filter(Boolean))];
-      const latestPeriode = periodes[periodes.length - 1] || 'Triwulan I';
-      document.getElementById('kpi-periode-badge').textContent = latestPeriode;
-
-      const kpiItems = appState.laporan.filter(r =>
-        String(r.Kategori || '').trim().toUpperCase() === 'KPI' &&
-        String(r.Periode || '').trim() === latestPeriode
-      );
-
-      if (kpiItems.length === 0) {
-        section.classList.add('hidden');
-        return;
-      }
-
-      section.classList.remove('hidden');
-      grid.innerHTML = kpiItems.map(item => `
-        <div onclick="openLaporanModal()" class="cursor-pointer bg-white dark:bg-[#130f24] border border-slate-200/80 dark:border-purple-900/40 hover:border-purple-400/70 rounded-2xl p-3.5 transition">
-          <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">${item.Judul_Indikator}</p>
-          <p class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-0.5">${item.Nilai_Utama}</p>
-          <p class="text-[10px] text-purple-700 dark:text-purple-300 mt-1 line-clamp-1">${item.Sub_Keterangan || ''}</p>
-        </div>
-      `).join('');
-    }
-
-    function openLaporanModal() {
-      const select = document.getElementById('laporan-periode-filter');
-      const periodes = [...new Set(appState.laporan.map(r => String(r.Periode || '').trim()).filter(Boolean))];
-      select.innerHTML = periodes.map(p => `<option value="${p}" class="bg-[#140f26]">${p}</option>`).join('');
-      if (periodes.length > 0) select.value = periodes[periodes.length - 1];
-
-      renderLaporanModalContent();
-      const modal = document.getElementById('laporan-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeLaporanModal() {
-      const modal = document.getElementById('laporan-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function renderLaporanModalContent() {
-      const selectedPeriode = document.getElementById('laporan-periode-filter').value;
-      const items = appState.laporan.filter(r => String(r.Periode || '').trim() === selectedPeriode);
-
-      const kpis = items.filter(r => String(r.Kategori || '').trim().toUpperCase() === 'KPI');
-      const linis = items.filter(r => String(r.Kategori || '').trim().toUpperCase() === 'LINI');
-
-      document.getElementById('modal-kpi-summary').innerHTML = kpis.map(k => `
-        <div class="bg-white/[0.04] border border-white/10 rounded-xl p-2.5">
-          <p class="text-[10px] text-slate-400 truncate">${k.Judul_Indikator}</p>
-          <p class="font-display text-sm font-bold text-white mt-0.5">${k.Nilai_Utama}</p>
-        </div>
-      `).join('');
-
-      document.getElementById('modal-laporan-lini-list').innerHTML = linis.map(l => `
-        <div class="modal-item-card rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-bold">${l.Lini_Terkait || 'LINI'}</span>
-              <h4 class="text-xs sm:text-sm font-semibold text-white">${l.Judul_Indikator}</h4>
-            </div>
-            <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">${l.Sub_Keterangan || '-'}</p>
-          </div>
-          <span class="self-start sm:self-center px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold shrink-0">
-            ${l.Nilai_Utama}
-          </span>
-        </div>
-      `).join('');
-
-      // Cek apakah ada Link_Dokumen pada salah satu baris periode tersebut
-      const docRow = items.find(r => r.Link_Dokumen && String(r.Link_Dokumen).trim() !== '' && String(r.Link_Dokumen).trim() !== '-');
-      const docBtn = document.getElementById('modal-laporan-doc-btn');
-      if (docRow) {
-        docBtn.href = String(docRow.Link_Dokumen).trim();
-        docBtn.classList.remove('hidden');
-        docBtn.classList.add('inline-flex');
-      } else {
-        docBtn.classList.add('hidden');
-        docBtn.classList.remove('inline-flex');
-      }
-    }
   </script>
 </body>
 </html>
