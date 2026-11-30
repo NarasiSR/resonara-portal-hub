@@ -109,6 +109,9 @@
         <a href="#beranda" class="px-3.5 py-2 rounded-full bg-purple-950 text-purple-100 font-semibold text-xs sm:text-sm hover:bg-purple-900 transition">
           Beranda
         </a>
+        <a href="#ruangan-section" class="px-3.5 py-2 rounded-full bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm hover:bg-slate-200/70 dark:hover:bg-white/10 transition">
+          Ruangan
+        </a>
         <a href="#berita-section" class="px-3.5 py-2 rounded-full bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm hover:bg-slate-200/70 dark:hover:bg-white/10 transition">
           Berita
         </a>
@@ -159,7 +162,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
         </svg>
         <input id="global-search-input" type="text" oninput="handleGlobalSearch(this.value)"
-          placeholder="Cari panduan PPAMB, matriks kegiatan, dokumen lini, atau berita..."
+          placeholder="Cari panduan PPAMB, matriks kegiatan, dokumen lini, peminjaman ruangan, atau berita..."
           class="w-full pl-11 pr-20 py-2.5 rounded-2xl bg-white dark:bg-[#130f24] border border-slate-200/90 dark:border-purple-900/50 focus:border-purple-500 focus:outline-none text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition">
         <button id="clear-search-btn" onclick="clearGlobalSearch()" class="hidden absolute right-3 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-[11px] font-semibold transition">
           Reset
@@ -349,6 +352,100 @@
         </div>
       </div>
 
+    </section>
+
+   <!-- ===================================================================== -->
+    <!-- SECTION PEMINJAMAN RUANGAN & LOBBY KASUR (STATUS + SLOT + TABEL)      -->
+    <!-- ===================================================================== -->
+    <section id="ruangan-section" class="space-y-4 pt-1">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-purple-900/40 pb-3">
+        <div>
+          <h2 class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            Tracking Peminjaman Sekretariat & Lobby Kasur
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Status real-time ruangan, ketersediaan slot jam harian, dan jadwal lintas lini
+          </p>
+        </div>
+        <button onclick="openBookRoomModal()" class="px-4 py-2 rounded-xl bg-purple-800 hover:bg-purple-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          <span>Ajukan Peminjaman</span>
+        </button>
+      </div>
+
+      <!-- 1. KARTU STATUS REAL-TIME HARI INI (TETAP ADA) -->
+      <div id="room-status-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+      <!-- 2. PETA SLOT WAKTU HARIAN (07:00 - 22:00) -->
+      <div class="bg-white dark:bg-[#130f24] rounded-3xl border border-slate-200/80 dark:border-purple-900/40 p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div>
+            <h3 class="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+              Cek Slot Jam Kosong (07:00 – 22:00)
+            </h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">
+              Klik kotak slot yang kosong untuk langsung mengajukan peminjaman di jam tersebut
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="slot-date-picker" type="date" onchange="renderRoomSlotBoard()"
+              class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-purple-800/60 text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:border-purple-500">
+            <button onclick="setSlotDateToday()" class="px-2.5 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 text-xs font-semibold hover:bg-purple-100 transition">
+              Hari Ini
+            </button>
+          </div>
+        </div>
+
+        <!-- Legend Warna Slot -->
+        <div class="flex flex-wrap items-center gap-4 text-[11px] text-slate-500 dark:text-slate-400 pb-1">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-emerald-500/20 border border-emerald-500/50"></span>
+            <span>Slot Kosong (Klik untuk Booking)</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-purple-600"></span>
+            <span>Sudah Dibooking</span>
+          </span>
+        </div>
+
+        <!-- Grid Slot Ruangan x Jam -->
+        <div class="overflow-x-auto smooth-scroll pb-1">
+          <div id="room-slot-board" class="min-w-[780px] space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- 3. TABEL RIWAYAT & JADWAL LENGKAP (TETAP ADA) -->
+      <div class="bg-white dark:bg-[#130f24] rounded-3xl border border-slate-200/80 dark:border-purple-900/40 p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3">
+          <div class="flex flex-wrap items-center gap-1.5" id="room-filter-pills"></div>
+          <div class="flex items-center gap-2">
+            <input id="room-date-filter" type="date" onchange="renderRoomScheduleTable()"
+              class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-purple-800/60 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:border-purple-500">
+            <button onclick="resetRoomDateFilter()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 text-xs font-medium hover:bg-slate-200/70 transition">
+              Semua Tanggal
+            </button>
+          </div>
+        </div>
+
+        <div class="border border-slate-200/80 dark:border-white/10 rounded-2xl overflow-hidden">
+          <div class="max-h-72 overflow-auto smooth-scroll">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-50 dark:bg-[#1b1436] text-slate-600 dark:text-slate-300 sticky top-0 z-10 border-b border-slate-200/80 dark:border-white/10">
+                <tr>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Ruangan</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Tanggal</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Waktu</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Lini</th>
+                  <th class="py-2.5 px-3 font-semibold">Keperluan</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Peminjam</th>
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Status</th>
+                </tr>
+              </thead>
+              <tbody id="room-schedule-tbody" class="divide-y divide-slate-100 dark:divide-white/[0.06] text-slate-700 dark:text-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- SECTION TENGAH: Berita Kegiatan & Ringkasan Hasil Survei -->
@@ -576,6 +673,99 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- MODAL 7: FORM AJUKAN PEMINJAMAN RUANGAN (ANTI-BENTROK)                -->
+  <!-- ===================================================================== -->
+  <div id="book-room-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closeBookRoomModal()">
+    <div class="modal-surface w-full max-w-md rounded-3xl shadow-2xl text-white p-6 relative" onclick="event.stopPropagation()">
+      <button onclick="closeBookRoomModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white">✕</button>
+
+      <h3 class="font-display text-lg font-bold text-white mb-0.5">Ajukan Peminjaman Ruangan</h3>
+      <p class="text-xs text-slate-400 mb-4">Sistem otomatis mengecek jadwal bentrok sebelum menyimpan.</p>
+
+      <div class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-slate-300 font-medium mb-1">Ruangan *</label>
+            <select id="br-ruangan" onchange="toggleSubLokasiField()" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-purple-400">
+              <option value="Sekret Astri" class="bg-[#140f26]">Sekret Astri</option>
+              <option value="Sekret Astra" class="bg-[#140f26]">Sekret Astra</option>
+              <option value="Sekret DEA" class="bg-[#140f26]">Sekret DEA</option>
+              <option value="Lobby Kasur" class="bg-[#140f26]">Lobby Kasur</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-300 font-medium mb-1">Tanggal *</label>
+            <input id="br-tanggal" type="date" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-purple-400">
+          </div>
+        </div>
+
+        <div id="br-sublokasi-wrap" class="hidden">
+          <label class="block text-slate-300 font-medium mb-1">Bagian Sekret Astra</label>
+          <select id="br-sublokasi" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-purple-400">
+            <option value="astra kanan" class="bg-[#140f26]">Sekret Astra Kanan</option>
+            <option value="sekret astra kiri" class="bg-[#140f26]">Sekret Astra Kiri</option>
+            <option value="sekret Sylva Edu 2" class="bg-[#140f26]">Sekret Sylva Edu 2</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-slate-300 font-medium mb-1">Waktu Mulai *</label>
+            <input id="br-mulai" type="time" value="18:00" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-purple-400">
+          </div>
+          <div>
+            <label class="block text-slate-300 font-medium mb-1">Waktu Selesai *</label>
+            <input id="br-selesai" type="time" value="21:00" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-purple-400">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-slate-300 font-medium mb-1">Nama Peminjam *</label>
+            <input id="br-peminjam" type="text" placeholder="Contoh: Farhan" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-purple-400">
+          </div>
+          <div>
+            <label class="block text-slate-300 font-medium mb-1">Lini / Biro *</label>
+            <select id="br-lini" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-purple-400">
+              <option value="BPH" class="bg-[#140f26]">BPH</option>
+              <option value="BARISTA" class="bg-[#140f26]">BARISTA</option>
+              <option value="MP" class="bg-[#140f26]">MP</option>
+              <option value="PSDM" class="bg-[#140f26]">PSDM</option>
+              <option value="SRPO" class="bg-[#140f26]">SRPO</option>
+              <option value="MB" class="bg-[#140f26]">MB</option>
+              <option value="GDA" class="bg-[#140f26]">GDA</option>
+              <option value="MSK" class="bg-[#140f26]">MSK</option>
+              <option value="CLUB" class="bg-[#140f26]">CLUB</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="col-span-2">
+            <label class="block text-slate-300 font-medium mb-1">Keperluan *</label>
+            <input id="br-keperluan" type="text" placeholder="Contoh: Ralin / Ratek" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-purple-400">
+          </div>
+          <div>
+            <label class="block text-slate-300 font-medium mb-1">Jml Orang</label>
+            <input id="br-jumlah" type="number" min="1" placeholder="10" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-purple-400">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-amber-300 font-medium mb-1">PIN Internal SR *</label>
+          <input id="br-pin" type="password" placeholder="Masukkan kode akses SR..." class="w-full px-3 py-2 rounded-xl bg-white/5 border border-amber-400/30 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
+        </div>
+
+        <p id="br-feedback" class="hidden text-xs p-2.5 rounded-xl"></p>
+
+        <button id="br-submit-btn" onclick="submitBookRoom()" class="w-full py-2.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white font-semibold transition mt-1">
+          Simpan Peminjaman
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- JAVASCRIPT ENGINE                                                     -->
   <!-- ===================================================================== -->
   <script>
@@ -597,11 +787,13 @@
       berita: [],
       survei: [],
       kontak: [],
-      laporan: []
+      laporan: [],
+      ruangan: []
     };
 
     let currentTimelineFilter = 'ALL';
     let currentBeritaFilter = 'ALL';
+    let currentRoomFilter = 'ALL';
     let currentProgramView = 'calendar';
     let countdownInterval = null;
     let pendingLockTarget = { liniIdx: null, menuNum: null };
@@ -625,6 +817,11 @@
       return localStorage.getItem('resonara_api_url') || DEFAULT_APPS_SCRIPT_URL;
     }
 
+    function getLocalTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
     async function loadPortalData() {
       const apiUrl = getActiveApiUrl();
       const badge = document.getElementById('sync-badge');
@@ -640,6 +837,7 @@
           appState.survei = json.data.survei || [];
           appState.kontak = json.data.kontak || [];
           appState.laporan = json.data.laporan || [];
+          appState.ruangan = json.data.ruangan || [];
 
           badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50";
           badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Terhubung`;
@@ -661,6 +859,7 @@
       renderStakeholderKPI();
       renderLiniGrid();
       renderProgramSection();
+      renderRoomTrackingSection();
       renderBeritaList();
       renderSurveiList();
       renderKontakList();
@@ -695,7 +894,138 @@
       renderBeritaList();
     }
 
+   
+
+    function setRoomFilter(roomName) {
+      currentRoomFilter = roomName;
+      renderRoomTrackingSection();
+    }
+
+    function resetRoomDateFilter() {
+      document.getElementById('room-date-filter').value = '';
+      renderRoomScheduleTable();
+    }
+
+    function renderRoomScheduleTable() {
+      const tbody = document.getElementById('room-schedule-tbody');
+      const selectedDate = document.getElementById('room-date-filter').value;
+
+      const filtered = appState.ruangan.filter(b => {
+        const matchRoom = currentRoomFilter === 'ALL' || b.Ruangan === currentRoomFilter;
+        const matchDate = !selectedDate || b.Tanggal_ISO === selectedDate;
+        return matchRoom && matchDate;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Tidak ada jadwal peminjaman ruangan untuk filter ini.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.slice(0, 50).map(b => {
+        const isBentrok = b.Status_Jadwal.toUpperCase().includes('BENTROK');
+        const statusBadge = isBentrok
+          ? `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-600 dark:text-rose-300 text-[10px] font-bold">BENTROK!</span>`
+          : `<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold">${b.Status_Jadwal}</span>`;
+
+        const subLoc = (b.Sub_Lokasi && b.Sub_Lokasi !== '-') ? ` <span class="text-[10px] text-purple-600 dark:text-purple-300">(${b.Sub_Lokasi})</span>` : '';
+
+        return `
+          <tr class="hover:bg-slate-50/80 dark:hover:bg-white/[0.03] transition">
+            <td class="py-2.5 px-3 font-semibold whitespace-nowrap">${b.Ruangan}${subLoc}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap text-slate-500 dark:text-slate-400">${b.Tanggal_ISO}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap font-medium">${b.Waktu_Mulai} - ${b.Waktu_Selesai}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/50 text-purple-800 dark:text-purple-200 text-[11px] font-semibold">${b.Lini || '-'}</span></td>
+            <td class="py-2.5 px-3 max-w-[220px] truncate">${b.Keperluan || '-'}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap text-slate-500 dark:text-slate-400">${b.Peminjam || '-'}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap">${statusBadge}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function parseTimeMins(t) {
+      const m = String(t || '').match(/(\d{1,2}):(\d{2})/);
+      if (!m) return null;
+      return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    }
+
+    function openBookRoomModal() {
+      document.getElementById('br-tanggal').value = getLocalTodayISO();
+      document.getElementById('br-feedback').classList.add('hidden');
+      const savedPin = sessionStorage.getItem('resonara_sr_pin');
+      if (savedPin) document.getElementById('br-pin').value = savedPin;
+      toggleSubLokasiField();
+      const modal = document.getElementById('book-room-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookRoomModal() {
+      const modal = document.getElementById('book-room-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleSubLokasiField() {
+      const r = document.getElementById('br-ruangan').value;
+      const wrap = document.getElementById('br-sublokasi-wrap');
+      if (r === 'Sekret Astra') wrap.classList.remove('hidden');
+      else wrap.classList.add('hidden');
+    }
+
+    async function submitBookRoom() {
+      const btn = document.getElementById('br-submit-btn');
+      const fb = document.getElementById('br-feedback');
+      const pin = document.getElementById('br-pin').value.trim();
+
+      const params = new URLSearchParams({
+        action: 'book_room',
+        ruangan: document.getElementById('br-ruangan').value,
+        tanggal: document.getElementById('br-tanggal').value,
+        mulai: document.getElementById('br-mulai').value,
+        selesai: document.getElementById('br-selesai').value,
+        peminjam: document.getElementById('br-peminjam').value.trim(),
+        lini: document.getElementById('br-lini').value,
+        keperluan: document.getElementById('br-keperluan').value.trim(),
+        jumlah: document.getElementById('br-jumlah').value.trim(),
+        subLokasi: document.getElementById('br-sublokasi').value,
+        pin: pin
+      });
+
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa Jadwal...';
+      fb.classList.add('hidden');
+
+      try {
+        const res = await fetch(`${getActiveApiUrl()}?${params.toString()}`);
+        const json = await res.json();
+
+        fb.classList.remove('hidden');
+        if (json.status === 'success') {
+          sessionStorage.setItem('resonara_sr_pin', pin);
+          fb.className = "text-xs p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300";
+          fb.textContent = json.message;
+          setTimeout(() => {
+            closeBookRoomModal();
+            loadPortalData();
+          }, 1100);
+        } else {
+          fb.className = "text-xs p-2.5 rounded-xl bg-rose-500/20 border border-rose-400/30 text-rose-300";
+          fb.textContent = json.message || 'Gagal menyimpan peminjaman.';
+        }
+      } catch (err) {
+        fb.classList.remove('hidden');
+        fb.className = "text-xs p-2.5 rounded-xl bg-rose-500/20 border border-rose-400/30 text-rose-300";
+        fb.textContent = 'Terjadi kesalahan koneksi ke server.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Peminjaman';
+      }
+    }
+
+    // =========================================================================
     // SWITCHER KALENDER <-> TABEL MATRIKS PROGRAM
+    // =========================================================================
     function switchProgramView(mode) {
       currentProgramView = mode;
       const calView = document.getElementById('program-calendar-view');
@@ -880,6 +1210,17 @@
             });
           }
         });
+      });
+
+      appState.ruangan.forEach(r => {
+        if (`${r.Ruangan} ${r.Lini} ${r.Keperluan} ${r.Peminjam}`.toLowerCase().includes(q)) {
+          results.push({
+            type: `Ruangan (${r.Ruangan})`,
+            title: `${r.Lini} — ${r.Keperluan}`,
+            sub: `${r.Tanggal_ISO} • Pukul ${r.Waktu_Mulai} - ${r.Waktu_Selesai}`,
+            action: `setRoomFilter('${r.Ruangan}'); document.getElementById('ruangan-section').scrollIntoView({behavior:'smooth'});`
+          });
+        }
       });
 
       appState.timeline.forEach((ev, eIdx) => {
@@ -1483,7 +1824,7 @@
       if (e.target.id === 'lini-modal') hideLiniModal();
     }
 
-    // PIN MODAL HANDLERS (SERVER-SIDE VERIFICATION)
+    // PIN MODAL HANDLERS
     function requestLockedAccess(liniIdx, menuNum, title) {
       const savedPin = sessionStorage.getItem('resonara_sr_pin');
       if (savedPin) {
