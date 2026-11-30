@@ -93,7 +93,7 @@
             <h1 class="font-display text-lg sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
               Portal Kabinet RESONARA
             </h1>
-            <span id="sync-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-purple-950/60 text-slate-600 dark:text-purple-300 border border-slate-200 dark:border-purple-800/50">
+            <span id="sync-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 dark:bg-purple-950/60 text-slate-600 dark:text-purple-300 border border-slate-200 dark:border-purple-800/50">
               <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
               Memuat data
             </span>
@@ -134,7 +134,7 @@
     <!-- COUNTDOWN AGENDA TERDEKAT (Calm & Subtle) -->
     <div id="countdown-banner" class="hidden mt-3 rounded-2xl bg-[#181130] border border-purple-800/40 px-4 py-2.5 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <span class="px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-200 text-[11px] font-semibold shrink-0">
+        <span class="px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-200 text-xs font-semibold shrink-0">
           Agenda Terdekat
         </span>
         <p class="text-xs sm:text-sm text-slate-200 truncate">
@@ -161,7 +161,7 @@
         <input id="global-search-input" type="text" oninput="handleGlobalSearch(this.value)"
           placeholder="Cari panduan PPAMB, matriks kegiatan, dokumen lini, atau berita..."
           class="w-full pl-11 pr-20 py-2.5 rounded-2xl bg-white dark:bg-[#130f24] border border-slate-200/90 dark:border-purple-900/50 focus:border-purple-500 focus:outline-none text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition">
-        <button id="clear-search-btn" onclick="clearGlobalSearch()" class="hidden absolute right-3 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-[11px] font-semibold transition">
+        <button id="clear-search-btn" onclick="clearGlobalSearch()" class="hidden absolute right-3 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-xs font-semibold transition">
           Reset
         </button>
       </div>
@@ -186,7 +186,7 @@
           <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Ringkasan Capaian Kabinet
           </h2>
-          <span id="kpi-periode-badge" class="px-2 py-0.5 rounded-md bg-purple-100 dark:bg-purple-950/80 text-purple-800 dark:text-purple-300 text-[10px] font-semibold">
+          <span id="kpi-periode-badge" class="px-2 py-0.5 rounded-md bg-purple-100 dark:bg-purple-950/80 text-purple-800 dark:text-purple-300 text-[11px] font-semibold">
             Triwulan I
           </span>
         </div>
@@ -209,7 +209,7 @@
         <div>
           <div class="flex items-center justify-between mb-3">
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Direktori Lini & Biro</h2>
-            <span class="text-[11px] text-slate-400">Pilih lini untuk akses dokumen</span>
+            <span class="text-xs text-slate-400">Pilih lini untuk akses dokumen</span>
           </div>
           <div id="lini-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             <!-- Diisi otomatis via JavaScript -->
@@ -219,7 +219,7 @@
         <!-- Info Box Kabinet -->
         <div class="mt-4 rounded-2xl bg-[#16102b] p-4 text-white border border-purple-900/40 flex items-center justify-between gap-3">
           <div>
-            <span class="inline-block text-[11px] font-semibold text-purple-300 mb-0.5">
+            <span class="inline-block text-xs font-semibold text-purple-300 mb-0.5">
               Kabinet RESONARA • Angkatan 63
             </span>
             <p class="text-xs text-slate-300 leading-relaxed">
@@ -262,20 +262,20 @@
 
             <!-- Bar Filter Bersama (Sasaran + Lini + Pilar + Status) -->
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <div class="flex items-center gap-1 bg-white/5 p-1 rounded-xl text-[11px]">
+              <div class="flex items-center gap-1 bg-white/5 p-1 rounded-xl text-xs">
                 <button onclick="filterTimeline('ALL')" id="btn-tl-ALL" class="tl-filter-btn px-2.5 py-1 rounded-lg font-semibold bg-purple-700 text-white">Semua</button>
                 <button onclick="filterTimeline('Insan Asrama')" id="btn-tl-IA" class="tl-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white">Insan Asrama</button>
                 <button onclick="filterTimeline('Insan Legian')" id="btn-tl-IL" class="tl-filter-btn px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white">Insan Legian</button>
               </div>
 
               <div class="flex flex-wrap items-center gap-1.5">
-                <select id="cal-filter-pilar" onchange="renderProgramSection()" class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-[11px] focus:outline-none focus:border-purple-400">
+                <select id="cal-filter-pilar" onchange="renderProgramSection()" class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-xs focus:outline-none focus:border-purple-400">
                   <option value="ALL" class="bg-[#140f26]">Semua Pilar</option>
                 </select>
-                <select id="cal-filter-lini" onchange="renderProgramSection()" class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-[11px] focus:outline-none focus:border-purple-400">
+                <select id="cal-filter-lini" onchange="renderProgramSection()" class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-xs focus:outline-none focus:border-purple-400">
                   <option value="ALL" class="bg-[#140f26]">Semua Lini</option>
                 </select>
-                <select id="cal-filter-status" onchange="renderProgramSection()" class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-[11px] focus:outline-none focus:border-purple-400">
+                <select id="cal-filter-status" onchange="renderProgramSection()" class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-xs focus:outline-none focus:border-purple-400">
                   <option value="ALL" class="bg-[#140f26]">Semua Status</option>
                   <option value="Terlaksana" class="bg-[#140f26]">Terlaksana</option>
                   <option value="Belum" class="bg-[#140f26]">Belum Terlaksana</option>
@@ -298,7 +298,7 @@
               </div>
 
               <div class="border border-white/10 rounded-2xl overflow-hidden bg-[#0e0a1c]">
-                <div class="grid grid-cols-7 bg-white/[0.04] border-b border-white/10 text-center text-[11px] font-semibold text-slate-400">
+                <div class="grid grid-cols-7 bg-white/[0.04] border-b border-white/10 text-center text-xs font-semibold text-slate-400">
                   <div class="py-2 border-r border-white/5 text-rose-300/80">Min</div>
                   <div class="py-2 border-r border-white/5">Sen</div>
                   <div class="py-2 border-r border-white/5">Sel</div>
@@ -337,7 +337,7 @@
           </div>
 
           <!-- Footer Bar Kalender/Matriks -->
-          <div class="mt-3 pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div class="mt-3 pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex flex-wrap items-center gap-3 text-slate-300">
               <span class="inline-flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-sm bg-violet-600 shrink-0"></span>
@@ -381,7 +381,7 @@
           <h2 class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white">
             Evaluasi & Hasil Survei
           </h2>
-          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-medium">Terverifikasi</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-medium">Terverifikasi</span>
         </div>
 
         <div id="survei-list" class="bg-white dark:bg-[#130f24] rounded-2xl border border-slate-200/80 dark:border-purple-900/40 p-4 space-y-4"></div>
@@ -467,9 +467,9 @@
       <button onclick="closeEventModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white">✕</button>
       
       <div class="flex flex-wrap items-center gap-2 mb-2.5">
-        <span id="ev-badge-sasaran" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-600 text-white">Insan Asrama</span>
-        <span id="ev-badge-status" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/10 text-slate-200">Terlaksana</span>
-        <span id="ev-badge-pilar" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-purple-500/20 text-purple-200 border border-purple-400/25">Pilar</span>
+        <span id="ev-badge-sasaran" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-600 text-white">Insan Asrama</span>
+        <span id="ev-badge-status" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-white/10 text-slate-200">Terlaksana</span>
+        <span id="ev-badge-pilar" class="hidden px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-500/20 text-purple-200 border border-purple-400/25">Pilar</span>
       </div>
 
       <h3 id="ev-title" class="font-display text-lg font-bold text-white mb-1">Nama Kegiatan</h3>
@@ -492,7 +492,7 @@
 
       <!-- Output yang Diharapkan (Poin 3 MP) -->
       <div id="ev-output-box" class="hidden bg-purple-950/50 border border-purple-500/25 rounded-xl p-3 mb-4">
-        <p class="text-[11px] font-semibold text-purple-300 mb-0.5">Output yang Diharapkan:</p>
+        <p class="text-xs font-semibold text-purple-300 mb-0.5">Output yang Diharapkan:</p>
         <p id="ev-output-text" class="text-xs text-slate-200 leading-relaxed"></p>
       </div>
 
@@ -564,7 +564,7 @@
 
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pr-8">
         <div>
-          <span class="text-[11px] font-semibold text-purple-300 uppercase tracking-wider">Laporan Kepengurusan & Stakeholder</span>
+          <span class="text-xs font-semibold text-purple-300 uppercase tracking-wider">Laporan Kepengurusan & Stakeholder</span>
           <h3 class="font-display text-lg sm:text-xl font-bold text-white">Realisasi Program Kerja Lini</h3>
         </div>
         <select id="laporan-periode-filter" onchange="renderLaporanModalContent()" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs text-white focus:outline-none focus:border-purple-400">
@@ -597,7 +597,10 @@
     const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAi1VKeGQKHFoeVgmi_8JHaruHDkXW1rcuDss25G2rBnaCQqGTDqW8p3AqQtBiM8u3/exec";
     
     // PIN Akses untuk dokumen bertanda [LOCK] (Panduan SR & Dashboard Monitoring)
-    const SR_ACCESS_PIN = "RESONARA63";
+    // PIN diverifikasi di server (Apps Script doPost), tidak lagi disimpan di sini.
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
 
     if (localStorage.getItem('resonara_theme') === 'dark') {
       document.documentElement.classList.add('dark');
@@ -658,16 +661,27 @@
           appState.survei = json.data.survei || [];
           appState.kontak = json.data.kontak || [];
           appState.laporan = json.data.laporan || [];
+          try {
+            const { lini, timeline, berita, survei, kontak, laporan } = appState;
+            localStorage.setItem('resonara_cache', JSON.stringify({ lini, timeline, berita, survei, kontak, laporan }));
+          } catch (e) {}
 
-          badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50";
+          badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50";
           badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Terhubung`;
         } else {
           throw new Error(json.message || "Respon tidak valid");
         }
       } catch (err) {
         console.warn("Gagal memuat data:", err);
-        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-rose-50 text-rose-700 border border-rose-200";
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200";
         badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Offline`;
+        try {
+          const c = JSON.parse(localStorage.getItem('resonara_cache') || 'null');
+          if (c) {
+            Object.assign(appState, c);
+            badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Offline (data tersimpan)`;
+          }
+        } catch (e) {}
       }
 
       populateDynamicFilters();
@@ -703,7 +717,7 @@
         const cls = active
           ? 'bg-purple-800 text-white font-semibold'
           : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 font-medium';
-        return `<button onclick="setBeritaFilter('${cat}')" class="px-2.5 py-1 rounded-full text-[11px] transition ${cls}">${label}</button>`;
+        return `<button onclick="setBeritaFilter('${cat}')" class="px-2.5 py-1 rounded-full text-xs transition ${cls}">${label}</button>`;
       }).join('');
     }
 
@@ -784,8 +798,8 @@
       tbody.innerHTML = filteredEvents.map(ev => {
         const isIL = String(ev.Sasaran || '').toLowerCase().includes('legian');
         const sasaranBadge = isIL
-          ? `<span class="px-2 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300 text-[10px] font-semibold">IL</span>`
-          : `<span class="px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 text-[10px] font-semibold">IA</span>`;
+          ? `<span class="px-2 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300 text-[11px] font-semibold">IL</span>`
+          : `<span class="px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 text-[11px] font-semibold">IA</span>`;
 
         return `
           <tr onclick="openEventModal(${ev._idx})" class="hover:bg-white/[0.04] cursor-pointer transition">
@@ -912,7 +926,7 @@
       });
 
       appState.berita.forEach((b, bIdx) => {
-        if (`${b.Judul_Berita} ${b.Ringkasan_Singkat} ${b.Kategori_Lini}`.toLowerCase().includes(q)) {
+        if (`${esc(b.Judul_Berita)} ${esc(b.Ringkasan_Singkat)} ${b.Kategori_Lini}`.toLowerCase().includes(q)) {
           results.push({
             type: 'Berita',
             title: b.Judul_Berita,
@@ -932,11 +946,11 @@
       list.innerHTML = results.map(r => `
         <button onclick="${r.action}; clearGlobalSearch();" class="text-left p-3 rounded-xl border border-slate-200/80 dark:border-purple-900/50 hover:border-purple-400 bg-slate-50/70 dark:bg-white/[0.03] transition">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <span class="text-[10px] font-semibold text-purple-700 dark:text-purple-300">${r.type}</span>
+            <span class="text-[11px] font-semibold text-purple-700 dark:text-purple-300">${r.type}</span>
             <span class="text-xs text-slate-400">&rarr;</span>
           </div>
           <p class="text-xs font-bold text-slate-900 dark:text-white line-clamp-1">${highlightMatch(r.title, rawQ)}</p>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">${highlightMatch(r.sub, rawQ)}</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">${highlightMatch(r.sub, rawQ)}</p>
         </button>
       `).join('');
     }
@@ -960,7 +974,7 @@
               &rarr;
             </span>
           </div>
-          <p class="text-[11px] sm:text-xs font-medium text-slate-200 leading-snug line-clamp-2">
+          <p class="text-xs sm:text-xs font-medium text-slate-200 leading-snug line-clamp-2">
             ${item.Nama_Lini}
           </p>
         </button>
@@ -1147,8 +1161,8 @@
           : (isToday ? 'bg-purple-900/25 ring-1 ring-inset ring-purple-400/50' : 'bg-[#0e0a1c] hover:bg-white/[0.03]');
 
         const dateBadge = isToday
-          ? `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-purple-600 text-white font-bold text-[11px]">${dayNum}</span>`
-          : `<span class="text-[11px] font-medium ${isCurrentMonth ? 'text-slate-300' : 'text-slate-700'}">${dayNum}</span>`;
+          ? `<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-purple-600 text-white font-bold text-xs">${dayNum}</span>`
+          : `<span class="text-xs font-medium ${isCurrentMonth ? 'text-slate-300' : 'text-slate-700'}">${dayNum}</span>`;
 
         const eventChips = dayEvents.map(ev => {
           const isIL = String(ev.Sasaran || '').toLowerCase().includes('legian');
@@ -1157,7 +1171,7 @@
             : 'bg-violet-600/85 hover:bg-violet-500 text-white font-medium';
           return `
             <button onclick="openEventModal(${ev._idx})" title="${ev.Nama_Kegiatan}"
-              class="w-full text-left px-1.5 py-0.5 rounded text-[10px] leading-tight truncate block transition ${chipStyle}">
+              class="w-full text-left px-1.5 py-0.5 rounded text-[11px] leading-tight truncate block transition ${chipStyle}">
               ${ev.Nama_Kegiatan}
             </button>
           `;
@@ -1179,7 +1193,7 @@
         tentatifBar.classList.remove('hidden');
         tentatifBar.classList.add('flex');
         tentatifList.innerHTML = tentativeEvents.map(ev => `
-          <button onclick="openEventModal(${ev._idx})" class="px-2 py-0.5 rounded-md bg-white/5 hover:bg-purple-700 text-slate-300 hover:text-white text-[10px] transition">
+          <button onclick="openEventModal(${ev._idx})" class="px-2 py-0.5 rounded-md bg-white/5 hover:bg-purple-700 text-slate-300 hover:text-white text-[11px] transition">
             ${ev.Nama_Kegiatan}
           </button>
         `).join('');
@@ -1196,8 +1210,8 @@
       const badgeSasaran = document.getElementById('ev-badge-sasaran');
       badgeSasaran.textContent = ev.Sasaran || 'Umum';
       badgeSasaran.className = isIL
-        ? "px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-fuchsia-600 text-white"
-        : "px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-violet-600 text-white";
+        ? "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-fuchsia-600 text-white"
+        : "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-600 text-white";
 
       document.getElementById('ev-badge-status').textContent = ev.Status_Pelaksanaan || 'Terjadwal';
 
@@ -1271,19 +1285,19 @@
       }
       container.innerHTML = filteredBerita.map(b => `
         <article class="bg-white dark:bg-[#130f24] rounded-3xl border border-slate-200/80 dark:border-purple-900/40 overflow-hidden hover:border-purple-400/60 transition flex flex-col">
-          <img src="${formatDriveImageUrl(b.URL_Foto)}" onerror="this.src='https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800'" alt="${b.Judul_Berita}" class="w-full h-44 object-cover bg-slate-100 dark:bg-purple-950">
+          <img src="${formatDriveImageUrl(b.URL_Foto)}" onerror="this.src='https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800'" alt="${esc(b.Judul_Berita)}" class="w-full h-44 object-cover bg-slate-100 dark:bg-purple-950">
           <div class="p-4 flex-grow flex flex-col justify-between">
             <div>
-              <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 mb-1.5">
-                <span class="px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/80 text-purple-800 dark:text-purple-300 font-semibold">${b.Kategori_Lini || 'Kegiatan'}</span>
+              <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/80 text-purple-800 dark:text-purple-300 font-semibold">${esc(b.Kategori_Lini || 'Kegiatan')}</span>
                 <span>•</span>
-                <span>${b.Tanggal || ''}</span>
+                <span>${esc(b.Tanggal || '')}</span>
               </div>
               <h3 class="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug mb-1.5 line-clamp-2">
-                ${b.Judul_Berita}
+                ${esc(b.Judul_Berita)}
               </h3>
               <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 mb-3">
-                ${b.Ringkasan_Singkat}
+                ${esc(b.Ringkasan_Singkat)}
               </p>
             </div>
             <button onclick="openBeritaModal(${b._idx})" class="self-start text-xs font-semibold text-purple-700 dark:text-purple-300 hover:underline">
@@ -1313,7 +1327,7 @@
             <div class="w-full h-1.5 bg-slate-100 dark:bg-white/10 rounded-full overflow-hidden mb-1">
               <div class="h-full bg-purple-700 dark:bg-purple-500 rounded-full" style="width: ${pct}%"></div>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">${s.Keterangan || ''}</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug">${s.Keterangan || ''}</p>
           </div>
         `;
       }).join('');
@@ -1357,9 +1371,9 @@
       section.classList.remove('hidden');
       grid.innerHTML = kpiItems.map(item => `
         <div onclick="openLaporanModal()" class="cursor-pointer bg-white dark:bg-[#130f24] border border-slate-200/80 dark:border-purple-900/40 hover:border-purple-400/70 rounded-2xl p-3.5 transition">
-          <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">${item.Judul_Indikator}</p>
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">${item.Judul_Indikator}</p>
           <p class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-0.5">${item.Nilai_Utama}</p>
-          <p class="text-[10px] text-purple-700 dark:text-purple-300 mt-1 line-clamp-1">${item.Sub_Keterangan || ''}</p>
+          <p class="text-[11px] text-purple-700 dark:text-purple-300 mt-1 line-clamp-1">${item.Sub_Keterangan || ''}</p>
         </div>
       `).join('');
     }
@@ -1391,7 +1405,7 @@
 
       document.getElementById('modal-kpi-summary').innerHTML = kpis.map(k => `
         <div class="bg-white/[0.04] border border-white/10 rounded-xl p-2.5">
-          <p class="text-[10px] text-slate-400 truncate">${k.Judul_Indikator}</p>
+          <p class="text-[11px] text-slate-400 truncate">${k.Judul_Indikator}</p>
           <p class="font-display text-sm font-bold text-white mt-0.5">${k.Nilai_Utama}</p>
         </div>
       `).join('');
@@ -1400,10 +1414,10 @@
         <div class="modal-item-card rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-bold">${l.Lini_Terkait || 'LINI'}</span>
+              <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[11px] font-bold">${l.Lini_Terkait || 'LINI'}</span>
               <h4 class="text-xs sm:text-sm font-semibold text-white">${l.Judul_Indikator}</h4>
             </div>
-            <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">${l.Sub_Keterangan || '-'}</p>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">${l.Sub_Keterangan || '-'}</p>
           </div>
           <span class="self-start sm:self-center px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold shrink-0">
             ${l.Nilai_Utama}
@@ -1434,7 +1448,13 @@
       document.getElementById('modal-lini-desc').textContent = item.Deskripsi_Lini || '';
 
       const menus = [1, 2, 3, 4, 5, 6]
-        .map(n => ({ title: item[`Menu${n}_Judul`], sub: item[`Menu${n}_Sub`], link: item[`Menu${n}_Link`] }))
+            .map(n => {
+          const t = String(item[`Menu${n}_Judul`] || '').trim();
+          let l = item[`Menu${n}_Link`];
+          const ls = String(l || '').trim();
+          if (/^\[LOCK\]/i.test(t) && ls && ls !== '-' && ls.toUpperCase() !== 'COMING_SOON') l = `LOCK::${item.Kode_Lini}::${n}`;
+          return { title: item[`Menu${n}_Judul`], sub: item[`Menu${n}_Sub`], link: l };
+        })
         .filter(m => m.title && String(m.title).trim() !== '');
 
       const menuContainer = document.getElementById('modal-lini-menus');
@@ -1450,9 +1470,9 @@
             <div class="modal-item-card disabled-item rounded-2xl p-3.5 flex items-center justify-between opacity-60 cursor-not-allowed">
               <div class="pr-3">
                 <h4 class="text-xs sm:text-sm font-semibold text-slate-200">${cleanTitle}</h4>
-                <p class="text-[11px] text-slate-400 mt-0.5">${m.sub || 'Sedang disiapkan'}</p>
+                <p class="text-xs text-slate-400 mt-0.5">${m.sub || 'Sedang disiapkan'}</p>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 text-[10px] font-medium shrink-0">
+              <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 text-[11px] font-medium shrink-0">
                 Segera Hadir
               </span>
             </div>
@@ -1466,9 +1486,9 @@
               <div class="pr-3">
                 <div class="flex items-center gap-2">
                   <h4 class="text-xs sm:text-sm font-semibold text-white group-hover:text-amber-300 transition">${cleanTitle}</h4>
-                  <span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[10px] font-semibold">Khusus SR</span>
+                  <span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[11px] font-semibold">Khusus SR</span>
                 </div>
-                <p class="text-[11px] text-slate-400 mt-0.5">${m.sub || 'Memerlukan kode akses internal SR'}</p>
+                <p class="text-xs text-slate-400 mt-0.5">${m.sub || 'Memerlukan kode akses internal SR'}</p>
               </div>
               <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
             </button>
@@ -1479,7 +1499,7 @@
           <a href="${rawLink}" target="_blank" rel="noopener" class="modal-item-card rounded-2xl p-3.5 flex items-center justify-between block group">
             <div class="pr-3">
               <h4 class="text-xs sm:text-sm font-semibold text-white group-hover:text-purple-300 transition">${cleanTitle}</h4>
-              <p class="text-[11px] text-slate-400 mt-0.5">${m.sub || 'Buka dokumen'}</p>
+              <p class="text-xs text-slate-400 mt-0.5">${m.sub || 'Buka dokumen'}</p>
             </div>
             <span class="text-slate-400 group-hover:text-purple-300 group-hover:translate-x-0.5 transition text-sm shrink-0">
               &rarr;
@@ -1504,16 +1524,24 @@
     }
 
     // PIN MODAL HANDLERS
-    function requestLockedAccess(url, title) {
-      if (sessionStorage.getItem('resonara_sr_unlocked') === 'true') {
-        window.open(url, '_blank', 'noopener');
-        return;
-      }
-      pendingLockedUrl = url;
+    async function openLocked(token, pin) {
+      const w = window.open('', '_blank');
+      try {
+        const res = await fetch(getActiveApiUrl(), { method: 'POST', body: JSON.stringify({ action: 'unlock', pin, ref: token }) });
+        const j = await res.json();
+        if (j.status === 'success' && j.link) { if (w) w.location.href = j.link; else window.location.href = j.link; return true; }
+      } catch (e) {}
+      if (w) w.close();
+      return false;
+    }
+
+    async function requestLockedAccess(token, title) {
+      pendingLockedUrl = token;
+      const saved = sessionStorage.getItem('resonara_sr_pin');
+      if (saved) { if (await openLocked(token, saved)) return; sessionStorage.removeItem('resonara_sr_pin'); }
       document.getElementById('pin-target-label').textContent = `Dokumen "${title}" dikhususkan untuk Senior Resident 63. Masukkan kode akses internal:`;
       document.getElementById('sr-pin-input').value = '';
       document.getElementById('sr-pin-error').classList.add('hidden');
-
       const modal = document.getElementById('pin-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1526,15 +1554,11 @@
       modal.classList.remove('flex');
     }
 
-    function verifySrPin() {
+    async function verifySrPin() {
       const val = document.getElementById('sr-pin-input').value.trim();
-      if (val.toUpperCase() === SR_ACCESS_PIN.toUpperCase()) {
-        sessionStorage.setItem('resonara_sr_unlocked', 'true');
-        closePinModal();
-        if (pendingLockedUrl) window.open(pendingLockedUrl, '_blank', 'noopener');
-      } else {
-        document.getElementById('sr-pin-error').classList.remove('hidden');
-      }
+      if (!val) return;
+      if (await openLocked(pendingLockedUrl, val)) { sessionStorage.setItem('resonara_sr_pin', val); closePinModal(); }
+      else document.getElementById('sr-pin-error').classList.remove('hidden');
     }
 
     // POPUP BERITA
@@ -1588,5 +1612,17 @@
 
     document.addEventListener('DOMContentLoaded', loadPortalData);
   </script>
+<script>
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.querySelectorAll('[id$="-modal"].flex').forEach(m => m.click());
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    const L = { '✕': 'Tutup', '<': 'Bulan sebelumnya', '>': 'Bulan berikutnya' };
+    document.querySelectorAll('button').forEach(b => {
+      const t = b.textContent.trim();
+      if (L[t] && !b.getAttribute('aria-label')) b.setAttribute('aria-label', L[t]);
+    });
+  });
+</script>
 </body>
 </html>
