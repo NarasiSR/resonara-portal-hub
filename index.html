@@ -180,7 +180,7 @@
   </header>
 
   <!-- MAIN CONTENT -->
-  <main id="beranda" class="flex-grow px-4 sm:px-8 py-4 max-w-7xl mx-auto w-full space-y-10">
+  <main id="beranda" class="flex-grow px-4 sm:px-8 py-4 max-w-7xl mx-auto w-full space-y-8">
 
     <!-- RINGKASAN CAPAIAN STAKEHOLDER (KPI STRIP) -->
     <section id="stakeholder-kpi-section" class="hidden">
@@ -355,16 +355,16 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION PEMINJAMAN RUANGAN & LOBBY KASUR (STATUS + SLOT + TABEL)      -->
+    <!-- SECTION PEMINJAMAN RUANGAN (COMPACT: STATUS + TAB SLOT / TABEL)       -->
     <!-- ===================================================================== -->
-    <section id="ruangan-section" class="space-y-4 pt-1">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-purple-900/40 pb-3">
+    <section id="ruangan-section" class="space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-purple-900/40 pb-2.5">
         <div>
           <h2 class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-            Tracking Peminjaman Sekretariat & Lobby Kasur
+            Peminjaman Sekretariat & Lobby Kasur
           </h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Status real-time ruangan, ketersediaan slot jam harian, dan jadwal lintas lini
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Status ruangan real-time dan cek ketersediaan slot peminjaman lintas lini
           </p>
         </div>
         <button onclick="openBookRoomModal()" class="px-4 py-2 rounded-xl bg-purple-800 hover:bg-purple-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
@@ -373,21 +373,27 @@
         </button>
       </div>
 
-      <!-- 1. KARTU STATUS REAL-TIME HARI INI -->
+      <!-- 1. 4 KARTU STATUS HARI INI -->
       <div id="room-status-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
 
-      <!-- 2. PETA SLOT WAKTU HARIAN (07:00 - 22:00) -->
-      <div class="bg-white dark:bg-[#130f24] rounded-3xl border border-slate-200/80 dark:border-purple-900/40 p-4 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2.5">
-          <div>
-            <h3 class="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-              Cek Slot Jam Kosong (07:00 – 22:00)
-            </h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">
-              Klik kotak slot yang kosong untuk langsung mengajukan peminjaman di jam tersebut
-            </p>
+      <!-- 2. CONTAINER GABUNGAN: TAB PETA SLOT JAM <-> TAB DAFTAR JADWAL -->
+      <div class="bg-white dark:bg-[#130f24] rounded-3xl border border-slate-200/80 dark:border-purple-900/40 p-4 sm:p-5">
+        
+        <!-- Header Switcher Tab Ruangan -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 mb-3 border-b border-slate-100 dark:border-white/10">
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-white/5 p-1 border border-slate-200/70 dark:border-white/10 text-xs">
+            <button onclick="switchRoomView('slot')" id="room-tab-slot"
+              class="px-3 py-1.5 rounded-lg font-semibold bg-purple-800 text-white transition">
+              Peta Slot Jam (07:00–22:00)
+            </button>
+            <button onclick="switchRoomView('table')" id="room-tab-table"
+              class="px-3 py-1.5 rounded-lg font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+              Daftar Jadwal Lengkap
+            </button>
           </div>
-          <div class="flex items-center gap-2">
+
+          <!-- Kontrol Tanggal untuk Peta Slot -->
+          <div id="slot-controls" class="flex items-center gap-2">
             <input id="slot-date-picker" type="date" onchange="renderRoomSlotBoard()"
               class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-purple-800/60 text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:border-purple-500">
             <button onclick="setSlotDateToday()" class="px-2.5 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 text-xs font-semibold hover:bg-purple-100 transition">
@@ -396,60 +402,65 @@
           </div>
         </div>
 
-        <!-- Legend Warna Slot -->
-        <div class="flex flex-wrap items-center gap-4 text-[11px] text-slate-500 dark:text-slate-400 pb-1">
-          <span class="inline-flex items-center gap-1.5">
-            <span class="w-3 h-3 rounded bg-emerald-500/20 border border-emerald-500/50"></span>
-            <span>Slot Kosong (Klik untuk Booking)</span>
-          </span>
-          <span class="inline-flex items-center gap-1.5">
-            <span class="w-3 h-3 rounded bg-purple-600"></span>
-            <span>Sudah Dibooking</span>
-          </span>
-        </div>
+        <!-- VIEW A: PETA SLOT JAM HARIAN -->
+        <div id="room-slot-view" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+            <span>Klik kotak slot hijau yang kosong untuk langsung mengajukan peminjaman di jam tersebut.</span>
+            <div class="flex items-center gap-4">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-emerald-500/20 border border-emerald-500/50"></span>
+                <span>Kosong</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-purple-600"></span>
+                <span>Terisi</span>
+              </span>
+            </div>
+          </div>
 
-        <!-- Grid Slot Ruangan x Jam -->
-        <div class="overflow-x-auto smooth-scroll pb-1">
-          <div id="room-slot-board" class="min-w-[780px] space-y-2.5"></div>
-        </div>
-      </div>
-
-      <!-- 3. TABEL RIWAYAT & JADWAL LENGKAP -->
-      <div class="bg-white dark:bg-[#130f24] rounded-3xl border border-slate-200/80 dark:border-purple-900/40 p-4 sm:p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3">
-          <div class="flex flex-wrap items-center gap-1.5" id="room-filter-pills"></div>
-          <div class="flex items-center gap-2">
-            <input id="room-date-filter" type="date" onchange="renderRoomScheduleTable()"
-              class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-purple-800/60 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:border-purple-500">
-            <button onclick="resetRoomDateFilter()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 text-xs font-medium hover:bg-slate-200/70 transition">
-              Semua Tanggal
-            </button>
+          <div class="overflow-x-auto smooth-scroll pb-1">
+            <div id="room-slot-board" class="min-w-[780px] space-y-2"></div>
           </div>
         </div>
 
-        <div class="border border-slate-200/80 dark:border-white/10 rounded-2xl overflow-hidden">
-          <div class="max-h-72 overflow-auto smooth-scroll">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead class="bg-slate-50 dark:bg-[#1b1436] text-slate-600 dark:text-slate-300 sticky top-0 z-10 border-b border-slate-200/80 dark:border-white/10">
-                <tr>
-                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Ruangan</th>
-                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Tanggal</th>
-                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Waktu</th>
-                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Lini</th>
-                  <th class="py-2.5 px-3 font-semibold">Keperluan</th>
-                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Peminjam</th>
-                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Status</th>
-                </tr>
-              </thead>
-              <tbody id="room-schedule-tbody" class="divide-y divide-slate-100 dark:divide-white/[0.06] text-slate-700 dark:text-slate-200"></tbody>
-            </table>
+        <!-- VIEW B: DAFTAR JADWAL LENGKAP -->
+        <div id="room-table-view" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-1.5" id="room-filter-pills"></div>
+            <div class="flex items-center gap-2">
+              <input id="room-date-filter" type="date" onchange="renderRoomScheduleTable()"
+                class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-purple-800/60 text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:border-purple-500">
+              <button onclick="resetRoomDateFilter()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 text-xs font-medium hover:bg-slate-200/70 transition">
+                Semua Tanggal
+              </button>
+            </div>
+          </div>
+
+          <div class="border border-slate-200/80 dark:border-white/10 rounded-2xl overflow-hidden">
+            <div class="max-h-72 overflow-auto smooth-scroll">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="bg-slate-50 dark:bg-[#1b1436] text-slate-600 dark:text-slate-300 sticky top-0 z-10 border-b border-slate-200/80 dark:border-white/10">
+                  <tr>
+                    <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Ruangan</th>
+                    <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Tanggal</th>
+                    <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Waktu</th>
+                    <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Lini</th>
+                    <th class="py-2.5 px-3 font-semibold">Keperluan</th>
+                    <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Peminjam</th>
+                    <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="room-schedule-tbody" class="divide-y divide-slate-100 dark:divide-white/[0.06] text-slate-700 dark:text-slate-200"></tbody>
+              </table>
+            </div>
           </div>
         </div>
+
       </div>
     </section>
 
-    <!-- SECTION TENGAH: Berita Kegiatan & Ringkasan Hasil Survei -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-1">
+    <!-- SECTION BAWAH: Berita Kegiatan & Ringkasan Hasil Survei -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
       
       <!-- BERITA KEGIATAN (8 Cols) -->
       <div id="berita-section" class="lg:col-span-8 space-y-4">
@@ -461,6 +472,12 @@
         </div>
 
         <div id="berita-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div id="berita-more-wrap" class="hidden pt-1 text-center">
+          <button onclick="toggleShowAllBerita()" id="berita-more-btn"
+            class="px-4 py-2 rounded-xl bg-white dark:bg-[#130f24] border border-slate-200 dark:border-purple-800/60 hover:border-purple-400 text-xs font-semibold text-purple-700 dark:text-purple-300 transition">
+            Tampilkan Semua Berita
+          </button>
+        </div>
       </div>
 
       <!-- HASIL SURVEI (4 Cols) -->
@@ -480,7 +497,7 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="mt-14 bg-[#110c21] text-white border-t border-purple-900/40">
+  <footer class="mt-12 bg-[#110c21] text-white border-t border-purple-900/40">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 py-8 text-center">
       <h3 class="font-display text-xs sm:text-sm font-semibold uppercase tracking-widest text-slate-400 mb-4">
         Informasi Kontak & Narahubung
@@ -793,7 +810,9 @@
 
     let currentTimelineFilter = 'ALL';
     let currentBeritaFilter = 'ALL';
+    let showAllBerita = false;
     let currentRoomFilter = 'ALL';
+    let currentRoomView = 'slot';
     let currentProgramView = 'calendar';
     let countdownInterval = null;
     let pendingLockTarget = { liniIdx: null, menuNum: null };
@@ -890,13 +909,42 @@
 
     function setBeritaFilter(cat) {
       currentBeritaFilter = cat;
+      showAllBerita = false;
       populateDynamicFilters();
       renderBeritaList();
     }
 
+    function toggleShowAllBerita() {
+      showAllBerita = !showAllBerita;
+      renderBeritaList();
+    }
+
     // =========================================================================
-    // TRACKING PEMINJAMAN RUANGAN + PETA SLOT WAKTU ENGINE
+    // TRACKING PEMINJAMAN RUANGAN (COMPACT SWITCHER)
     // =========================================================================
+    function switchRoomView(mode) {
+      currentRoomView = mode;
+      const slotView = document.getElementById('room-slot-view');
+      const tableView = document.getElementById('room-table-view');
+      const slotControls = document.getElementById('slot-controls');
+      const btnSlot = document.getElementById('room-tab-slot');
+      const btnTable = document.getElementById('room-tab-table');
+
+      if (mode === 'slot') {
+        slotView.classList.remove('hidden');
+        tableView.classList.add('hidden');
+        slotControls.classList.remove('hidden');
+        btnSlot.className = "px-3 py-1.5 rounded-lg font-semibold bg-purple-800 text-white transition";
+        btnTable.className = "px-3 py-1.5 rounded-lg font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
+      } else {
+        slotView.classList.add('hidden');
+        tableView.classList.remove('hidden');
+        slotControls.classList.add('hidden');
+        btnTable.className = "px-3 py-1.5 rounded-lg font-semibold bg-purple-800 text-white transition";
+        btnSlot.className = "px-3 py-1.5 rounded-lg font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
+      }
+    }
+
     function renderRoomTrackingSection() {
       const rooms = ['Sekret Astri', 'Sekret Astra', 'Sekret DEA', 'Lobby Kasur'];
       const todayISO = getLocalTodayISO();
@@ -920,7 +968,7 @@
 
         if (activeNow) {
           return `
-            <div onclick="setRoomFilter('${roomName}')" class="cursor-pointer bg-white dark:bg-[#130f24] border border-rose-300/80 dark:border-rose-500/40 rounded-2xl p-3.5 transition">
+            <div onclick="setRoomFilter('${roomName}'); switchRoomView('table');" class="cursor-pointer bg-white dark:bg-[#130f24] border border-rose-300/80 dark:border-rose-500/40 rounded-2xl p-3.5 transition">
               <div class="flex items-center justify-between gap-2 mb-1.5">
                 <span class="font-display text-sm font-bold text-slate-900 dark:text-white">${roomName}</span>
                 <span class="px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 text-[10px] font-bold">Sedang Dipakai</span>
@@ -937,7 +985,7 @@
         });
 
         return `
-          <div onclick="setRoomFilter('${roomName}')" class="cursor-pointer bg-white dark:bg-[#130f24] border border-slate-200/80 dark:border-purple-900/40 hover:border-purple-400/70 rounded-2xl p-3.5 transition">
+          <div onclick="setRoomFilter('${roomName}'); switchRoomView('table');" class="cursor-pointer bg-white dark:bg-[#130f24] border border-slate-200/80 dark:border-purple-900/40 hover:border-purple-400/70 rounded-2xl p-3.5 transition">
             <div class="flex items-center justify-between gap-2 mb-1.5">
               <span class="font-display text-sm font-bold text-slate-900 dark:text-white">${roomName}</span>
               <span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">Tersedia</span>
@@ -1361,7 +1409,7 @@
             type: `Ruangan (${r.Ruangan})`,
             title: `${r.Lini} — ${r.Keperluan}`,
             sub: `${r.Tanggal_ISO} • Pukul ${r.Waktu_Mulai} - ${r.Waktu_Selesai}`,
-            action: `setRoomFilter('${r.Ruangan}'); document.getElementById('ruangan-section').scrollIntoView({behavior:'smooth'});`
+            action: `setRoomFilter('${r.Ruangan}'); switchRoomView('table'); document.getElementById('ruangan-section').scrollIntoView({behavior:'smooth'});`
           });
         }
       });
@@ -1724,18 +1772,32 @@
       return str;
     }
 
-    // 3. BERITA
+    // 3. BERITA (DIBATASI 4 TERBARU AGAR PROPORSI HALAMAN LEGA)
     function renderBeritaList() {
       const container = document.getElementById('berita-list');
+      const moreWrap = document.getElementById('berita-more-wrap');
+      const moreBtn = document.getElementById('berita-more-btn');
+
       const filteredBerita = appState.berita
         .map((b, originalIdx) => ({ ...b, _idx: originalIdx }))
         .filter(b => currentBeritaFilter === 'ALL' || String(b.Kategori_Lini || '').trim() === currentBeritaFilter);
 
       if (filteredBerita.length === 0) {
         container.innerHTML = `<p class="text-xs text-slate-500">Belum ada berita pada kategori ini.</p>`;
+        moreWrap.classList.add('hidden');
         return;
       }
-      container.innerHTML = filteredBerita.map(b => `
+
+      if (filteredBerita.length > 4) {
+        moreWrap.classList.remove('hidden');
+        moreBtn.textContent = showAllBerita ? 'Tampilkan Lebih Sedikit' : `Tampilkan Semua (${filteredBerita.length} Berita)`;
+      } else {
+        moreWrap.classList.add('hidden');
+      }
+
+      const visibleList = showAllBerita ? filteredBerita : filteredBerita.slice(0, 4);
+
+      container.innerHTML = visibleList.map(b => `
         <article class="bg-white dark:bg-[#130f24] rounded-3xl border border-slate-200/80 dark:border-purple-900/40 overflow-hidden hover:border-purple-400/60 transition flex flex-col">
           <img src="${formatDriveImageUrl(b.URL_Foto)}" onerror="this.src='https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800'" alt="${b.Judul_Berita}" class="w-full h-44 object-cover bg-slate-100 dark:bg-purple-950">
           <div class="p-4 flex-grow flex flex-col justify-between">
