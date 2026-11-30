@@ -179,6 +179,28 @@
   <!-- MAIN CONTENT -->
   <main id="beranda" class="flex-grow px-4 sm:px-8 py-4 max-w-7xl mx-auto w-full space-y-10">
 
+    <!-- RINGKASAN CAPAIAN STAKEHOLDER (KPI STRIP) -->
+    <section id="stakeholder-kpi-section" class="hidden">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Ringkasan Capaian Kabinet
+          </h2>
+          <span id="kpi-periode-badge" class="px-2 py-0.5 rounded-md bg-purple-100 dark:bg-purple-950/80 text-purple-800 dark:text-purple-300 text-[10px] font-semibold">
+            Triwulan I
+          </span>
+        </div>
+        <button onclick="openLaporanModal()" class="text-xs font-semibold text-purple-700 dark:text-purple-300 hover:underline flex items-center gap-1">
+          <span>Lihat Rincian Per Lini</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+      
+      <div id="kpi-cards-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Diisi otomatis dari kategori KPI -->
+      </div>
+    </section>
+    
     <!-- HERO GRID: Kiri 9 Lini | Kanan Kalender & Matriks Program PPAMB -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
       
@@ -534,6 +556,41 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- MODAL 6: RINCIAN LAPORAN STAKEHOLDER PER LINI                         -->
+  <!-- ===================================================================== -->
+  <div id="laporan-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" onclick="if(event.target===this) closeLaporanModal()">
+    <div class="modal-surface w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden text-white p-6 relative" onclick="event.stopPropagation()">
+      <button onclick="closeLaporanModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white transition">✕</button>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pr-8">
+        <div>
+          <span class="text-[11px] font-semibold text-purple-300 uppercase tracking-wider">Laporan Kepengurusan & Stakeholder</span>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-white">Realisasi Program Kerja Lini</h3>
+        </div>
+        <select id="laporan-periode-filter" onchange="renderLaporanModalContent()" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs text-white focus:outline-none focus:border-purple-400">
+          <!-- Opsi Periode diisi otomatis -->
+        </select>
+      </div>
+
+      <!-- Highlight KPI di dalam Modal -->
+      <div id="modal-kpi-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4 pb-4 border-b border-white/10"></div>
+
+      <!-- Daftar Capaian Per Lini -->
+      <div id="modal-laporan-lini-list" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1 smooth-scroll mb-5"></div>
+
+      <div class="flex items-center justify-between gap-3">
+        <a id="modal-laporan-doc-btn" href="#" target="_blank" rel="noopener" class="hidden px-4 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-semibold transition items-center gap-1.5">
+          <span>Buka Dokumen Laporan Lengkap</span>
+          <span>&nearr;</span>
+        </a>
+        <button onclick="closeLaporanModal()" class="ml-auto px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-200 transition">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- JAVASCRIPT ENGINE                                                     -->
   <!-- ===================================================================== -->
   <script>
@@ -558,6 +615,7 @@
       berita: [],
       survei: [],
       kontak: []
+      laporan: []
     };
 
     let currentTimelineFilter = 'ALL';
@@ -599,6 +657,7 @@
           appState.berita = json.data.berita || [];
           appState.survei = json.data.survei || [];
           appState.kontak = json.data.kontak || [];
+          appState.laporan = json.data.laporan || [];
 
           badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50";
           badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Terhubung`;
@@ -617,6 +676,7 @@
     }
 
     function renderAll() {
+      renderStakeholderKPI();
       renderLiniGrid();
       renderProgramSection();
       renderBeritaList();
@@ -1436,3 +1496,96 @@
   </script>
 </body>
 </html>
+// 6. LAPORAN STAKEHOLDER & KPI STRIP
+    function renderStakeholderKPI() {
+      const section = document.getElementById('stakeholder-kpi-section');
+      const grid = document.getElementById('kpi-cards-grid');
+      if (!appState.laporan || appState.laporan.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      // Ambil periode terbaru yang ada di sheet
+      const periodes = [...new Set(appState.laporan.map(r => String(r.Periode || '').trim()).filter(Boolean))];
+      const latestPeriode = periodes[periodes.length - 1] || 'Triwulan I';
+      document.getElementById('kpi-periode-badge').textContent = latestPeriode;
+
+      const kpiItems = appState.laporan.filter(r =>
+        String(r.Kategori || '').trim().toUpperCase() === 'KPI' &&
+        String(r.Periode || '').trim() === latestPeriode
+      );
+
+      if (kpiItems.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      section.classList.remove('hidden');
+      grid.innerHTML = kpiItems.map(item => `
+        <div onclick="openLaporanModal()" class="cursor-pointer bg-white dark:bg-[#130f24] border border-slate-200/80 dark:border-purple-900/40 hover:border-purple-400/70 rounded-2xl p-3.5 transition">
+          <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">${item.Judul_Indikator}</p>
+          <p class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-0.5">${item.Nilai_Utama}</p>
+          <p class="text-[10px] text-purple-700 dark:text-purple-300 mt-1 line-clamp-1">${item.Sub_Keterangan || ''}</p>
+        </div>
+      `).join('');
+    }
+
+    function openLaporanModal() {
+      const select = document.getElementById('laporan-periode-filter');
+      const periodes = [...new Set(appState.laporan.map(r => String(r.Periode || '').trim()).filter(Boolean))];
+      select.innerHTML = periodes.map(p => `<option value="${p}" class="bg-[#140f26]">${p}</option>`).join('');
+      if (periodes.length > 0) select.value = periodes[periodes.length - 1];
+
+      renderLaporanModalContent();
+      const modal = document.getElementById('laporan-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLaporanModal() {
+      const modal = document.getElementById('laporan-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderLaporanModalContent() {
+      const selectedPeriode = document.getElementById('laporan-periode-filter').value;
+      const items = appState.laporan.filter(r => String(r.Periode || '').trim() === selectedPeriode);
+
+      const kpis = items.filter(r => String(r.Kategori || '').trim().toUpperCase() === 'KPI');
+      const linis = items.filter(r => String(r.Kategori || '').trim().toUpperCase() === 'LINI');
+
+      document.getElementById('modal-kpi-summary').innerHTML = kpis.map(k => `
+        <div class="bg-white/[0.04] border border-white/10 rounded-xl p-2.5">
+          <p class="text-[10px] text-slate-400 truncate">${k.Judul_Indikator}</p>
+          <p class="font-display text-sm font-bold text-white mt-0.5">${k.Nilai_Utama}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('modal-laporan-lini-list').innerHTML = linis.map(l => `
+        <div class="modal-item-card rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-bold">${l.Lini_Terkait || 'LINI'}</span>
+              <h4 class="text-xs sm:text-sm font-semibold text-white">${l.Judul_Indikator}</h4>
+            </div>
+            <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">${l.Sub_Keterangan || '-'}</p>
+          </div>
+          <span class="self-start sm:self-center px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold shrink-0">
+            ${l.Nilai_Utama}
+          </span>
+        </div>
+      `).join('');
+
+      // Cek apakah ada Link_Dokumen pada salah satu baris periode tersebut
+      const docRow = items.find(r => r.Link_Dokumen && String(r.Link_Dokumen).trim() !== '' && String(r.Link_Dokumen).trim() !== '-');
+      const docBtn = document.getElementById('modal-laporan-doc-btn');
+      if (docRow) {
+        docBtn.href = String(docRow.Link_Dokumen).trim();
+        docBtn.classList.remove('hidden');
+        docBtn.classList.add('inline-flex');
+      } else {
+        docBtn.classList.add('hidden');
+        docBtn.classList.remove('inline-flex');
+      }
+    }
