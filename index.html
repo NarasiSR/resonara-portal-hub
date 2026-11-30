@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>RESONARA Portal Hub — Kabinet Senior Resident 63</title>
+  <title>RESONARA Workspace & Portal — Senior Resident 63</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -91,7 +91,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="font-display text-lg sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Portal Kabinet RESONARA
+              Workspace Kabinet RESONARA
             </h1>
             <span id="sync-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-purple-950/60 text-slate-600 dark:text-purple-300 border border-slate-200 dark:border-purple-800/50">
               <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
@@ -99,24 +99,24 @@
             </span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Pusat Informasi, Matriks PPAMB, & Layanan Senior Resident 63
+            Pusat Kerja Lorong & Lini, Matriks PPAMB, & Layanan Senior Resident 63
           </p>
         </div>
       </div>
 
       <!-- Navigation + Dark Mode + Login SR -->
       <nav class="flex flex-wrap items-center gap-2">
-        <a href="#beranda" class="px-3.5 py-2 rounded-full bg-purple-950 text-purple-100 font-semibold text-xs sm:text-sm hover:bg-purple-900 transition">
-          Beranda
+        <a href="#meja-kerja-section" class="px-3.5 py-2 rounded-full bg-purple-950 text-purple-100 font-semibold text-xs sm:text-sm hover:bg-purple-900 transition">
+          Meja Kerja SR
+        </a>
+        <a href="#direktori-section" class="px-3.5 py-2 rounded-full bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm hover:bg-slate-200/70 dark:hover:bg-white/10 transition">
+          Lini & PPAMB
         </a>
         <a href="#ruangan-section" class="px-3.5 py-2 rounded-full bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm hover:bg-slate-200/70 dark:hover:bg-white/10 transition">
           Ruangan
         </a>
         <a href="#berita-section" class="px-3.5 py-2 rounded-full bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm hover:bg-slate-200/70 dark:hover:bg-white/10 transition">
-          Berita
-        </a>
-        <a href="#survei-section" class="px-3.5 py-2 rounded-full bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm hover:bg-slate-200/70 dark:hover:bg-white/10 transition">
-          Hasil Survei
+          Publikasi
         </a>
         
         <!-- Dark Mode Toggle -->
@@ -162,7 +162,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
         </svg>
         <input id="global-search-input" type="text" oninput="handleGlobalSearch(this.value)"
-          placeholder="Cari panduan PPAMB, matriks kegiatan, dokumen lini, peminjaman ruangan, atau berita..."
+          placeholder="Cari presensi jaga malam, form lorong, SOP, dokumen lini, peminjaman ruangan, atau matriks PPAMB..."
           class="w-full pl-11 pr-20 py-2.5 rounded-2xl bg-white dark:bg-[#130f24] border border-slate-200/90 dark:border-purple-900/50 focus:border-purple-500 focus:outline-none text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition">
         <button id="clear-search-btn" onclick="clearGlobalSearch()" class="hidden absolute right-3 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-[11px] font-semibold transition">
           Reset
@@ -182,35 +182,81 @@
   <!-- MAIN CONTENT -->
   <main id="beranda" class="flex-grow px-4 sm:px-8 py-4 max-w-7xl mx-auto w-full space-y-8">
 
-    <!-- RINGKASAN CAPAIAN STAKEHOLDER (KPI STRIP) -->
-    <section id="stakeholder-kpi-section" class="hidden">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-        <div class="flex items-center gap-2">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Ringkasan Capaian Kabinet
-          </h2>
-          <span id="kpi-periode-badge" class="px-2 py-0.5 rounded-md bg-purple-100 dark:bg-purple-950/80 text-purple-800 dark:text-purple-300 text-[10px] font-semibold">
-            Triwulan I
-          </span>
-        </div>
-        <button onclick="openLaporanModal()" class="text-xs font-semibold text-purple-700 dark:text-purple-300 hover:underline flex items-center gap-1">
-          <span>Lihat Rincian Per Lini</span>
-          <span>&rarr;</span>
-        </button>
-      </div>
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: MEJA KERJA HARIAN SR (TUGAS LORONG + LINI + TENGGAT)       -->
+    <!-- ===================================================================== -->
+    <section id="meja-kerja-section" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
       
-      <div id="kpi-cards-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      <!-- KIRI (8 Cols): Aksi Cepat Tugas Lorong & Tugas Lini -->
+      <div class="lg:col-span-8 bg-white dark:bg-[#130f24] rounded-3xl border border-slate-200/80 dark:border-purple-900/40 p-4 sm:p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 mb-3.5 border-b border-slate-100 dark:border-white/10">
+            <div>
+              <h2 class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                Meja Kerja Harian Senior Resident
+              </h2>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                Pintasan cepat operasional lorong gedung & administrasi lintas lini kabinet
+              </p>
+            </div>
+
+            <!-- Switcher Jalur Kerja: Tugas Lorong vs Tugas Lini -->
+            <div class="inline-flex rounded-xl bg-slate-100 dark:bg-white/5 p-1 border border-slate-200/70 dark:border-white/10 text-xs">
+              <button onclick="switchKerjaTab('LORONG')" id="kerja-tab-LORONG"
+                class="px-3 py-1.5 rounded-lg font-semibold bg-purple-800 text-white transition">
+                Tugas Lorong
+              </button>
+              <button onclick="switchKerjaTab('LINI')" id="kerja-tab-LINI"
+                class="px-3 py-1.5 rounded-lg font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+                Tugas Lini & Kabinet
+              </button>
+            </div>
+          </div>
+
+          <!-- Grid Kartu Pintasan Kerja -->
+          <div id="kerja-sr-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- KANAN (4 Cols): Papan Pengumuman & Tenggat Internal SR -->
+      <div class="lg:col-span-4 rounded-3xl bg-[#16102b] border border-purple-900/40 p-4 sm:p-5 text-white flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <h2 class="font-display text-sm sm:text-base font-bold text-white">
+                Papan Tenggat & Info SR
+              </h2>
+            </div>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">
+              Internal
+            </span>
+          </div>
+
+          <div id="notice-sr-list" class="space-y-2.5 max-h-[250px] overflow-y-auto pr-1 smooth-scroll"></div>
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+          <span>Kelola via tab <code class="text-purple-300">7_Menu_Kerja_SR</code></span>
+          <button onclick="openApiConfigModal()" class="text-purple-300 hover:text-white font-semibold transition">
+            Sync &orarr;
+          </button>
+        </div>
+      </div>
+
     </section>
 
-    <!-- HERO GRID: Kiri 9 Lini | Kanan Kalender & Matriks Program PPAMB -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: DIREKTORI 9 LINI | KALENDER & MATRIKS PROGRAM PPAMB        -->
+    <!-- ===================================================================== -->
+    <section id="direktori-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
       
       <!-- KOLOM KIRI (5 Cols): Direktori Lini Kabinet -->
       <div class="lg:col-span-5 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-3">
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Direktori Lini & Biro</h2>
-            <span class="text-[11px] text-slate-400">Pilih lini untuk akses dokumen</span>
+            <span class="text-[11px] text-slate-400">Pilih lini untuk SOP & database</span>
           </div>
           <div id="lini-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
         </div>
@@ -222,7 +268,7 @@
               Kabinet RESONARA • Angkatan 63
             </span>
             <p class="text-xs text-slate-300 leading-relaxed">
-              Akses panduan standar PPAMB, matriks program, dan publikasi kegiatan asrama dalam satu halaman.
+              Dokumen bertanda <span class="text-amber-300 font-semibold">Khusus SR</span> terlindungi PIN internal kabinet.
             </p>
           </div>
           <button onclick="openApiConfigModal()" title="Muat Ulang Data" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 shrink-0 transition">
@@ -284,7 +330,7 @@
             <div id="program-calendar-view">
               <div class="flex items-center justify-between mb-2.5">
                 <h2 id="cal-month-title" class="font-display text-base sm:text-lg font-bold text-white">
-                  November 2026
+                  Desember 2026
                 </h2>
                 <div class="inline-flex rounded-xl overflow-hidden border border-white/10 bg-white/5">
                   <button onclick="changeMonth(-1)" class="px-2.5 py-1 text-slate-300 hover:bg-white/10 font-semibold text-xs transition">&lt;</button>
@@ -355,7 +401,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION PEMINJAMAN RUANGAN (COMPACT: STATUS + TAB SLOT / TABEL)       -->
+    <!-- SECTION 3: PEMINJAMAN RUANGAN (COMPACT: STATUS + TAB SLOT / TABEL)    -->
     <!-- ===================================================================== -->
     <section id="ruangan-section" class="space-y-3.5">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-purple-900/40 pb-2.5">
@@ -379,7 +425,6 @@
       <!-- 2. CONTAINER GABUNGAN: TAB PETA SLOT JAM <-> TAB DAFTAR JADWAL -->
       <div class="bg-white dark:bg-[#130f24] rounded-3xl border border-slate-200/80 dark:border-purple-900/40 p-4 sm:p-5">
         
-        <!-- Header Switcher Tab Ruangan -->
         <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 mb-3 border-b border-slate-100 dark:border-white/10">
           <div class="inline-flex rounded-xl bg-slate-100 dark:bg-white/5 p-1 border border-slate-200/70 dark:border-white/10 text-xs">
             <button onclick="switchRoomView('slot')" id="room-tab-slot"
@@ -392,7 +437,6 @@
             </button>
           </div>
 
-          <!-- Kontrol Tanggal untuk Peta Slot -->
           <div id="slot-controls" class="flex items-center gap-2">
             <input id="slot-date-picker" type="date" onchange="renderRoomSlotBoard()"
               class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-purple-800/60 text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:border-purple-500">
@@ -459,9 +503,29 @@
       </div>
     </section>
 
-    <!-- SECTION BAWAH: Berita Kegiatan & Ringkasan Hasil Survei -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: ETALASE PUBLIKASI, CAPAIAN & EVALUASI SURVEI               -->
+    <!-- ===================================================================== -->
+    <section id="stakeholder-kpi-section" class="hidden">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Ringkasan Capaian Kabinet
+          </h2>
+          <span id="kpi-periode-badge" class="px-2 py-0.5 rounded-md bg-purple-100 dark:bg-purple-950/80 text-purple-800 dark:text-purple-300 text-[10px] font-semibold">
+            Triwulan I
+          </span>
+        </div>
+        <button onclick="openLaporanModal()" class="text-xs font-semibold text-purple-700 dark:text-purple-300 hover:underline flex items-center gap-1">
+          <span>Lihat Rincian Per Lini</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
       
+      <div id="kpi-cards-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
       <!-- BERITA KEGIATAN (8 Cols) -->
       <div id="berita-section" class="lg:col-span-8 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-purple-900/40 pb-2.5">
@@ -491,7 +555,6 @@
 
         <div id="survei-list" class="bg-white dark:bg-[#130f24] rounded-2xl border border-slate-200/80 dark:border-purple-900/40 p-4 space-y-4"></div>
       </div>
-
     </section>
 
   </main>
@@ -511,9 +574,7 @@
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 1: POPUP DETAIL LINI                                            -->
-  <!-- ===================================================================== -->
+  <!-- MODAL 1: POPUP DETAIL LINI -->
   <div id="lini-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" onclick="closeLiniModal(event)">
     <div class="modal-surface w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden text-white p-6 relative" onclick="event.stopPropagation()">
       <button onclick="hideLiniModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white transition">✕</button>
@@ -538,9 +599,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 2: POPUP PIN AKSES KHUSUS SR (Server-Verified)                  -->
-  <!-- ===================================================================== -->
+  <!-- MODAL 2: POPUP PIN AKSES KHUSUS SR -->
   <div id="pin-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closePinModal()">
     <div class="modal-surface w-full max-w-sm rounded-3xl shadow-2xl text-white p-6 relative" onclick="event.stopPropagation()">
       <button onclick="closePinModal()" class="absolute top-4 right-4 w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-400 hover:text-white text-xs">✕</button>
@@ -564,9 +623,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 3: POPUP DETAIL AGENDA                                          -->
-  <!-- ===================================================================== -->
+  <!-- MODAL 3: POPUP DETAIL AGENDA -->
   <div id="event-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" onclick="if(event.target===this) closeEventModal()">
     <div class="modal-surface w-full max-w-md rounded-3xl shadow-2xl text-white p-6 relative" onclick="event.stopPropagation()">
       <button onclick="closeEventModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white">✕</button>
@@ -619,9 +676,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 4: POPUP DETAIL BERITA                                          -->
-  <!-- ===================================================================== -->
+  <!-- MODAL 4: POPUP DETAIL BERITA -->
   <div id="berita-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" onclick="if(event.target===this) closeBeritaModal()">
     <div class="bg-white dark:bg-[#140f26] w-full max-w-xl rounded-3xl shadow-2xl overflow-hidden text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-purple-900/50 relative" onclick="event.stopPropagation()">
       <img id="bmodal-img" src="" alt="Foto Berita" class="w-full h-56 object-cover bg-slate-100 dark:bg-purple-950">
@@ -639,9 +694,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 5: KONFIGURASI SINKRONISASI                                     -->
-  <!-- ===================================================================== -->
+  <!-- MODAL 5: KONFIGURASI SINKRONISASI -->
   <div id="api-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" onclick="if(event.target===this) closeApiConfigModal()">
     <div class="bg-white dark:bg-[#140f26] w-full max-w-md rounded-3xl shadow-2xl p-6 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-purple-900/50" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between mb-3">
@@ -659,9 +712,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 6: RINCIAN LAPORAN STAKEHOLDER PER LINI                         -->
-  <!-- ===================================================================== -->
+  <!-- MODAL 6: RINCIAN LAPORAN STAKEHOLDER PER LINI -->
   <div id="laporan-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" onclick="if(event.target===this) closeLaporanModal()">
     <div class="modal-surface w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden text-white p-6 relative" onclick="event.stopPropagation()">
       <button onclick="closeLaporanModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white transition">✕</button>
@@ -689,9 +740,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 7: FORM AJUKAN PEMINJAMAN RUANGAN (ANTI-BENTROK)                -->
-  <!-- ===================================================================== -->
+  <!-- MODAL 7: FORM AJUKAN PEMINJAMAN RUANGAN (ANTI-BENTROK) -->
   <div id="book-room-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closeBookRoomModal()">
     <div class="modal-surface w-full max-w-md rounded-3xl shadow-2xl text-white p-6 relative" onclick="event.stopPropagation()">
       <button onclick="closeBookRoomModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white">✕</button>
@@ -805,9 +854,11 @@
       survei: [],
       kontak: [],
       laporan: [],
+      kerjaSr: [],
       ruangan: []
     };
 
+    let currentKerjaTab = 'LORONG';
     let currentTimelineFilter = 'ALL';
     let currentBeritaFilter = 'ALL';
     let showAllBerita = false;
@@ -856,6 +907,7 @@
           appState.survei = json.data.survei || [];
           appState.kontak = json.data.kontak || [];
           appState.laporan = json.data.laporan || [];
+          appState.kerjaSr = json.data.kerjaSr || [];
           appState.ruangan = json.data.ruangan || [];
 
           badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50";
@@ -875,6 +927,7 @@
     }
 
     function renderAll() {
+      renderMejaKerjaSr();
       renderStakeholderKPI();
       renderLiniGrid();
       renderProgramSection();
@@ -882,6 +935,122 @@
       renderBeritaList();
       renderSurveiList();
       renderKontakList();
+    }
+
+    // =========================================================================
+    // MEJA KERJA HARIAN SR (TUGAS LORONG + LINI + PAPAN TENGGAT)
+    // =========================================================================
+    function switchKerjaTab(cat) {
+      currentKerjaTab = cat;
+      const btnLorong = document.getElementById('kerja-tab-LORONG');
+      const btnLini = document.getElementById('kerja-tab-LINI');
+
+      if (cat === 'LORONG') {
+        btnLorong.className = "px-3 py-1.5 rounded-lg font-semibold bg-purple-800 text-white transition";
+        btnLini.className = "px-3 py-1.5 rounded-lg font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
+      } else {
+        btnLini.className = "px-3 py-1.5 rounded-lg font-semibold bg-purple-800 text-white transition";
+        btnLorong.className = "px-3 py-1.5 rounded-lg font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
+      }
+      renderMejaKerjaSr();
+    }
+
+    function renderMejaKerjaSr() {
+      const grid = document.getElementById('kerja-sr-grid');
+      const noticeList = document.getElementById('notice-sr-list');
+
+      // Fallback bawaan jika tab 7_Menu_Kerja_SR belum diisi
+      const defaultItems = [
+        { Kategori: 'LORONG', Judul_Menu: 'Presensi Jaga Malam SR', Sub_Keterangan: 'Input kehadiran piket gedung & lorong', Link_Tujuan: '-', Tag_Label: 'Harian' },
+        { Kategori: 'LORONG', Judul_Menu: 'Form Kendala & Perizinan', Sub_Keterangan: 'Pelaporan fasilitas lorong & izin penghuni', Link_Tujuan: '-', Tag_Label: 'Lorong' },
+        { Kategori: 'LORONG', Judul_Menu: 'Rekap Iuran & Galon Lorong', Sub_Keterangan: 'Monitoring galon & administrasi gedung', Link_Tujuan: '-', Tag_Label: 'Mingguan' },
+        { Kategori: 'LORONG', Judul_Menu: 'Panduan Konseling & Rujukan', Sub_Keterangan: 'SOP pendampingan & kontak TBK IPB', Link_Tujuan: '-', Tag_Label: 'SOP' },
+        { Kategori: 'LINI', Judul_Menu: 'Ajukan Peminjaman Sekret', Sub_Keterangan: 'Booking Sekret Astri, Astra, DEA & Lobby Kasur', Link_Tujuan: 'BOOKING_RUANGAN', Tag_Label: 'Real-time' },
+        { Kategori: 'LINI', Judul_Menu: 'Template Surat & LPJ Kabinet', Sub_Keterangan: 'Format resmi notulensi, surat, & laporan lini', Link_Tujuan: '-', Tag_Label: 'Administrasi' },
+        { Kategori: 'NOTICE', Judul_Menu: 'Siapkan Tab 7_Menu_Kerja_SR', Sub_Keterangan: 'Tambahkan tab 7_Menu_Kerja_SR di Google Sheets portal untuk mengisi tautan kerja SR.', Link_Tujuan: '-', Tag_Label: 'Panduan', Tenggat_Waktu: 'Setup Awal' }
+      ];
+
+      const source = (appState.kerjaSr && appState.kerjaSr.length > 0) ? appState.kerjaSr : defaultItems;
+
+      // 1. Render Kartu Aksi Cepat (LORONG / LINI)
+      const menuItems = source.filter(r => String(r.Kategori || '').trim().toUpperCase() === currentKerjaTab);
+      if (menuItems.length === 0) {
+        grid.innerHTML = `<p class="text-xs text-slate-400 col-span-2 py-4">Belum ada menu kerja pada kategori ${currentKerjaTab}.</p>`;
+      } else {
+        grid.innerHTML = menuItems.map(item => {
+          const link = String(item.Link_Tujuan || '').trim();
+          const tag = String(item.Tag_Label || 'Kerja').trim();
+
+          if (link.toUpperCase() === 'BOOKING_RUANGAN') {
+            return `
+              <button onclick="openBookRoomModal()" class="text-left p-3.5 rounded-2xl border border-purple-200/80 dark:border-purple-800/60 bg-purple-50/60 dark:bg-purple-950/30 hover:border-purple-500 transition flex items-start justify-between gap-2.5 group">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="px-2 py-0.5 rounded bg-purple-700 text-white text-[10px] font-semibold">${tag}</span>
+                  </div>
+                  <h3 class="font-display text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-purple-700 dark:group-hover:text-purple-300 transition">${item.Judul_Menu}</h3>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">${item.Sub_Keterangan || ''}</p>
+                </div>
+                <span class="text-purple-600 dark:text-purple-300 text-sm shrink-0 mt-1">&rarr;</span>
+              </button>
+            `;
+          }
+
+          if (!link || link === '-') {
+            return `
+              <div class="p-3.5 rounded-2xl border border-slate-200/70 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.02] flex items-start justify-between gap-2.5 opacity-70">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-[10px] font-semibold">${tag}</span>
+                    <span class="text-[10px] text-slate-400">Segera Hadir</span>
+                  </div>
+                  <h3 class="font-display text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">${item.Judul_Menu}</h3>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">${item.Sub_Keterangan || ''}</p>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <a href="${link}" target="_blank" rel="noopener" class="p-3.5 rounded-2xl border border-slate-200/80 dark:border-purple-900/50 bg-slate-50/50 dark:bg-white/[0.03] hover:border-purple-400 transition flex items-start justify-between gap-2.5 group">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-300 text-[10px] font-semibold">${tag}</span>
+                </div>
+                <h3 class="font-display text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-purple-700 dark:group-hover:text-purple-300 transition">${item.Judul_Menu}</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">${item.Sub_Keterangan || ''}</p>
+              </div>
+              <span class="text-slate-400 group-hover:text-purple-500 text-sm shrink-0 mt-1">&nearr;</span>
+            </a>
+          `;
+        }).join('');
+      }
+
+      // 2. Render Papan Tenggat & Pengumuman Internal (NOTICE)
+      const notices = source.filter(r => String(r.Kategori || '').trim().toUpperCase() === 'NOTICE');
+      if (notices.length === 0) {
+        noticeList.innerHTML = `<p class="text-xs text-slate-400 py-2">Tidak ada pengumuman atau tenggat internal saat ini.</p>`;
+      } else {
+        noticeList.innerHTML = notices.map(n => {
+          const link = String(n.Link_Tujuan || '').trim();
+          const hasLink = link && link !== '-';
+          const tenggat = (n.Tenggat_Waktu && n.Tenggat_Waktu !== '-') ? `<span class="text-[10px] font-semibold text-amber-300">${n.Tenggat_Waktu}</span>` : '';
+
+          const inner = `
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="px-1.5 py-0.5 rounded bg-white/10 text-purple-200 text-[10px] font-semibold">${n.Tag_Label || 'Info'}</span>
+              ${tenggat}
+            </div>
+            <h4 class="text-xs font-bold text-white leading-snug">${n.Judul_Menu}</h4>
+            <p class="text-[11px] text-slate-300 mt-0.5 leading-relaxed">${n.Sub_Keterangan || ''}</p>
+          `;
+
+          if (hasLink) {
+            return `<a href="${link}" target="_blank" rel="noopener" class="block p-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition">${inner}</a>`;
+          }
+          return `<div class="p-3 rounded-2xl bg-white/[0.04] border border-white/10">${inner}</div>`;
+        }).join('');
+      }
     }
 
     function populateDynamicFilters() {
@@ -919,9 +1088,7 @@
       renderBeritaList();
     }
 
-    // =========================================================================
-    // TRACKING PEMINJAMAN RUANGAN (COMPACT SWITCHER)
-    // =========================================================================
+    // TRACKING PEMINJAMAN RUANGAN
     function switchRoomView(mode) {
       currentRoomView = mode;
       const slotView = document.getElementById('room-slot-view');
@@ -956,7 +1123,6 @@
         slotPicker.value = todayISO;
       }
 
-      // 1. Render 4 Kartu Status Hari Ini
       const statusGrid = document.getElementById('room-status-cards');
       statusGrid.innerHTML = rooms.map(roomName => {
         const todaysBookings = appState.ruangan.filter(b => b.Ruangan === roomName && b.Tanggal_ISO === todayISO);
@@ -998,10 +1164,8 @@
         `;
       }).join('');
 
-      // 2. Render Peta Slot Jam (07:00 - 22:00)
       renderRoomSlotBoard();
 
-      // 3. Render Filter Pills Ruangan
       const pillsEl = document.getElementById('room-filter-pills');
       pillsEl.innerHTML = ['ALL', ...rooms].map(r => {
         const label = r === 'ALL' ? 'Semua Ruangan' : r;
@@ -1214,9 +1378,7 @@
       }
     }
 
-    // =========================================================================
     // SWITCHER KALENDER <-> TABEL MATRIKS PROGRAM
-    // =========================================================================
     function switchProgramView(mode) {
       currentProgramView = mode;
       const calView = document.getElementById('program-calendar-view');
@@ -1380,6 +1542,22 @@
 
       let results = [];
 
+      appState.kerjaSr.forEach(item => {
+        if (`${item.Judul_Menu} ${item.Sub_Keterangan} ${item.Tag_Label} ${item.Kategori}`.toLowerCase().includes(q)) {
+          const cat = String(item.Kategori || '').toUpperCase();
+          const link = String(item.Link_Tujuan || '').trim();
+          const action = link.toUpperCase() === 'BOOKING_RUANGAN'
+            ? `openBookRoomModal()`
+            : (link && link !== '-' ? `window.open('${link}', '_blank')` : `switchKerjaTab('${cat === 'LINI' ? 'LINI' : 'LORONG'}'); document.getElementById('meja-kerja-section').scrollIntoView({behavior:'smooth'});`);
+          results.push({
+            type: `Meja Kerja (${cat})`,
+            title: item.Judul_Menu,
+            sub: item.Sub_Keterangan || item.Tenggat_Waktu || 'Aksi cepat SR',
+            action: action
+          });
+        }
+      });
+
       appState.lini.forEach((lini, lIdx) => {
         if (`${lini.Kode_Lini} ${lini.Nama_Lini} ${lini.Deskripsi_Lini}`.toLowerCase().includes(q)) {
           results.push({
@@ -1461,7 +1639,7 @@
       document.getElementById('clear-search-btn').classList.add('hidden');
     }
 
-    // 1. RENDER 9 LINI
+    // RENDER 9 LINI
     function renderLiniGrid() {
       const container = document.getElementById('lini-grid');
       container.innerHTML = appState.lini.map((item, idx) => `
@@ -1481,7 +1659,7 @@
       `).join('');
     }
 
-    // 2. CALENDAR ENGINE
+    // CALENDAR ENGINE
     function changeMonth(delta) {
       calMonth += delta;
       if (calMonth > 11) { calMonth = 0; calYear++; }
@@ -1772,7 +1950,7 @@
       return str;
     }
 
-    // 3. BERITA (DIBATASI 4 TERBARU AGAR PROPORSI HALAMAN LEGA)
+    // BERITA
     function renderBeritaList() {
       const container = document.getElementById('berita-list');
       const moreWrap = document.getElementById('berita-more-wrap');
@@ -1822,7 +2000,7 @@
       `).join('');
     }
 
-    // 4. SURVEI
+    // SURVEI
     function renderSurveiList() {
       const container = document.getElementById('survei-list');
       if (!appState.survei || appState.survei.length === 0) {
@@ -1847,7 +2025,7 @@
       }).join('');
     }
 
-    // 5. KONTAK
+    // KONTAK
     function renderKontakList() {
       const container = document.getElementById('kontak-list');
       container.innerHTML = appState.kontak.map(k => `
@@ -1858,7 +2036,7 @@
       `).join('');
     }
 
-    // 6. LAPORAN STAKEHOLDER & KPI STRIP
+    // LAPORAN STAKEHOLDER & KPI STRIP
     function renderStakeholderKPI() {
       const section = document.getElementById('stakeholder-kpi-section');
       const grid = document.getElementById('kpi-cards-grid');
@@ -1950,7 +2128,7 @@
       }
     }
 
-    // POPUP LINI + FITUR [LOCK] TERVERIFIKASI SERVER
+    // POPUP LINI + FITUR [LOCK]
     function openLiniModal(index) {
       const item = appState.lini[index];
       if (!item) return;
@@ -2029,7 +2207,6 @@
       if (e.target.id === 'lini-modal') hideLiniModal();
     }
 
-    // PIN MODAL HANDLERS
     function requestLockedAccess(liniIdx, menuNum, title) {
       const savedPin = sessionStorage.getItem('resonara_sr_pin');
       if (savedPin) {
@@ -2092,7 +2269,6 @@
       }
     }
 
-    // POPUP BERITA
     function openBeritaModal(idx) {
       const b = appState.berita[idx];
       if (!b) return;
@@ -2113,7 +2289,6 @@
       modal.classList.remove('flex');
     }
 
-    // MODAL API CONFIG
     function openApiConfigModal() {
       document.getElementById('api-url-input').value = getActiveApiUrl();
       const modal = document.getElementById('api-modal');
