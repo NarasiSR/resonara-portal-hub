@@ -2134,7 +2134,7 @@
     function highlightMatch(text, query) {
       const safeText = String(text || '');
       if (!query) return safeText;
-      const escaped = query.replace(/[.*+?^${}()|[\]\]/g, '\$&');
+      const escaped = query.replace(new RegExp('[.*+?^${}()|[\\]\\\\]', 'g'), '\\$&');
       const regex = new RegExp(`(${escaped})`, 'gi');
       return safeText.replace(regex, '<mark class="hl-match">$1</mark>');
     }
