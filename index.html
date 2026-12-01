@@ -99,7 +99,7 @@
             </span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Pusat Kerja Lorong & Lini, Matriks PPAMB, & Layanan Senior Resident 63
+            Pusat Kerja Gedung & Lini, Matriks PPAMB, & Layanan Senior Resident 63
           </p>
         </div>
       </div>
@@ -162,7 +162,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
         </svg>
         <input id="global-search-input" type="text" oninput="handleGlobalSearch(this.value)"
-          placeholder="Cari presensi jaga malam, form lorong, SOP, dokumen lini, peminjaman ruangan, atau matriks PPAMB..."
+          placeholder="Cari presensi jaga malam, form gedung, APFI, SOP, dokumen lini, peminjaman ruangan, atau matriks PPAMB..."
           class="w-full pl-11 pr-20 py-2.5 rounded-2xl bg-white dark:bg-[#130f24] border border-slate-200/90 dark:border-purple-900/50 focus:border-purple-500 focus:outline-none text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition">
         <button id="clear-search-btn" onclick="clearGlobalSearch()" class="hidden absolute right-3 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-[11px] font-semibold transition">
           Reset
@@ -183,11 +183,11 @@
   <main id="beranda" class="flex-grow px-4 sm:px-8 py-4 max-w-7xl mx-auto w-full space-y-8">
 
     <!-- ===================================================================== -->
-    <!-- SECTION 1: MEJA KERJA HARIAN SR (TUGAS LORONG + LINI + TENGGAT)       -->
+    <!-- SECTION 1: MEJA KERJA HARIAN SR (TUGAS GEDUNG + LINI + TENGGAT)       -->
     <!-- ===================================================================== -->
     <section id="meja-kerja-section" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
       
-      <!-- KIRI (8 Cols): Aksi Cepat Tugas Lorong & Tugas Lini -->
+      <!-- KIRI (8 Cols): Aksi Cepat Tugas Gedung & Tugas Lini -->
       <div class="lg:col-span-8 bg-white dark:bg-[#130f24] rounded-3xl border border-slate-200/80 dark:border-purple-900/40 p-4 sm:p-5 flex flex-col justify-between">
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 mb-3.5 border-b border-slate-100 dark:border-white/10">
@@ -196,15 +196,15 @@
                 Meja Kerja Harian Senior Resident
               </h2>
               <p class="text-[11px] text-slate-500 dark:text-slate-400">
-                Pintasan cepat operasional lorong gedung & administrasi lintas lini kabinet
+                Pintasan cepat operasional gedung asrama & administrasi lintas lini kabinet
               </p>
             </div>
 
-            <!-- Switcher Jalur Kerja: Tugas Lorong vs Tugas Lini -->
+            <!-- Switcher Jalur Kerja: Tugas Gedung vs Tugas Lini -->
             <div class="inline-flex rounded-xl bg-slate-100 dark:bg-white/5 p-1 border border-slate-200/70 dark:border-white/10 text-xs">
-              <button onclick="switchKerjaTab('LORONG')" id="kerja-tab-LORONG"
+              <button onclick="switchKerjaTab('GEDUNG')" id="kerja-tab-GEDUNG"
                 class="px-3 py-1.5 rounded-lg font-semibold bg-purple-800 text-white transition">
-                Tugas Lorong
+                Tugas Gedung
               </button>
               <button onclick="switchKerjaTab('LINI')" id="kerja-tab-LINI"
                 class="px-3 py-1.5 rounded-lg font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
@@ -858,7 +858,7 @@
       ruangan: []
     };
 
-    let currentKerjaTab = 'LORONG';
+    let currentKerjaTab = 'GEDUNG';
     let currentTimelineFilter = 'ALL';
     let currentBeritaFilter = 'ALL';
     let showAllBerita = false;
@@ -938,19 +938,19 @@
     }
 
     // =========================================================================
-    // MEJA KERJA HARIAN SR (TUGAS LORONG + LINI + PAPAN TENGGAT)
+    // MEJA KERJA HARIAN SR (TUGAS GEDUNG + LINI + PAPAN TENGGAT)
     // =========================================================================
     function switchKerjaTab(cat) {
       currentKerjaTab = cat;
-      const btnLorong = document.getElementById('kerja-tab-LORONG');
+      const btnGedung = document.getElementById('kerja-tab-GEDUNG');
       const btnLini = document.getElementById('kerja-tab-LINI');
 
-      if (cat === 'LORONG') {
-        btnLorong.className = "px-3 py-1.5 rounded-lg font-semibold bg-purple-800 text-white transition";
+      if (cat === 'GEDUNG') {
+        btnGedung.className = "px-3 py-1.5 rounded-lg font-semibold bg-purple-800 text-white transition";
         btnLini.className = "px-3 py-1.5 rounded-lg font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
       } else {
         btnLini.className = "px-3 py-1.5 rounded-lg font-semibold bg-purple-800 text-white transition";
-        btnLorong.className = "px-3 py-1.5 rounded-lg font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
+        btnGedung.className = "px-3 py-1.5 rounded-lg font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
       }
       renderMejaKerjaSr();
     }
@@ -961,19 +961,23 @@
 
       // Fallback bawaan jika tab 7_Menu_Kerja_SR belum diisi
       const defaultItems = [
-        { Kategori: 'LORONG', Judul_Menu: 'Presensi Jaga Malam SR', Sub_Keterangan: 'Input kehadiran piket gedung & lorong', Link_Tujuan: '-', Tag_Label: 'Harian' },
-        { Kategori: 'LORONG', Judul_Menu: 'Form Kendala & Perizinan', Sub_Keterangan: 'Pelaporan fasilitas lorong & izin penghuni', Link_Tujuan: '-', Tag_Label: 'Lorong' },
-        { Kategori: 'LORONG', Judul_Menu: 'Rekap Iuran & Galon Lorong', Sub_Keterangan: 'Monitoring galon & administrasi gedung', Link_Tujuan: '-', Tag_Label: 'Mingguan' },
-        { Kategori: 'LORONG', Judul_Menu: 'Panduan Konseling & Rujukan', Sub_Keterangan: 'SOP pendampingan & kontak TBK IPB', Link_Tujuan: '-', Tag_Label: 'SOP' },
+        { Kategori: 'GEDUNG', Judul_Menu: 'Presensi Jaga Malam SR', Sub_Keterangan: 'Input kehadiran piket gedung & monitoring malam', Link_Tujuan: '-', Tag_Label: 'Harian' },
+        { Kategori: 'GEDUNG', Judul_Menu: 'Laporan Perizinan & Jamal (APFI)', Sub_Keterangan: 'Format: Nama, Kamar, Izin s.d. pukul, Alasan — kirim ke RT / GDA', Link_Tujuan: '-', Tag_Label: 'Disiplin' },
+        { Kategori: 'GEDUNG', Judul_Menu: 'Form Kendala & Sarpras Gedung', Sub_Keterangan: 'Pelaporan kerusakan fasilitas asrama & kondisi gedung', Link_Tujuan: '-', Tag_Label: 'Gedung' },
+        { Kategori: 'GEDUNG', Judul_Menu: 'Panduan Konseling & Rujukan', Sub_Keterangan: 'SOP pendampingan penghuni & kontak TBK IPB', Link_Tujuan: '-', Tag_Label: 'SOP' },
         { Kategori: 'LINI', Judul_Menu: 'Ajukan Peminjaman Sekret', Sub_Keterangan: 'Booking Sekret Astri, Astra, DEA & Lobby Kasur', Link_Tujuan: 'BOOKING_RUANGAN', Tag_Label: 'Real-time' },
         { Kategori: 'LINI', Judul_Menu: 'Template Surat & LPJ Kabinet', Sub_Keterangan: 'Format resmi notulensi, surat, & laporan lini', Link_Tujuan: '-', Tag_Label: 'Administrasi' },
-        { Kategori: 'NOTICE', Judul_Menu: 'Siapkan Tab 7_Menu_Kerja_SR', Sub_Keterangan: 'Tambahkan tab 7_Menu_Kerja_SR di Google Sheets portal untuk mengisi tautan kerja SR.', Link_Tujuan: '-', Tag_Label: 'Panduan', Tenggat_Waktu: 'Setup Awal' }
+        { Kategori: 'NOTICE', Judul_Menu: 'Uji Coba Program APFI (Biro Disiplin)', Sub_Keterangan: 'Berlaku Senin, Rabu, & Jumat (khusus SR). Pantau jelang 22.00; lapor izin Jamal & penghuni belum kembali ke RT (Format: Nama, Kamar, Izin s.d. pukul, Alasan). Kendala hubungi SR GDA.', Link_Tujuan: '-', Tag_Label: 'GDA / Disiplin', Tenggat_Waktu: '30 Nov – 6 Des 2026' }
       ];
 
       const source = (appState.kerjaSr && appState.kerjaSr.length > 0) ? appState.kerjaSr : defaultItems;
 
-      // 1. Render Kartu Aksi Cepat (LORONG / LINI)
-      const menuItems = source.filter(r => String(r.Kategori || '').trim().toUpperCase() === currentKerjaTab);
+      // 1. Render Kartu Aksi Cepat (GEDUNG / LINI)
+      const menuItems = source.filter(r => {
+        const k = String(r.Kategori || '').trim().toUpperCase();
+        return k === currentKerjaTab || (currentKerjaTab === 'GEDUNG' && k === 'LORONG');
+      });
+
       if (menuItems.length === 0) {
         grid.innerHTML = `<p class="text-xs text-slate-400 col-span-2 py-4">Belum ada menu kerja pada kategori ${currentKerjaTab}.</p>`;
       } else {
@@ -1548,7 +1552,7 @@
           const link = String(item.Link_Tujuan || '').trim();
           const action = link.toUpperCase() === 'BOOKING_RUANGAN'
             ? `openBookRoomModal()`
-            : (link && link !== '-' ? `window.open('${link}', '_blank')` : `switchKerjaTab('${cat === 'LINI' ? 'LINI' : 'LORONG'}'); document.getElementById('meja-kerja-section').scrollIntoView({behavior:'smooth'});`);
+            : (link && link !== '-' ? `window.open('${link}', '_blank')` : `switchKerjaTab('${cat === 'LINI' ? 'LINI' : 'GEDUNG'}'); document.getElementById('meja-kerja-section').scrollIntoView({behavior:'smooth'});`);
           results.push({
             type: `Meja Kerja (${cat})`,
             title: item.Judul_Menu,
