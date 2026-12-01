@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Organigram Kabinet RESONARA — Senior Resident 63</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #faf9fc;
+    }
+    html.dark {
+      --bg-page: #0b0816;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-page);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .font-display {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    }
+    .modal-surface {
+      background-color: #140f26;
+      border: 1px solid rgba(167, 139, 250, 0.22);
+    }
+
+    /* 3D FLIPPED POSTER CARD (RASIO POTRET 2:3) */
+    .poster-flip-scene {
+      perspective: 1200px;
+      aspect-ratio: 2 / 3;
+      width: 100%;
+    }
+    .poster-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .poster-flip-scene.is-flipped .poster-flip-inner {
+      transform: rotateY(180deg);
+    }
+    .poster-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.25rem;
+      overflow: hidden;
+    }
+    .poster-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="text-slate-800 dark:text-slate-100 antialiased flex flex-col min-h-screen">
+
+  <!-- HEADER RINGKAS -->
+  <header class="pt-5 pb-2 px-4 sm:px-8 max-w-7xl mx-auto w-full">
+    <div class="bg-white/90 dark:bg-[#130f24]/90 backdrop-blur-md border border-slate-200/80 dark:border-purple-900/40 rounded-3xl p-4 sm:px-6 sm:py-4 shadow-[0_2px_16px_-4px_rgba(20,10,50,0.06)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      
+      <!-- Brand -->
+      <div class="flex items-center gap-3.5">
+        <a href="index.html" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border border-slate-200 dark:border-purple-500/30 shadow-sm flex items-center justify-center overflow-hidden p-1 shrink-0">
+          <img 
+            src="https://drive.google.com/thumbnail?id=1zii4kwTK2mVawn11Ld_svlyfVw4S6htK&sz=w500" 
+            alt="Logo Kabinet RESONARA" 
+            class="w-full h-full object-contain rounded-full"
+          >
+        </a>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-display text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Struktur Organigram Kabinet
+            </h1>
+            <span id="org-total-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-300">
+              Memuat...
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Kabinet RESONARA — Senior Resident 63 Asrama PPKU IPB
+          </p>
+        </div>
+      </div>
+
+      <!-- Aksi Navigasi Ringkas -->
+      <div class="flex items-center gap-2 self-start sm:self-auto">
+        <a href="index.html" class="px-4 py-2 rounded-full bg-slate-100 dark:bg-white/5 hover:bg-slate-200/80 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
+          <span>&larr;</span>
+          <span>Kembali ke Portal</span>
+        </a>
+
+        <button onclick="toggleDarkMode()" title="Ganti Tema"
+          class="w-9 h-9 rounded-full bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-amber-300 flex items-center justify-center hover:bg-slate-200/70 dark:hover:bg-white/10 transition">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-grow px-4 sm:px-8 py-4 max-w-7xl mx-auto w-full space-y-6">
+
+    <!-- PANEL FILTER & PENCARIAN -->
+    <section class="bg-white dark:bg-[#130f24] rounded-3xl border border-slate-200/80 dark:border-purple-900/40 p-4 sm:p-5 space-y-3.5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          Klik pada kartu foto pengurus untuk membalik kartu (<em>flip</em>) dan melihat detail penugasan gedung serta kontak langsung.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Tombol Buka PIN Kontak -->
+          <button id="org-unlock-btn" onclick="openUnlockContactsModal()"
+            class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span id="org-unlock-label">Buka Kontak SR (PIN)</span>
+          </button>
+
+          <!-- Search Input -->
+          <div class="relative flex-grow sm:flex-grow-0">
+            <input id="org-search-input" type="text" oninput="renderHierarchyOrganigram()"
+              placeholder="Cari nama, gedung, jabatan..."
+              class="w-full sm:w-60 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-purple-800/60 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-purple-500">
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Pills Per Lini -->
+      <div id="org-lini-pills" class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-white/10"></div>
+    </section>
+
+    <!-- CONTAINER HIERARKI 3 TINGKAT -->
+    <div id="hierarchy-container" class="space-y-10">
+      <div class="text-center py-12 text-xs text-slate-400">Memuat struktur organigram kabinet...</div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-12 bg-[#110c21] text-white border-t border-purple-900/40 py-6 text-center px-4">
+    <p class="text-xs text-slate-400">
+      &copy; 2026 Kabinet RESONARA — Senior Resident 63 Asrama PPKU IPB University.
+    </p>
+  </footer>
+
+  <!-- MODAL PIN KONTAK SR -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closePinModal()">
+    <div class="modal-surface w-full max-w-sm rounded-3xl shadow-2xl text-white p-6 relative" onclick="event.stopPropagation()">
+      <button onclick="closePinModal()" class="absolute top-4 right-4 w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-400 hover:text-white text-xs">✕</button>
+      
+      <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300 mb-3">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      </div>
+
+      <h3 class="font-display text-base font-bold text-white mb-1">Akses Kontak Internal SR</h3>
+      <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+        Masukkan PIN Internal SR 63 untuk menampilkan nomor WhatsApp dan Email pada sisi belakang kartu pengurus.
+      </p>
+
+      <input id="sr-pin-input" type="password" onkeydown="if(event.key==='Enter') verifySrPin()" placeholder="Masukkan PIN Internal SR..."
+        class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 focus:border-purple-400 focus:outline-none text-sm text-white placeholder-slate-500 mb-2">
+      <p id="sr-pin-error" class="hidden text-xs text-rose-400 mb-3">Kode akses tidak sesuai. Silakan coba lagi.</p>
+
+      <button id="sr-pin-submit-btn" onclick="verifySrPin()" class="w-full py-2.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-semibold transition mt-1">
+        Verifikasi & Buka Kontak
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAi1VKeGQKHFoeVgmi_8JHaruHDkXW1rcuDss25G2rBnaCQqGTDqW8p3AqQtBiM8u3/exec";
+
+    if (localStorage.getItem('resonara_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+
+    function toggleDarkMode() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      localStorage.setItem('resonara_theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }
+
+    function getActiveApiUrl() {
+      return localStorage.getItem('resonara_api_url') || DEFAULT_APPS_SCRIPT_URL;
+    }
+
+    let organigramData = [];
+    let currentLiniFilter = 'ALL';
+    let unlockedContacts = {
+      isUnlocked: false,
+      orgMap: {}
+    };
+
+    function formatDriveImageUrl(url) {
+      if (!url) return '';
+      const str = String(url).trim();
+      if (!str || str === '-') return '';
+      const driveMatch = str.match(/(?:\/d\/|id=)([a-zA-Z0-9_-]{25,})/);
+      if (driveMatch && (str.includes('drive.google.com') || str.includes('docs.google.com'))) {
+        return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w800`;
+      }
+      return str;
+    }
+
+    function getInitials(name) {
+      const parts = String(name || 'SR').trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    // Klasifikasi Hierarki 3 Tingkat:
+    // Tier 1: BPH (Badan Pengurus Harian / SC)
+    // Tier 2: Pimpinan Lini & Biro (Ketua Lini, Kepala Biro, Sekretaris Lini)
+    // Tier 3: Staff / Officers Lini
+    function classifyHierarchyTier(member) {
+      const kode = String(member.Kode_Lini || '').trim().toUpperCase();
+      const jab = String(member.Jabatan_Di_Lini || '').trim().toLowerCase();
+      const urutan = Number(member.Urutan) || 3;
+
+      if (kode === 'BPH' || jab.includes('komandan') || jab.includes('steering committee') || jab.includes('sc ')) {
+        return 1;
+      }
+      if (
+        urutan <= 2 ||
+        jab.includes('ketua') ||
+        jab.includes('kepala') ||
+        jab.includes('koordinator') ||
+        jab.includes('sekretaris') ||
+        jab.includes('bendahara')
+      ) {
+        return 2;
+      }
+      return 3;
+    }
+
+    function buildPosterFlipCard(m) {
+      const hasPhoto = m.URL_Foto && String(m.URL_Foto).trim() !== '' && String(m.URL_Foto).trim() !== '-';
+      const photoUrl = hasPhoto ? formatDriveImageUrl(m.URL_Foto) : '';
+      const initials = getInitials(m.Nama_Pengurus);
+
+      // Sisi Depan: Foto Poster Keseluruhan Tanpa Teks Tumpukan
+      const frontContent = hasPhoto
+        ? `<img src="${photoUrl}" 
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" 
+                alt="${m.Nama_Pengurus}" 
+                class="w-full h-full object-cover object-top bg-[#1a1233]">
+           <div style="display:none;" class="w-full h-full bg-gradient-to-br from-[#2a1b54] to-[#130c29] flex-col items-center justify-center p-4 text-center text-white">
+             <div class="w-16 h-16 rounded-2xl bg-purple-600/30 border border-purple-400/40 flex items-center justify-center font-display text-xl font-bold mb-3">${initials}</div>
+             <p class="font-display text-sm font-bold">${m.Nama_Pengurus}</p>
+             <p class="text-[11px] text-purple-300 mt-1">${m.Jabatan_Di_Lini}</p>
+           </div>`
+        : `<div class="w-full h-full bg-gradient-to-br from-[#2a1b54] to-[#130c29] flex flex-col items-center justify-center p-4 text-center text-white">
+             <div class="w-16 h-16 rounded-2xl bg-purple-600/30 border border-purple-400/40 flex items-center justify-center font-display text-xl font-bold mb-3">${initials}</div>
+             <p class="font-display text-sm font-bold">${m.Nama_Pengurus}</p>
+             <p class="text-[11px] text-purple-300 mt-1">${m.Jabatan_Di_Lini}</p>
+           </div>`;
+
+      // Sisi Belakang: Informasi Lengkap + Kontak
+      const contactInfo = unlockedContacts.orgMap[m._id];
+      let backContactHtml = '';
+
+      if (unlockedContacts.isUnlocked && contactInfo) {
+        const waClean = String(contactInfo.No_WA || '').replace(/[^0-9]/g, '');
+        const emailClean = String(contactInfo.Email || '').trim();
+
+        backContactHtml = `
+          <div class="space-y-2 w-full">
+            ${waClean ? `
+              <a href="https://wa.me/${waClean}" target="_blank" rel="noopener" onclick="event.stopPropagation()"
+                 class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition shadow-sm">
+                <span>WhatsApp</span>
+                <span>&nearr;</span>
+              </a>` : ''}
+            ${emailClean && emailClean !== '-' ? `
+              <a href="mailto:${emailClean}" onclick="event.stopPropagation()"
+                 class="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-purple-200 text-[11px] font-medium truncate block text-center transition">
+                ${emailClean}
+              </a>` : ''}
+          </div>
+        `;
+      } else {
+        backContactHtml = `
+          <button onclick="event.stopPropagation(); openUnlockContactsModal();"
+            class="w-full py-2.5 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/35 text-amber-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span>Buka Kontak (PIN SR)</span>
+          </button>
+        `;
+      }
+
+      return `
+        <div class="poster-flip-scene group" onclick="this.classList.toggle('is-flipped')">
+          <div class="poster-flip-inner">
+            
+            <!-- SISI DEPAN: FOTO POSTER KESELURUHAN -->
+            <div class="poster-face border border-slate-200/80 dark:border-purple-500/25 shadow-md group-hover:shadow-xl group-hover:border-purple-400/60 transition-all relative">
+              ${frontContent}
+              <!-- Petunjuk halus saat hover di pojok kanan bawah -->
+              <div class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm text-white text-[10px] font-medium opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                Klik untuk detail &#8635;
+              </div>
+            </div>
+
+            <!-- SISI BELAKANG: DETAIL INFORMASI & KONTAK -->
+            <div class="poster-face poster-back bg-gradient-to-br from-[#231647] via-[#181033] to-[#100a22] border border-purple-400/50 p-4 sm:p-5 flex flex-col justify-between text-white shadow-xl">
+              <div>
+                <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-white/10">
+                  <span class="px-2.5 py-0.5 rounded-md bg-purple-500/25 text-purple-200 font-display text-[11px] font-bold tracking-wide">
+                    ${m.Kode_Lini}
+                  </span>
+                  <span class="text-[11px] text-slate-400">Balik &#8634;</span>
+                </div>
+
+                <h3 class="font-display text-sm sm:text-base font-bold text-white leading-snug">
+                  ${m.Nama_Pengurus}
+                </h3>
+                <p class="text-xs text-purple-300 font-medium mt-1 leading-snug">
+                  ${m.Jabatan_Di_Lini}
+                </p>
+
+                <div class="mt-3.5 p-3 rounded-xl bg-white/[0.05] border border-white/10 space-y-1">
+                  <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Penugasan Gedung</span>
+                  <p class="text-xs font-semibold text-slate-100 leading-snug">
+                    ${m.Asal_Gedung || '-'}
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-3">
+                ${backContactHtml}
+              </div>
+            </div>
+
+          </div>
+        </div>
+      `;
+    }
+
+    function setLiniFilter(kode) {
+      currentLiniFilter = kode;
+      renderLiniPills();
+      renderHierarchyOrganigram();
+    }
+
+    function renderLiniPills() {
+      const pillsEl = document.getElementById('org-lini-pills');
+      const linis = ['ALL', 'BPH', 'BARISTA', 'MP', 'PSDM', 'SRPO', 'MB', 'GDA', 'MSK', 'CLUB'];
+
+      pillsEl.innerHTML = linis.map(k => {
+        const label = k === 'ALL' ? 'Semua Kabinet' : k;
+        const active = currentLiniFilter === k;
+        const cls = active
+          ? 'bg-purple-800 text-white font-semibold shadow-sm'
+          : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-white/10 font-medium';
+        return `<button onclick="setLiniFilter('${k}')" class="px-3.5 py-1.5 rounded-full text-xs transition ${cls}">${label}</button>`;
+      }).join('');
+    }
+
+    function renderHierarchyOrganigram() {
+      const container = document.getElementById('hierarchy-container');
+      const totalBadge = document.getElementById('org-total-badge');
+      const q = String(document.getElementById('org-search-input').value || '').trim().toLowerCase();
+
+      const filtered = organigramData.filter(m => {
+        const matchLini = currentLiniFilter === 'ALL' || String(m.Kode_Lini || '').trim().toUpperCase() === currentLiniFilter;
+        const matchQ = !q || `${m.Nama_Pengurus} ${m.Jabatan_Di_Lini} ${m.Asal_Gedung} ${m.Kode_Lini}`.toLowerCase().includes(q);
+        return matchLini && matchQ;
+      });
+
+      totalBadge.textContent = `${filtered.length} Pengurus`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-[#130f24] rounded-3xl border border-slate-200/80 dark:border-purple-900/40 p-10 text-center">
+            <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Tidak ada pengurus ditemukan</p>
+            <p class="text-xs text-slate-400 mt-1">Coba ubah kata kunci pencarian atau pilih filter lini lainnya.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Kelompokkan ke dalam 3 Tingkat Hierarki
+      const tier1 = []; // BPH
+      const tier2 = []; // Pimpinan Lini & Biro
+      const tier3 = []; // Staff / Officers Lini
+
+      filtered.forEach(m => {
+        const tier = classifyHierarchyTier(m);
+        if (tier === 1) tier1.push(m);
+        else if (tier === 2) tier2.push(m);
+        else tier3.push(m);
+      });
+
+      // Urutkan masing-masing tier berdasarkan kolom Urutan di spreadsheet
+      const sortByUrutan = (a, b) => (Number(a.Urutan) || 99) - (Number(b.Urutan) || 99);
+      tier1.sort(sortByUrutan);
+      tier2.sort(sortByUrutan);
+      tier3.sort(sortByUrutan);
+
+      const sections = [
+        {
+          level: 'Tingkat 1',
+          title: 'Badan Pengurus Harian (BPH)',
+          subtitle: 'Pimpinan inti dan pengendali koordinasi strategis Kabinet RESONARA',
+          members: tier1,
+          gridCols: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'
+        },
+        {
+          level: 'Tingkat 2',
+          title: 'Pimpinan Lini & Biro',
+          subtitle: 'Ketua Lini, Kepala Biro, dan Sekretaris yang memimpin eksekusi program kerja',
+          members: tier2,
+          gridCols: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'
+        },
+        {
+          level: 'Tingkat 3',
+          title: 'Staff & Officers Lini',
+          subtitle: 'Garda pelaksana program kerja di masing-masing lini dan biro kabinet',
+          members: tier3,
+          gridCols: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5'
+        }
+      ];
+
+      container.innerHTML = sections
+        .filter(sec => sec.members.length > 0)
+        .map(sec => `
+          <section class="space-y-4">
+            <div class="flex flex-wrap items-end justify-between gap-2 border-b border-slate-200 dark:border-purple-900/40 pb-3">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 rounded-md bg-purple-800 text-white text-[10px] font-bold uppercase tracking-wider">
+                    ${sec.level}
+                  </span>
+                  <span class="text-xs font-semibold text-purple-700 dark:text-purple-300">
+                    ${sec.members.length} Orang
+                  </span>
+                </div>
+                <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                  ${sec.title}
+                </h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  ${sec.subtitle}
+                </p>
+              </div>
+            </div>
+
+            <div class="grid ${sec.gridCols} gap-3.5 sm:gap-4">
+              ${sec.members.map(m => buildPosterFlipCard(m)).join('')}
+            </div>
+          </section>
+        `).join('');
+    }
+
+    // =========================================================================
+    // PIN UNLOCK KONTAK SR
+    // =========================================================================
+    function openUnlockContactsModal() {
+      if (unlockedContacts.isUnlocked) return;
+      document.getElementById('sr-pin-input').value = '';
+      document.getElementById('sr-pin-error').classList.add('hidden');
+      const modal = document.getElementById('pin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('sr-pin-input').focus(), 100);
+    }
+
+    function closePinModal() {
+      const modal = document.getElementById('pin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function verifySrPin() {
+      const val = document.getElementById('sr-pin-input').value.trim();
+      if (!val) return;
+
+      const btn = document.getElementById('sr-pin-submit-btn');
+      const errEl = document.getElementById('sr-pin-error');
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Memverifikasi...';
+      errEl.classList.add('hidden');
+
+      const ok = await unlockContactsSilently(val);
+      btn.disabled = false;
+      btn.textContent = orig;
+
+      if (ok) {
+        sessionStorage.setItem('resonara_sr_pin', val);
+        closePinModal();
+        renderHierarchyOrganigram();
+      } else {
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    async function unlockContactsSilently(pin) {
+      try {
+        const res = await fetch(`${getActiveApiUrl()}?action=unlockContacts&pin=${encodeURIComponent(pin)}`);
+        const json = await res.json();
+        if (json.status === 'success') {
+          unlockedContacts.isUnlocked = true;
+          (json.organigramContacts || []).forEach(c => { unlockedContacts.orgMap[c._id] = c; });
+          const label = document.getElementById('org-unlock-label');
+          if (label) label.textContent = 'Kontak SR Terbuka';
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    async function initOrganigramPage() {
+      renderLiniPills();
+      try {
+        const res = await fetch(getActiveApiUrl());
+        const json = await res.json();
+        if (json.status === 'success' && json.data) {
+          organigramData = json.data.organigram || [];
+
+          const savedPin = sessionStorage.getItem('resonara_sr_pin');
+          if (savedPin) {
+            await unlockContactsSilently(savedPin);
+          }
+          renderHierarchyOrganigram();
+        }
+      } catch (err) {
+        document.getElementById('hierarchy-container').innerHTML = `
+          <div class="text-center py-10 text-xs text-rose-400">Gagal memuat data dari server. Pastikan koneksi internet aktif.</div>
+        `;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initOrganigramPage);
+  </script>
+</body>
+</html>
