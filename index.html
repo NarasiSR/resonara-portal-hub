@@ -11,7 +11,7 @@
       darkMode: 'class'
     }
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="style">
   <style>
     :root {
       --bg-page: #faf9fc;
@@ -959,7 +959,7 @@
   <!-- JAVASCRIPT ENGINE                                                     -->
   <!-- ===================================================================== -->
   <script>
-    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAi1VKeGQKHFoeVgmi_8JHaruHDkXW1rcuDss25G2rBnaCQqGTDqW8p3AqQtBiM8u3/exec";
+    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyIc_p8SHlTN7G0xVYE0HKbDqWjsR_OtfuNgydEQV7tw48iAxNvllw0nvitKnBzY-4g/exec";
 
     if (localStorage.getItem('resonara_theme') === 'dark') {
       document.documentElement.classList.add('dark');
@@ -1135,12 +1135,12 @@
         }
       ];
 
-      const sheetMenus = (appState.kerjaSr || []).filter(r => {
+      const Menus = (appState.kerjaSr || []).filter(r => {
         const k = String(r.Kategori || '').trim().toUpperCase();
         return k === currentKerjaTab || (currentKerjaTab === 'GEDUNG' && k === 'LORONG');
       });
 
-      const combinedMenus = [...systemShortcuts, ...sheetMenus];
+      const combinedMenus = [...systemShortcuts, ...Menus];
 
       grid.innerHTML = combinedMenus.map(item => {
         const link = String(item.Link_Tujuan || '').trim();
