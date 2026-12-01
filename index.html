@@ -2396,9 +2396,7 @@ ${ev.Deskripsi_Kegiatan || ''}`
         const startStr = formatGCalDate(parsed.year, parsed.monthIdx, parsed.days[0]);
         const endDateObj = new Date(parsed.year, parsed.monthIdx, parsed.days[parsed.days.length - 1] + 1);
         const endStr = formatGCalDate(endDateObj.getFullYear(), endDateObj.getMonth(), endDateObj.getDate());
-        const desc = String(ev.Deskripsi_Kegiatan || '').replace(/
-?
-/g, ' ');
+        const desc = String(ev.Deskripsi_Kegiatan || '').replace(/\r?\n/g, ' ');
 
         lines.push(
           "BEGIN:VEVENT",
