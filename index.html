@@ -71,10 +71,11 @@
       color: #f3e8ff;
     }
 
-    /* 3D FLIPPED CARD STYLING */
+    /* 3D FLIPPED POSTER CARD STYLING (UNTUK TAB ORGANIGRAM DI MODAL LINI) */
     .flip-scene {
       perspective: 1100px;
-      height: 248px;
+      aspect-ratio: 2 / 3;
+      width: 100%;
     }
     .flip-card-inner {
       position: relative;
@@ -129,13 +130,12 @@
             </span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Pusat Kerja Gedung & Lini, Organigram Kabinet, Direktori Lokus & Layanan SR 63
+            Pusat Kerja Gedung & Lini, Direktori Lokus & Layanan SR 63
           </p>
         </div>
       </div>
 
-      <!-- Navigation + Dark Mode + Login SR -->
-      <!-- Navigation Ringkas -->
+      <!-- Navigation Ringkas + Dark Mode + Portal SR -->
       <nav class="flex flex-wrap items-center gap-2">
         <a href="#meja-kerja-section" class="px-3.5 py-2 rounded-full bg-purple-950 text-purple-100 font-semibold text-xs sm:text-sm hover:bg-purple-900 transition">
           Meja Kerja
@@ -279,13 +279,12 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 2: ORGANIGRAM GABUNGAN KABINET (3D FLIPPED CARDS)             -->
+    <!-- SECTION 2: BANNER AKSES KE HALAMAN ORGANIGRAM TERPISAH                -->
     <!-- ===================================================================== -->
-    <!-- BANNER AKSES KE HALAMAN ORGANIGRAM -->
     <section id="organigram-section" class="rounded-3xl bg-gradient-to-r from-[#1a1136] to-[#130d26] border border-purple-800/40 p-5 sm:px-7 sm:py-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
         <div class="flex items-center gap-2 mb-1">
-          <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-[11px] font-semibold">
+          <span id="org-summary-badge" class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-[11px] font-semibold">
             59 Pengurus • 9 Lini & Biro
           </span>
         </div>
@@ -301,28 +300,6 @@
         <span>Buka Halaman Organigram</span>
         <span>&rarr;</span>
       </a>
-    </section>
-    
-          <!-- Filter Cari Nama / Gedung di Organigram -->
-          <input id="org-search-input" type="text" oninput="renderOrganigramGrid()"
-            placeholder="Cari nama / gedung..."
-            class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-purple-800/60 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-purple-500 w-44 sm:w-52">
-        </div>
-      </div>
-
-      <!-- Filter Pills Per Lini -->
-      <div id="org-lini-pills" class="flex flex-wrap items-center gap-1.5"></div>
-
-      <!-- Grid Kartu Flipped Card -->
-      <div id="org-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
-
-      <!-- Tombol Expand / Collapse jika tampil Semua -->
-      <div id="org-more-wrap" class="hidden pt-2 text-center">
-        <button onclick="toggleShowAllOrg()" id="org-more-btn"
-          class="px-5 py-2 rounded-xl bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800/60 hover:border-purple-400 text-xs font-semibold text-purple-800 dark:text-purple-200 transition">
-          Tampilkan Semua Pengurus
-        </button>
-      </div>
     </section>
 
     <!-- ===================================================================== -->
@@ -694,8 +671,8 @@
       <!-- Tab A: Dokumen & SOP -->
       <div id="modal-lini-menus" class="space-y-2.5 mb-5 max-h-[340px] overflow-y-auto pr-1 smooth-scroll"></div>
 
-      <!-- Tab B: Organigram Lini (Flipped Cards) -->
-      <div id="modal-lini-roster" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 max-h-[360px] overflow-y-auto pr-1 smooth-scroll"></div>
+      <!-- Tab B: Organigram Lini (Poster Flipped Cards) -->
+      <div id="modal-lini-roster" class="hidden grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5 max-h-[380px] overflow-y-auto pr-1 smooth-scroll"></div>
 
       <button onclick="hideLiniModal()" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs sm:text-sm font-medium text-slate-200 transition">
         Tutup
@@ -1007,7 +984,6 @@
       ruangan: []
     };
 
-    // Simpan kontak yang sudah dibuka dengan PIN di memori sesi
     let unlockedContacts = {
       isUnlocked: false,
       gedungMap: {},
@@ -1015,8 +991,6 @@
     };
 
     let currentKerjaTab = 'GEDUNG';
-    let currentOrgLiniFilter = 'ALL';
-    let showAllOrg = false;
     let currentGedungKelompok = 'ALL';
     let activeLiniModalIndex = null;
 
@@ -1027,7 +1001,7 @@
     let currentRoomView = 'slot';
     let currentProgramView = 'calendar';
     let countdownInterval = null;
-    let pinModalMode = 'DOC'; // 'DOC' atau 'CONTACTS'
+    let pinModalMode = 'DOC';
     let pendingLockTarget = { liniIdx: null, menuNum: null };
 
     const todayDate = new Date();
@@ -1074,10 +1048,14 @@
           appState.organigram = json.data.organigram || [];
           appState.ruangan = json.data.ruangan || [];
 
+          const orgBadge = document.getElementById('org-summary-badge');
+          if (orgBadge && appState.organigram.length > 0) {
+            orgBadge.textContent = `${appState.organigram.length} Pengurus • ${appState.lini.length || 9} Lini & Biro`;
+          }
+
           badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50";
           badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Terhubung`;
 
-          // Jika PIN sudah pernah dimasukkan di sesi ini, otomatis buka kontak
           const savedPin = sessionStorage.getItem('resonara_sr_pin');
           if (savedPin) {
             await unlockAllContactsSilently(savedPin);
@@ -1098,7 +1076,6 @@
 
     function renderAll() {
       renderMejaKerjaSr();
-      renderOrganigramSection();
       renderStakeholderKPI();
       renderLiniGrid();
       renderProgramSection();
@@ -1130,7 +1107,6 @@
       const grid = document.getElementById('kerja-sr-grid');
       const noticeList = document.getElementById('notice-sr-list');
 
-      // Pintasan bawaan sistem yang selalu hadir di masing-masing tab
       const systemShortcuts = currentKerjaTab === 'GEDUNG' ? [
         {
           Judul_Menu: 'Direktori Gedung, Lokus & Kontak SR',
@@ -1229,7 +1205,6 @@
         `;
       }).join('');
 
-      // Render Papan Tenggat & Pengumuman Internal (NOTICE)
       const notices = (appState.kerjaSr || []).filter(r => String(r.Kategori || '').trim().toUpperCase() === 'NOTICE');
       if (notices.length === 0) {
         noticeList.innerHTML = `<p class="text-xs text-slate-400 py-2">Tidak ada pengumuman atau tenggat internal saat ini.</p>`;
@@ -1257,7 +1232,7 @@
     }
 
     // =========================================================================
-    // ORGANIGRAM KABINET & PER LINI (3D FLIPPED CARDS)
+    // KARTU FLIP POSTER (UNTUK TAB ROSTER DI MODAL LINI)
     // =========================================================================
     function getInitials(name) {
       const parts = String(name || 'SR').trim().split(/\s+/);
@@ -1265,32 +1240,22 @@
       return (parts[0][0] + parts[1][0]).toUpperCase();
     }
 
-    function getRoleBadgeStyle(urutan, jabatan) {
-      const j = String(jabatan || '').toLowerCase();
-      if (urutan === 1 || j.includes('komandan') || j.includes('sc ')) {
-        return { label: 'BPH / SC', cls: 'bg-amber-500/20 text-amber-300 border border-amber-400/30' };
-      }
-      if (j.includes('ketua')) {
-        return { label: 'Ketua Lini', cls: 'bg-purple-600 text-white' };
-      }
-      if (j.includes('sekretaris')) {
-        return { label: 'Sekretaris', cls: 'bg-indigo-600/80 text-white' };
-      }
-      return { label: 'Anggota', cls: 'bg-white/10 text-slate-300' };
-    }
-
-    function buildFlippedMemberCard(m, compactModal = false) {
-      const role = getRoleBadgeStyle(m.Urutan, m.Jabatan_Di_Lini);
+    function buildFlippedMemberCard(m) {
       const hasPhoto = m.URL_Foto && String(m.URL_Foto).trim() !== '' && String(m.URL_Foto).trim() !== '-';
       const photoUrl = hasPhoto ? formatDriveImageUrl(m.URL_Foto) : '';
       const initials = getInitials(m.Nama_Pengurus);
 
-      const avatarHtml = hasPhoto
-        ? `<img src="${photoUrl}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="${m.Nama_Pengurus}" class="w-16 h-16 rounded-2xl object-cover border-2 border-purple-400/40 shadow-md mx-auto">
-           <div style="display:none;" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-700 to-indigo-900 border-2 border-purple-400/40 items-center justify-center font-display text-lg font-bold text-white mx-auto shadow-md">${initials}</div>`
-        : `<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-700 to-indigo-900 border-2 border-purple-400/40 flex items-center justify-center font-display text-lg font-bold text-white mx-auto shadow-md">${initials}</div>`;
+      const frontHtml = hasPhoto
+        ? `<img src="${photoUrl}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="${m.Nama_Pengurus}" class="w-full h-full object-cover object-top bg-[#1a1233]">
+           <div style="display:none;" class="w-full h-full bg-gradient-to-br from-[#2a1b54] to-[#130c29] flex-col items-center justify-center p-3 text-center text-white">
+             <div class="w-12 h-12 rounded-xl bg-purple-600/30 border border-purple-400/40 flex items-center justify-center font-display text-base font-bold mb-2">${initials}</div>
+             <p class="font-display text-xs font-bold">${m.Nama_Pengurus}</p>
+           </div>`
+        : `<div class="w-full h-full bg-gradient-to-br from-[#2a1b54] to-[#130c29] flex flex-col items-center justify-center p-3 text-center text-white">
+             <div class="w-12 h-12 rounded-xl bg-purple-600/30 border border-purple-400/40 flex items-center justify-center font-display text-base font-bold mb-2">${initials}</div>
+             <p class="font-display text-xs font-bold">${m.Nama_Pengurus}</p>
+           </div>`;
 
-      // Data kontak sisi belakang (terbuka jika PIN sudah diverifikasi)
       const contactInfo = unlockedContacts.orgMap[m._id];
       let backContactHtml = '';
 
@@ -1300,16 +1265,15 @@
 
         backContactHtml = `
           <div class="space-y-1.5 w-full mt-2">
-            ${waClean ? `<a href="https://wa.me/${waClean}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="w-full py-1.5 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold flex items-center justify-center gap-1.5 transition">Chat WhatsApp &nearr;</a>` : ''}
-            ${emailClean && emailClean !== '-' ? `<a href="mailto:${emailClean}" onclick="event.stopPropagation()" class="w-full py-1.5 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-purple-200 text-[10px] font-medium truncate block text-center transition">${emailClean}</a>` : ''}
+            ${waClean ? `<a href="https://wa.me/${waClean}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="w-full py-1.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-semibold flex items-center justify-center gap-1 transition">WhatsApp &nearr;</a>` : ''}
+            ${emailClean && emailClean !== '-' ? `<a href="mailto:${emailClean}" onclick="event.stopPropagation()" class="w-full py-1.5 px-2 rounded-xl bg-white/10 hover:bg-white/20 text-purple-200 text-[10px] font-medium truncate block text-center transition">${emailClean}</a>` : ''}
           </div>
         `;
       } else {
         backContactHtml = `
           <button onclick="event.stopPropagation(); openUnlockContactsModal();"
-            class="mt-2 w-full py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-300 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-            <span>Buka Kontak (PIN SR)</span>
+            class="mt-2 w-full py-1.5 px-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-300 text-[10px] font-semibold flex items-center justify-center gap-1 transition">
+            <span>Buka Kontak (PIN)</span>
           </button>
         `;
       }
@@ -1317,109 +1281,26 @@
       return `
         <div class="flip-scene" onclick="this.classList.toggle('is-flipped')">
           <div class="flip-card-inner">
-            
-            <!-- SISI DEPAN KARTU -->
-            <div class="flip-face bg-[#16102b] border border-purple-500/25 hover:border-purple-400/50 p-4 flex flex-col justify-between text-center text-white shadow-sm">
-              <div class="flex items-center justify-between gap-1">
-                <span class="px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 font-display text-[10px] font-bold tracking-wide">${m.Kode_Lini}</span>
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold ${role.cls}">${role.label}</span>
-              </div>
-
-              <div class="my-auto pt-1">
-                ${avatarHtml}
-                <h4 class="font-display text-xs sm:text-sm font-bold text-white mt-2.5 line-clamp-1">${m.Nama_Pengurus}</h4>
-                <p class="text-[11px] text-purple-200/90 mt-0.5 line-clamp-2 leading-snug">${m.Jabatan_Di_Lini}</p>
-              </div>
-
-              <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[10px] text-slate-400">
-                <span class="truncate max-w-[145px]">${m.Asal_Gedung || '-'}</span>
-                <span class="text-purple-300 font-medium shrink-0">Balik &#8635;</span>
-              </div>
+            <div class="flip-face border border-purple-500/25 shadow-sm">
+              ${frontHtml}
             </div>
-
-            <!-- SISI BELAKANG KARTU -->
-            <div class="flip-face flip-back bg-gradient-to-br from-[#231747] to-[#120c26] border border-purple-400/45 p-4 flex flex-col justify-between text-white">
+            <div class="flip-face flip-back bg-gradient-to-br from-[#231747] to-[#120c26] border border-purple-400/45 p-3 flex flex-col justify-between text-white">
               <div>
-                <div class="flex items-center justify-between gap-1 mb-2">
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-purple-300">Detail Pengurus</span>
-                  <span class="text-[10px] text-slate-400">Kembali &#8634;</span>
+                <div class="flex items-center justify-between gap-1 mb-1.5">
+                  <span class="text-[9px] font-bold uppercase text-purple-300">${m.Kode_Lini}</span>
+                  <span class="text-[9px] text-slate-400">Balik &#8634;</span>
                 </div>
-                <h4 class="font-display text-xs sm:text-sm font-bold text-white leading-snug">${m.Nama_Pengurus}</h4>
-                <p class="text-[11px] text-slate-300 mt-1 leading-snug">${m.Jabatan_Di_Lini}</p>
-                <div class="mt-2 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px] text-purple-200">
-                  <strong>Penugasan:</strong> ${m.Asal_Gedung || '-'}
+                <h4 class="font-display text-xs font-bold text-white leading-snug">${m.Nama_Pengurus}</h4>
+                <p class="text-[10px] text-purple-200 mt-0.5 leading-snug">${m.Jabatan_Di_Lini}</p>
+                <div class="mt-2 px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-[10px] text-slate-200">
+                  ${m.Asal_Gedung || '-'}
                 </div>
               </div>
-
               ${backContactHtml}
             </div>
-
           </div>
         </div>
       `;
-    }
-
-    function setOrgLiniFilter(kode) {
-      currentOrgLiniFilter = kode;
-      showAllOrg = false;
-      renderOrganigramSection();
-    }
-
-    function toggleShowAllOrg() {
-      showAllOrg = !showAllOrg;
-      renderOrganigramGrid();
-    }
-
-    function renderOrganigramSection() {
-      const pillsEl = document.getElementById('org-lini-pills');
-      const linis = ['ALL', 'BPH', 'BARISTA', 'MP', 'PSDM', 'SRPO', 'MB', 'GDA', 'MSK', 'CLUB'];
-
-      pillsEl.innerHTML = linis.map(k => {
-        const label = k === 'ALL' ? 'Semua Kabinet' : k;
-        const active = currentOrgLiniFilter === k;
-        const cls = active
-          ? 'bg-purple-800 text-white font-semibold'
-          : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 font-medium';
-        return `<button onclick="setOrgLiniFilter('${k}')" class="px-3 py-1.5 rounded-full text-xs transition ${cls}">${label}</button>`;
-      }).join('');
-
-      renderOrganigramGrid();
-    }
-
-    function renderOrganigramGrid() {
-      const grid = document.getElementById('org-cards-grid');
-      const moreWrap = document.getElementById('org-more-wrap');
-      const moreBtn = document.getElementById('org-more-btn');
-      const countBadge = document.getElementById('org-count-badge');
-      const q = String(document.getElementById('org-search-input').value || '').trim().toLowerCase();
-
-      const filtered = (appState.organigram || [])
-        .filter(m => {
-          const matchLini = currentOrgLiniFilter === 'ALL' || m.Kode_Lini === currentOrgLiniFilter;
-          const matchQuery = !q || `${m.Nama_Pengurus} ${m.Jabatan_Di_Lini} ${m.Asal_Gedung} ${m.Kode_Lini}`.toLowerCase().includes(q);
-          return matchLini && matchQuery;
-        })
-        .sort((a, b) => (a.Urutan || 3) - (b.Urutan || 3));
-
-      countBadge.textContent = `${filtered.length} Pengurus`;
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<p class="text-xs text-slate-400 col-span-full py-6 text-center">Tidak ditemukan pengurus yang sesuai dengan filter.</p>`;
-        moreWrap.classList.add('hidden');
-        return;
-      }
-
-      // Batasi 8 kartu di halaman utama jika mode "Semua Kabinet" agar halaman tetap ringkas
-      const isTruncatable = currentOrgLiniFilter === 'ALL' && !q && filtered.length > 8;
-      if (isTruncatable) {
-        moreWrap.classList.remove('hidden');
-        moreBtn.textContent = showAllOrg ? 'Tampilkan Lebih Sedikit' : `Tampilkan Seluruh ${filtered.length} Pengurus`;
-      } else {
-        moreWrap.classList.add('hidden');
-      }
-
-      const visibleList = (isTruncatable && !showAllOrg) ? filtered.slice(0, 8) : filtered;
-      grid.innerHTML = visibleList.map(m => buildFlippedMemberCard(m)).join('');
     }
 
     // =========================================================================
@@ -1467,7 +1348,6 @@
         return;
       }
 
-      // Kelompokkan per Nama_Gedung
       const grouped = {};
       filteredRows.forEach(r => {
         const gName = String(r.Nama_Gedung || 'Gedung').trim();
@@ -1602,7 +1482,6 @@
       if (ok) {
         sessionStorage.setItem('resonara_sr_pin', pin);
         closePinModal();
-        renderOrganigramGrid();
         if (!document.getElementById('gedung-modal').classList.contains('hidden')) {
           renderGedungModalContent();
         }
@@ -1624,9 +1503,6 @@
           (json.gedungContacts || []).forEach(c => { unlockedContacts.gedungMap[c._id] = c; });
           (json.organigramContacts || []).forEach(c => { unlockedContacts.orgMap[c._id] = c; });
 
-          // Update tampilan tombol unlock
-          const orgLabel = document.getElementById('org-unlock-label');
-          if (orgLabel) orgLabel.textContent = 'Kontak SR Terbuka';
           const gedLabel = document.getElementById('gedung-unlock-label');
           if (gedLabel) gedLabel.textContent = 'Kontak Terbuka';
           return true;
@@ -1700,11 +1576,11 @@
         .sort((a, b) => (a.Urutan || 3) - (b.Urutan || 3));
 
       if (members.length === 0) {
-        rosterEl.innerHTML = `<p class="text-xs text-slate-400 col-span-2 py-4 text-center">Belum ada data pengurus pada lini ini.</p>`;
+        rosterEl.innerHTML = `<p class="text-xs text-slate-400 col-span-full py-4 text-center">Belum ada data pengurus pada lini ini.</p>`;
         return;
       }
 
-      rosterEl.innerHTML = members.map(m => buildFlippedMemberCard(m, true)).join('');
+      rosterEl.innerHTML = members.map(m => buildFlippedMemberCard(m)).join('');
     }
 
     function openLiniModal(index, defaultTab = 'docs') {
@@ -1744,7 +1620,7 @@
 
         if (isLocked) {
           return `
-            <button onclick="requestLockedAccess(${index}, ${m.num}, '${cleanTitle.replace(/'/g, "\\'")}')"
+            <button onclick="requestLockedAccess(${index}, ${m.num}, '${cleanTitle.replace(/'/g, "\'")}')"
               class="w-full text-left modal-item-card rounded-2xl p-3.5 flex items-center justify-between group">
               <div class="pr-3">
                 <div class="flex items-center gap-2">
@@ -2254,11 +2130,11 @@
       countdownInterval = setInterval(updateTick, 30000);
     }
 
-    // GLOBAL SEARCH (Mencakup Pengurus, Gedung, Menu Kerja, Lini, Ruangan, Program, Berita)
+    // GLOBAL SEARCH
     function highlightMatch(text, query) {
       const safeText = String(text || '');
       if (!query) return safeText;
-      const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const escaped = query.replace(/[.*+?^${}()|[\]\]/g, '\$&');
       const regex = new RegExp(`(${escaped})`, 'gi');
       return safeText.replace(regex, '<mark class="hl-match">$1</mark>');
     }
@@ -2282,14 +2158,16 @@
 
       let results = [];
 
-      // 1. Organigram Pengurus
+      // 1. Organigram Pengurus (Arahkan ke halaman organigram.html atau buka modal lini)
       (appState.organigram || []).forEach(m => {
         if (`${m.Nama_Pengurus} ${m.Jabatan_Di_Lini} ${m.Asal_Gedung} ${m.Kode_Lini}`.toLowerCase().includes(q)) {
+          const liniIdx = appState.lini.findIndex(l => String(l.Kode_Lini).toUpperCase() === String(m.Kode_Lini).toUpperCase());
+          const action = liniIdx !== -1 ? `openLiniModal(${liniIdx}, 'roster')` : `window.location.href='organigram.html'`;
           results.push({
             type: `Pengurus (${m.Kode_Lini})`,
             title: m.Nama_Pengurus,
             sub: `${m.Jabatan_Di_Lini} • ${m.Asal_Gedung}`,
-            action: `setOrgLiniFilter('${m.Kode_Lini}'); document.getElementById('org-search-input').value='${m.Nama_Pengurus.replace(/'/g, "\\'")}'; renderOrganigramGrid(); document.getElementById('organigram-section').scrollIntoView({behavior:'smooth'});`
+            action: action
           });
         }
       });
@@ -2304,7 +2182,7 @@
             type: `Lokus (${g.Kelompok_Asrama})`,
             title: gName,
             sub: g.Alamat_Lokus,
-            action: `openGedungModal('${gName.replace(/'/g, "\\'")}')`
+            action: `openGedungModal('${gName.replace(/'/g, "\'")}')`
           });
         }
       });
@@ -2484,7 +2362,12 @@
       const parsed = parseEventDays(ev);
       const title = encodeURIComponent(`[RESONARA] ${ev.Nama_Kegiatan}`);
       const details = encodeURIComponent(
-        `Pilar: ${ev.Pilar_PPAMB || '-'}\nSasaran: ${ev.Sasaran || '-'}\nLini: ${ev.Lini_Pelaksana || '-'}\nOutput: ${ev.Output_Kegiatan || '-'}\n\n${ev.Deskripsi_Kegiatan || ''}`
+        `Pilar: ${ev.Pilar_PPAMB || '-'}
+Sasaran: ${ev.Sasaran || '-'}
+Lini: ${ev.Lini_Pelaksana || '-'}
+Output: ${ev.Output_Kegiatan || '-'}
+
+${ev.Deskripsi_Kegiatan || ''}`
       );
       const location = encodeURIComponent("Asrama PPKU IPB University");
 
@@ -2513,7 +2396,9 @@
         const startStr = formatGCalDate(parsed.year, parsed.monthIdx, parsed.days[0]);
         const endDateObj = new Date(parsed.year, parsed.monthIdx, parsed.days[parsed.days.length - 1] + 1);
         const endStr = formatGCalDate(endDateObj.getFullYear(), endDateObj.getMonth(), endDateObj.getDate());
-        const desc = String(ev.Deskripsi_Kegiatan || '').replace(/\r?\n/g, ' ');
+        const desc = String(ev.Deskripsi_Kegiatan || '').replace(/
+?
+/g, ' ');
 
         lines.push(
           "BEGIN:VEVENT",
@@ -2528,7 +2413,8 @@
       });
 
       lines.push("END:VCALENDAR");
-      return lines.join("\r\n");
+      return lines.join("
+");
     }
 
     function triggerICSDownload(filename, content) {
