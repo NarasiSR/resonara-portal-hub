@@ -70,6 +70,36 @@
       background-color: #4c1d95;
       color: #f3e8ff;
     }
+
+    /* 3D FLIPPED CARD STYLING */
+    .flip-scene {
+      perspective: 1100px;
+      height: 248px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .flip-scene.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.25rem;
+      overflow: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
   </style>
 </head>
 <body class="text-slate-800 dark:text-slate-100 antialiased flex flex-col min-h-screen">
@@ -99,7 +129,7 @@
             </span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Pusat Kerja Gedung & Lini, Matriks PPAMB, & Layanan Senior Resident 63
+            Pusat Kerja Gedung & Lini, Organigram Kabinet, Direktori Lokus & Layanan SR 63
           </p>
         </div>
       </div>
@@ -107,16 +137,16 @@
       <!-- Navigation + Dark Mode + Login SR -->
       <nav class="flex flex-wrap items-center gap-2">
         <a href="#meja-kerja-section" class="px-3.5 py-2 rounded-full bg-purple-950 text-purple-100 font-semibold text-xs sm:text-sm hover:bg-purple-900 transition">
-          Meja Kerja SR
+          Meja Kerja
+        </a>
+        <a href="#organigram-section" class="px-3.5 py-2 rounded-full bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm hover:bg-slate-200/70 dark:hover:bg-white/10 transition">
+          Organigram
         </a>
         <a href="#direktori-section" class="px-3.5 py-2 rounded-full bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm hover:bg-slate-200/70 dark:hover:bg-white/10 transition">
           Lini & PPAMB
         </a>
         <a href="#ruangan-section" class="px-3.5 py-2 rounded-full bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm hover:bg-slate-200/70 dark:hover:bg-white/10 transition">
           Ruangan
-        </a>
-        <a href="#berita-section" class="px-3.5 py-2 rounded-full bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm hover:bg-slate-200/70 dark:hover:bg-white/10 transition">
-          Publikasi
         </a>
         
         <!-- Dark Mode Toggle -->
@@ -125,6 +155,12 @@
           <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
           <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
         </button>
+
+        <a href="https://siami.ipb.ac.id" target="_blank" rel="noopener"
+           class="px-3.5 py-2 rounded-full bg-indigo-900 hover:bg-indigo-800 text-white font-semibold text-xs sm:text-sm transition flex items-center gap-1.5">
+          <span>SIAMI UPAMI</span>
+          <span class="text-[11px]">&nearr;</span>
+        </a>
 
         <a href="https://script.google.com/macros/s/AKfycbzMrbRSXO9dp-_jyfN-c6HZaZ9HdT8KrMhgpHF2of2HkJK63JNXju1ya16H4UqAZiuDrg/exec" target="_blank" rel="noopener"
            class="px-4 py-2 rounded-full bg-purple-800 hover:bg-purple-700 text-white font-semibold text-xs sm:text-sm transition flex items-center gap-1.5">
@@ -162,7 +198,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
         </svg>
         <input id="global-search-input" type="text" oninput="handleGlobalSearch(this.value)"
-          placeholder="Cari presensi jaga malam, form gedung, APFI, SOP, dokumen lini, peminjaman ruangan, atau matriks PPAMB..."
+          placeholder="Cari nama pengurus SR, gedung (A1, C1, SED1), SIAMI, APFI, SOP lini, ruangan, atau matriks PPAMB..."
           class="w-full pl-11 pr-20 py-2.5 rounded-2xl bg-white dark:bg-[#130f24] border border-slate-200/90 dark:border-purple-900/50 focus:border-purple-500 focus:outline-none text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition">
         <button id="clear-search-btn" onclick="clearGlobalSearch()" class="hidden absolute right-3 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-[11px] font-semibold transition">
           Reset
@@ -196,7 +232,7 @@
                 Meja Kerja Harian Senior Resident
               </h2>
               <p class="text-[11px] text-slate-500 dark:text-slate-400">
-                Pintasan cepat operasional gedung asrama & administrasi lintas lini kabinet
+                Pintasan operasional gedung asrama, direktori lokus, SIAMI UPAMI, & administrasi lini
               </p>
             </div>
 
@@ -237,7 +273,7 @@
         </div>
 
         <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
-          <span>Kelola via tab <code class="text-purple-300">7_Menu_Kerja_SR</code></span>
+          <span>Kelola via <code class="text-purple-300">7_Menu_Kerja_SR</code></span>
           <button onclick="openApiConfigModal()" class="text-purple-300 hover:text-white font-semibold transition">
             Sync &orarr;
           </button>
@@ -247,7 +283,56 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 2: DIREKTORI 9 LINI | KALENDER & MATRIKS PROGRAM PPAMB        -->
+    <!-- SECTION 2: ORGANIGRAM GABUNGAN KABINET (3D FLIPPED CARDS)             -->
+    <!-- ===================================================================== -->
+    <section id="organigram-section" class="bg-white dark:bg-[#130f24] rounded-3xl border border-slate-200/80 dark:border-purple-900/40 p-4 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-white/10 pb-3.5">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+              Organigram Kabinet RESONARA 63
+            </h2>
+            <span id="org-count-badge" class="px-2.5 py-0.5 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-800 dark:text-purple-300 text-[11px] font-bold">
+              59 Pengurus
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Klik kartu pengurus untuk membalik kartu dan melihat asal gedung serta kontak langsung
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Tombol Buka PIN Kontak Sekaligus -->
+          <button id="org-unlock-btn" onclick="openUnlockContactsModal()"
+            class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span id="org-unlock-label">Buka Kontak SR (PIN)</span>
+          </button>
+
+          <!-- Filter Cari Nama / Gedung di Organigram -->
+          <input id="org-search-input" type="text" oninput="renderOrganigramGrid()"
+            placeholder="Cari nama / gedung..."
+            class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-purple-800/60 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-purple-500 w-44 sm:w-52">
+        </div>
+      </div>
+
+      <!-- Filter Pills Per Lini -->
+      <div id="org-lini-pills" class="flex flex-wrap items-center gap-1.5"></div>
+
+      <!-- Grid Kartu Flipped Card -->
+      <div id="org-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+
+      <!-- Tombol Expand / Collapse jika tampil Semua -->
+      <div id="org-more-wrap" class="hidden pt-2 text-center">
+        <button onclick="toggleShowAllOrg()" id="org-more-btn"
+          class="px-5 py-2 rounded-xl bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800/60 hover:border-purple-400 text-xs font-semibold text-purple-800 dark:text-purple-200 transition">
+          Tampilkan Semua Pengurus
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: DIREKTORI 9 LINI | KALENDER & MATRIKS PROGRAM PPAMB        -->
     <!-- ===================================================================== -->
     <section id="direktori-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
       
@@ -256,23 +341,23 @@
         <div>
           <div class="flex items-center justify-between mb-3">
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Direktori Lini & Biro</h2>
-            <span class="text-[11px] text-slate-400">Pilih lini untuk SOP & database</span>
+            <span class="text-[11px] text-slate-400">Klik lini untuk SOP & roster anggota</span>
           </div>
           <div id="lini-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
         </div>
 
-        <!-- Info Box Kabinet -->
+        <!-- Kartu Akses Cepat Direktori Gedung & Lokus -->
         <div class="mt-4 rounded-2xl bg-[#16102b] p-4 text-white border border-purple-900/40 flex items-center justify-between gap-3">
           <div>
             <span class="inline-block text-[11px] font-semibold text-purple-300 mb-0.5">
-              Kabinet RESONARA • Angkatan 63
+              Direktori Gedung & Lokus Asrama
             </span>
             <p class="text-xs text-slate-300 leading-relaxed">
-              Dokumen bertanda <span class="text-amber-300 font-semibold">Khusus SR</span> terlindungi PIN internal kabinet.
+              Lihat alamat lengkap, Google Maps, dan daftar SR bertugas di Gedung A1–A5, C1, C3, & SED.
             </p>
           </div>
-          <button onclick="openApiConfigModal()" title="Muat Ulang Data" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 shrink-0 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <button onclick="openGedungModal()" class="px-3.5 py-2 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-semibold shrink-0 transition">
+            Buka Gedung &rarr;
           </button>
         </div>
       </div>
@@ -401,7 +486,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 3: PEMINJAMAN RUANGAN (COMPACT: STATUS + TAB SLOT / TABEL)    -->
+    <!-- SECTION 4: PEMINJAMAN RUANGAN (COMPACT: STATUS + TAB SLOT / TABEL)    -->
     <!-- ===================================================================== -->
     <section id="ruangan-section" class="space-y-3.5">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-purple-900/40 pb-2.5">
@@ -504,7 +589,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 4: ETALASE PUBLIKASI, CAPAIAN & EVALUASI SURVEI               -->
+    <!-- SECTION 5: ETALASE PUBLIKASI, CAPAIAN & EVALUASI SURVEI               -->
     <!-- ===================================================================== -->
     <section id="stakeholder-kpi-section" class="hidden">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
@@ -574,12 +659,14 @@
     </div>
   </footer>
 
-  <!-- MODAL 1: POPUP DETAIL LINI -->
-  <div id="lini-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" onclick="closeLiniModal(event)">
-    <div class="modal-surface w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden text-white p-6 relative" onclick="event.stopPropagation()">
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: POPUP DETAIL LINI (DOKUMEN SOP + ROSTER FLIPPED CARDS)        -->
+  <!-- ===================================================================== -->
+  <div id="lini-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="closeLiniModal(event)">
+    <div class="modal-surface w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden text-white p-6 relative" onclick="event.stopPropagation()">
       <button onclick="hideLiniModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white transition">✕</button>
 
-      <div class="flex items-start gap-3.5 mb-4 pr-8">
+      <div class="flex items-start gap-3.5 mb-3 pr-8">
         <div class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-400/25 flex items-center justify-center text-purple-300 shrink-0 mt-0.5">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
         </div>
@@ -589,12 +676,78 @@
         </div>
       </div>
 
-      <p id="modal-lini-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5 pb-4 border-b border-white/10"></p>
+      <p id="modal-lini-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4"></p>
 
-      <div id="modal-lini-menus" class="space-y-2.5 mb-6 max-h-[340px] overflow-y-auto pr-1 smooth-scroll"></div>
+      <!-- Switcher Sub-Tab: Dokumen & SOP <-> Organigram Lini -->
+      <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-white/10">
+        <div class="inline-flex rounded-xl bg-white/5 p-1 border border-white/10 text-xs">
+          <button onclick="switchLiniModalTab('docs')" id="lini-tab-docs"
+            class="px-3 py-1.5 rounded-lg font-semibold bg-purple-700 text-white transition">
+            Dokumen & SOP
+          </button>
+          <button onclick="switchLiniModalTab('roster')" id="lini-tab-roster"
+            class="px-3 py-1.5 rounded-lg font-medium text-slate-300 hover:text-white transition">
+            Organigram Lini
+          </button>
+        </div>
+
+        <button onclick="openUnlockContactsModal()" id="modal-lini-unlock-btn"
+          class="hidden px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-300 text-[11px] font-semibold transition">
+          Buka Kontak (PIN)
+        </button>
+      </div>
+
+      <!-- Tab A: Dokumen & SOP -->
+      <div id="modal-lini-menus" class="space-y-2.5 mb-5 max-h-[340px] overflow-y-auto pr-1 smooth-scroll"></div>
+
+      <!-- Tab B: Organigram Lini (Flipped Cards) -->
+      <div id="modal-lini-roster" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 max-h-[360px] overflow-y-auto pr-1 smooth-scroll"></div>
 
       <button onclick="hideLiniModal()" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs sm:text-sm font-medium text-slate-200 transition">
         Tutup
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 8: DIREKTORI GEDUNG, ALAMAT LOKUS & DAFTAR SR PER GEDUNG        -->
+  <!-- ===================================================================== -->
+  <div id="gedung-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closeGedungModal()">
+    <div class="modal-surface w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden text-white p-6 relative" onclick="event.stopPropagation()">
+      <button onclick="closeGedungModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white transition">✕</button>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pr-8">
+        <div>
+          <span class="text-[11px] font-semibold text-purple-300 uppercase tracking-wider">Peta Lokus & Penugasan Asrama</span>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-white">Direktori Gedung & Senior Resident</h3>
+        </div>
+
+        <button onclick="openUnlockContactsModal()" id="gedung-unlock-btn"
+          class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          <span id="gedung-unlock-label">Buka Kontak WA & Email (PIN)</span>
+        </button>
+      </div>
+
+      <!-- Filter Kelompok Asrama + Pilih Gedung -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-white/10">
+        <div class="flex items-center gap-1.5 bg-white/5 p-1 rounded-xl text-xs">
+          <button onclick="setGedungKelompokFilter('ALL')" id="gkel-ALL" class="px-3 py-1 rounded-lg font-semibold bg-purple-700 text-white">Semua</button>
+          <button onclick="setGedungKelompokFilter('Asrama Putri')" id="gkel-Putri" class="px-3 py-1 rounded-lg font-medium text-slate-300 hover:text-white">Asrama Putri</button>
+          <button onclick="setGedungKelompokFilter('Asrama Putra')" id="gkel-Putra" class="px-3 py-1 rounded-lg font-medium text-slate-300 hover:text-white">Asrama Putra</button>
+        </div>
+
+        <select id="gedung-select-filter" onchange="renderGedungModalContent()"
+          class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:outline-none focus:border-purple-400">
+          <option value="ALL" class="bg-[#140f26]">Semua Gedung</option>
+        </select>
+      </div>
+
+      <!-- Daftar Kartu Gedung -->
+      <div id="gedung-cards-list" class="space-y-4 max-h-[410px] overflow-y-auto pr-1 smooth-scroll mb-5"></div>
+
+      <button onclick="closeGedungModal()" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-200 transition">
+        Tutup Direktori Gedung
       </button>
     </div>
   </div>
@@ -610,7 +763,7 @@
 
       <h3 class="font-display text-base font-bold text-white mb-1">Akses Terbatas Khusus SR</h3>
       <p id="pin-target-label" class="text-xs text-slate-300 mb-4 leading-relaxed">
-        Dokumen ini dikhususkan bagi Senior Resident 63. Masukkan kode akses internal untuk melanjutkan.
+        Informasi ini dikhususkan bagi Senior Resident 63. Masukkan kode akses internal untuk melanjutkan.
       </p>
 
       <input id="sr-pin-input" type="password" onkeydown="if(event.key==='Enter') verifySrPin()" placeholder="Masukkan PIN Internal SR..."
@@ -618,7 +771,7 @@
       <p id="sr-pin-error" class="hidden text-xs text-rose-400 mb-3">Kode akses tidak sesuai. Silakan coba lagi.</p>
 
       <button id="sr-pin-submit-btn" onclick="verifySrPin()" class="w-full py-2.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-semibold transition mt-1">
-        Buka Dokumen
+        Verifikasi & Buka
       </button>
     </div>
   </div>
@@ -855,10 +1008,24 @@
       kontak: [],
       laporan: [],
       kerjaSr: [],
+      gedung: [],
+      organigram: [],
       ruangan: []
     };
 
+    // Simpan kontak yang sudah dibuka dengan PIN di memori sesi
+    let unlockedContacts = {
+      isUnlocked: false,
+      gedungMap: {},
+      orgMap: {}
+    };
+
     let currentKerjaTab = 'GEDUNG';
+    let currentOrgLiniFilter = 'ALL';
+    let showAllOrg = false;
+    let currentGedungKelompok = 'ALL';
+    let activeLiniModalIndex = null;
+
     let currentTimelineFilter = 'ALL';
     let currentBeritaFilter = 'ALL';
     let showAllBerita = false;
@@ -866,6 +1033,7 @@
     let currentRoomView = 'slot';
     let currentProgramView = 'calendar';
     let countdownInterval = null;
+    let pinModalMode = 'DOC'; // 'DOC' atau 'CONTACTS'
     let pendingLockTarget = { liniIdx: null, menuNum: null };
 
     const todayDate = new Date();
@@ -908,10 +1076,18 @@
           appState.kontak = json.data.kontak || [];
           appState.laporan = json.data.laporan || [];
           appState.kerjaSr = json.data.kerjaSr || [];
+          appState.gedung = json.data.gedung || [];
+          appState.organigram = json.data.organigram || [];
           appState.ruangan = json.data.ruangan || [];
 
           badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50";
           badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Terhubung`;
+
+          // Jika PIN sudah pernah dimasukkan di sesi ini, otomatis buka kontak
+          const savedPin = sessionStorage.getItem('resonara_sr_pin');
+          if (savedPin) {
+            await unlockAllContactsSilently(savedPin);
+          }
         } else {
           throw new Error(json.message || "Respon tidak valid");
         }
@@ -928,6 +1104,7 @@
 
     function renderAll() {
       renderMejaKerjaSr();
+      renderOrganigramSection();
       renderStakeholderKPI();
       renderLiniGrid();
       renderProgramSection();
@@ -938,7 +1115,7 @@
     }
 
     // =========================================================================
-    // MEJA KERJA HARIAN SR (TUGAS GEDUNG + LINI + PAPAN TENGGAT)
+    // MEJA KERJA HARIAN SR (TUGAS GEDUNG + LINI + SIAMI + DIREKTORI GEDUNG)
     // =========================================================================
     function switchKerjaTab(cat) {
       currentKerjaTab = cat;
@@ -959,79 +1136,107 @@
       const grid = document.getElementById('kerja-sr-grid');
       const noticeList = document.getElementById('notice-sr-list');
 
-      // Fallback bawaan jika tab 7_Menu_Kerja_SR belum diisi
-      const defaultItems = [
-        { Kategori: 'GEDUNG', Judul_Menu: 'Presensi Jaga Malam SR', Sub_Keterangan: 'Input kehadiran piket gedung & monitoring malam', Link_Tujuan: '-', Tag_Label: 'Harian' },
-        { Kategori: 'GEDUNG', Judul_Menu: 'Laporan Perizinan & Jamal (APFI)', Sub_Keterangan: 'Format: Nama, Kamar, Izin s.d. pukul, Alasan — kirim ke RT / GDA', Link_Tujuan: '-', Tag_Label: 'Disiplin' },
-        { Kategori: 'GEDUNG', Judul_Menu: 'Form Kendala & Sarpras Gedung', Sub_Keterangan: 'Pelaporan kerusakan fasilitas asrama & kondisi gedung', Link_Tujuan: '-', Tag_Label: 'Gedung' },
-        { Kategori: 'GEDUNG', Judul_Menu: 'Panduan Konseling & Rujukan', Sub_Keterangan: 'SOP pendampingan penghuni & kontak TBK IPB', Link_Tujuan: '-', Tag_Label: 'SOP' },
-        { Kategori: 'LINI', Judul_Menu: 'Ajukan Peminjaman Sekret', Sub_Keterangan: 'Booking Sekret Astri, Astra, DEA & Lobby Kasur', Link_Tujuan: 'BOOKING_RUANGAN', Tag_Label: 'Real-time' },
-        { Kategori: 'LINI', Judul_Menu: 'Template Surat & LPJ Kabinet', Sub_Keterangan: 'Format resmi notulensi, surat, & laporan lini', Link_Tujuan: '-', Tag_Label: 'Administrasi' },
-        { Kategori: 'NOTICE', Judul_Menu: 'Uji Coba Program APFI (Biro Disiplin)', Sub_Keterangan: 'Berlaku Senin, Rabu, & Jumat (khusus SR). Pantau jelang 22.00; lapor izin Jamal & penghuni belum kembali ke RT (Format: Nama, Kamar, Izin s.d. pukul, Alasan). Kendala hubungi SR GDA.', Link_Tujuan: '-', Tag_Label: 'GDA / Disiplin', Tenggat_Waktu: '30 Nov – 6 Des 2026' }
+      // Pintasan bawaan sistem yang selalu hadir di masing-masing tab
+      const systemShortcuts = currentKerjaTab === 'GEDUNG' ? [
+        {
+          Judul_Menu: 'Direktori Gedung, Lokus & Kontak SR',
+          Sub_Keterangan: 'Alamat gedung asrama, titik Google Maps, & daftar SR bertugas',
+          Link_Tujuan: 'OPEN_GEDUNG',
+          Tag_Label: 'Gedung & SR'
+        },
+        {
+          Judul_Menu: 'Portal SIAMI UPAMI IPB',
+          Sub_Keterangan: 'Sistem Informasi Asrama Mahasiswa IPB (siami.ipb.ac.id)',
+          Link_Tujuan: 'https://siami.ipb.ac.id',
+          Tag_Label: 'UPAMI'
+        }
+      ] : [
+        {
+          Judul_Menu: 'Ajukan Peminjaman Sekretariat',
+          Sub_Keterangan: 'Booking Sekret Astri, Astra, DEA & Lobby Kasur anti-bentrok',
+          Link_Tujuan: 'BOOKING_RUANGAN',
+          Tag_Label: 'Real-time'
+        },
+        {
+          Judul_Menu: 'Dashboard SIAMI UPAMI',
+          Sub_Keterangan: 'Akses langsung ke siami.ipb.ac.id',
+          Link_Tujuan: 'https://siami.ipb.ac.id',
+          Tag_Label: 'UPAMI'
+        }
       ];
 
-      const source = (appState.kerjaSr && appState.kerjaSr.length > 0) ? appState.kerjaSr : defaultItems;
-
-      // 1. Render Kartu Aksi Cepat (GEDUNG / LINI)
-      const menuItems = source.filter(r => {
+      const sheetMenus = (appState.kerjaSr || []).filter(r => {
         const k = String(r.Kategori || '').trim().toUpperCase();
         return k === currentKerjaTab || (currentKerjaTab === 'GEDUNG' && k === 'LORONG');
       });
 
-      if (menuItems.length === 0) {
-        grid.innerHTML = `<p class="text-xs text-slate-400 col-span-2 py-4">Belum ada menu kerja pada kategori ${currentKerjaTab}.</p>`;
-      } else {
-        grid.innerHTML = menuItems.map(item => {
-          const link = String(item.Link_Tujuan || '').trim();
-          const tag = String(item.Tag_Label || 'Kerja').trim();
+      const combinedMenus = [...systemShortcuts, ...sheetMenus];
 
-          if (link.toUpperCase() === 'BOOKING_RUANGAN') {
-            return `
-              <button onclick="openBookRoomModal()" class="text-left p-3.5 rounded-2xl border border-purple-200/80 dark:border-purple-800/60 bg-purple-50/60 dark:bg-purple-950/30 hover:border-purple-500 transition flex items-start justify-between gap-2.5 group">
-                <div>
-                  <div class="flex items-center gap-2 mb-1">
-                    <span class="px-2 py-0.5 rounded bg-purple-700 text-white text-[10px] font-semibold">${tag}</span>
-                  </div>
-                  <h3 class="font-display text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-purple-700 dark:group-hover:text-purple-300 transition">${item.Judul_Menu}</h3>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">${item.Sub_Keterangan || ''}</p>
-                </div>
-                <span class="text-purple-600 dark:text-purple-300 text-sm shrink-0 mt-1">&rarr;</span>
-              </button>
-            `;
-          }
+      grid.innerHTML = combinedMenus.map(item => {
+        const link = String(item.Link_Tujuan || '').trim();
+        const tag = String(item.Tag_Label || 'Kerja').trim();
 
-          if (!link || link === '-') {
-            return `
-              <div class="p-3.5 rounded-2xl border border-slate-200/70 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.02] flex items-start justify-between gap-2.5 opacity-70">
-                <div>
-                  <div class="flex items-center gap-2 mb-1">
-                    <span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-[10px] font-semibold">${tag}</span>
-                    <span class="text-[10px] text-slate-400">Segera Hadir</span>
-                  </div>
-                  <h3 class="font-display text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">${item.Judul_Menu}</h3>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">${item.Sub_Keterangan || ''}</p>
-                </div>
-              </div>
-            `;
-          }
-
+        if (link.toUpperCase() === 'OPEN_GEDUNG') {
           return `
-            <a href="${link}" target="_blank" rel="noopener" class="p-3.5 rounded-2xl border border-slate-200/80 dark:border-purple-900/50 bg-slate-50/50 dark:bg-white/[0.03] hover:border-purple-400 transition flex items-start justify-between gap-2.5 group">
+            <button onclick="openGedungModal()" class="text-left p-3.5 rounded-2xl border border-purple-300/80 dark:border-purple-700/70 bg-purple-50/70 dark:bg-purple-950/40 hover:border-purple-500 transition flex items-start justify-between gap-2.5 group">
               <div>
                 <div class="flex items-center gap-2 mb-1">
-                  <span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-300 text-[10px] font-semibold">${tag}</span>
+                  <span class="px-2 py-0.5 rounded bg-purple-800 text-white text-[10px] font-semibold">${tag}</span>
                 </div>
                 <h3 class="font-display text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-purple-700 dark:group-hover:text-purple-300 transition">${item.Judul_Menu}</h3>
                 <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">${item.Sub_Keterangan || ''}</p>
               </div>
-              <span class="text-slate-400 group-hover:text-purple-500 text-sm shrink-0 mt-1">&nearr;</span>
-            </a>
+              <span class="text-purple-600 dark:text-purple-300 text-sm shrink-0 mt-1">&rarr;</span>
+            </button>
           `;
-        }).join('');
-      }
+        }
 
-      // 2. Render Papan Tenggat & Pengumuman Internal (NOTICE)
-      const notices = source.filter(r => String(r.Kategori || '').trim().toUpperCase() === 'NOTICE');
+        if (link.toUpperCase() === 'BOOKING_RUANGAN') {
+          return `
+            <button onclick="openBookRoomModal()" class="text-left p-3.5 rounded-2xl border border-purple-200/80 dark:border-purple-800/60 bg-purple-50/60 dark:bg-purple-950/30 hover:border-purple-500 transition flex items-start justify-between gap-2.5 group">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2 py-0.5 rounded bg-purple-700 text-white text-[10px] font-semibold">${tag}</span>
+                </div>
+                <h3 class="font-display text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-purple-700 dark:group-hover:text-purple-300 transition">${item.Judul_Menu}</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">${item.Sub_Keterangan || ''}</p>
+              </div>
+              <span class="text-purple-600 dark:text-purple-300 text-sm shrink-0 mt-1">&rarr;</span>
+            </button>
+          `;
+        }
+
+        if (!link || link === '-') {
+          return `
+            <div class="p-3.5 rounded-2xl border border-slate-200/70 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.02] flex items-start justify-between gap-2.5 opacity-70">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-[10px] font-semibold">${tag}</span>
+                  <span class="text-[10px] text-slate-400">Segera Hadir</span>
+                </div>
+                <h3 class="font-display text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">${item.Judul_Menu}</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">${item.Sub_Keterangan || ''}</p>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <a href="${link}" target="_blank" rel="noopener" class="p-3.5 rounded-2xl border border-slate-200/80 dark:border-purple-900/50 bg-slate-50/50 dark:bg-white/[0.03] hover:border-purple-400 transition flex items-start justify-between gap-2.5 group">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-300 text-[10px] font-semibold">${tag}</span>
+              </div>
+              <h3 class="font-display text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-purple-700 dark:group-hover:text-purple-300 transition">${item.Judul_Menu}</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1">${item.Sub_Keterangan || ''}</p>
+            </div>
+            <span class="text-slate-400 group-hover:text-purple-500 text-sm shrink-0 mt-1">&nearr;</span>
+          </a>
+        `;
+      }).join('');
+
+      // Render Papan Tenggat & Pengumuman Internal (NOTICE)
+      const notices = (appState.kerjaSr || []).filter(r => String(r.Kategori || '').trim().toUpperCase() === 'NOTICE');
       if (notices.length === 0) {
         noticeList.innerHTML = `<p class="text-xs text-slate-400 py-2">Tidak ada pengumuman atau tenggat internal saat ini.</p>`;
       } else {
@@ -1057,6 +1262,543 @@
       }
     }
 
+    // =========================================================================
+    // ORGANIGRAM KABINET & PER LINI (3D FLIPPED CARDS)
+    // =========================================================================
+    function getInitials(name) {
+      const parts = String(name || 'SR').trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function getRoleBadgeStyle(urutan, jabatan) {
+      const j = String(jabatan || '').toLowerCase();
+      if (urutan === 1 || j.includes('komandan') || j.includes('sc ')) {
+        return { label: 'BPH / SC', cls: 'bg-amber-500/20 text-amber-300 border border-amber-400/30' };
+      }
+      if (j.includes('ketua')) {
+        return { label: 'Ketua Lini', cls: 'bg-purple-600 text-white' };
+      }
+      if (j.includes('sekretaris')) {
+        return { label: 'Sekretaris', cls: 'bg-indigo-600/80 text-white' };
+      }
+      return { label: 'Anggota', cls: 'bg-white/10 text-slate-300' };
+    }
+
+    function buildFlippedMemberCard(m, compactModal = false) {
+      const role = getRoleBadgeStyle(m.Urutan, m.Jabatan_Di_Lini);
+      const hasPhoto = m.URL_Foto && String(m.URL_Foto).trim() !== '' && String(m.URL_Foto).trim() !== '-';
+      const photoUrl = hasPhoto ? formatDriveImageUrl(m.URL_Foto) : '';
+      const initials = getInitials(m.Nama_Pengurus);
+
+      const avatarHtml = hasPhoto
+        ? `<img src="${photoUrl}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="${m.Nama_Pengurus}" class="w-16 h-16 rounded-2xl object-cover border-2 border-purple-400/40 shadow-md mx-auto">
+           <div style="display:none;" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-700 to-indigo-900 border-2 border-purple-400/40 items-center justify-center font-display text-lg font-bold text-white mx-auto shadow-md">${initials}</div>`
+        : `<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-700 to-indigo-900 border-2 border-purple-400/40 flex items-center justify-center font-display text-lg font-bold text-white mx-auto shadow-md">${initials}</div>`;
+
+      // Data kontak sisi belakang (terbuka jika PIN sudah diverifikasi)
+      const contactInfo = unlockedContacts.orgMap[m._id];
+      let backContactHtml = '';
+
+      if (unlockedContacts.isUnlocked && contactInfo) {
+        const waClean = String(contactInfo.No_WA || '').replace(/[^0-9]/g, '');
+        const emailClean = String(contactInfo.Email || '').trim();
+
+        backContactHtml = `
+          <div class="space-y-1.5 w-full mt-2">
+            ${waClean ? `<a href="https://wa.me/${waClean}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="w-full py-1.5 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold flex items-center justify-center gap-1.5 transition">Chat WhatsApp &nearr;</a>` : ''}
+            ${emailClean && emailClean !== '-' ? `<a href="mailto:${emailClean}" onclick="event.stopPropagation()" class="w-full py-1.5 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-purple-200 text-[10px] font-medium truncate block text-center transition">${emailClean}</a>` : ''}
+          </div>
+        `;
+      } else {
+        backContactHtml = `
+          <button onclick="event.stopPropagation(); openUnlockContactsModal();"
+            class="mt-2 w-full py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-300 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span>Buka Kontak (PIN SR)</span>
+          </button>
+        `;
+      }
+
+      return `
+        <div class="flip-scene" onclick="this.classList.toggle('is-flipped')">
+          <div class="flip-card-inner">
+            
+            <!-- SISI DEPAN KARTU -->
+            <div class="flip-face bg-[#16102b] border border-purple-500/25 hover:border-purple-400/50 p-4 flex flex-col justify-between text-center text-white shadow-sm">
+              <div class="flex items-center justify-between gap-1">
+                <span class="px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 font-display text-[10px] font-bold tracking-wide">${m.Kode_Lini}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold ${role.cls}">${role.label}</span>
+              </div>
+
+              <div class="my-auto pt-1">
+                ${avatarHtml}
+                <h4 class="font-display text-xs sm:text-sm font-bold text-white mt-2.5 line-clamp-1">${m.Nama_Pengurus}</h4>
+                <p class="text-[11px] text-purple-200/90 mt-0.5 line-clamp-2 leading-snug">${m.Jabatan_Di_Lini}</p>
+              </div>
+
+              <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[10px] text-slate-400">
+                <span class="truncate max-w-[145px]">${m.Asal_Gedung || '-'}</span>
+                <span class="text-purple-300 font-medium shrink-0">Balik &#8635;</span>
+              </div>
+            </div>
+
+            <!-- SISI BELAKANG KARTU -->
+            <div class="flip-face flip-back bg-gradient-to-br from-[#231747] to-[#120c26] border border-purple-400/45 p-4 flex flex-col justify-between text-white">
+              <div>
+                <div class="flex items-center justify-between gap-1 mb-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-purple-300">Detail Pengurus</span>
+                  <span class="text-[10px] text-slate-400">Kembali &#8634;</span>
+                </div>
+                <h4 class="font-display text-xs sm:text-sm font-bold text-white leading-snug">${m.Nama_Pengurus}</h4>
+                <p class="text-[11px] text-slate-300 mt-1 leading-snug">${m.Jabatan_Di_Lini}</p>
+                <div class="mt-2 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px] text-purple-200">
+                  <strong>Penugasan:</strong> ${m.Asal_Gedung || '-'}
+                </div>
+              </div>
+
+              ${backContactHtml}
+            </div>
+
+          </div>
+        </div>
+      `;
+    }
+
+    function setOrgLiniFilter(kode) {
+      currentOrgLiniFilter = kode;
+      showAllOrg = false;
+      renderOrganigramSection();
+    }
+
+    function toggleShowAllOrg() {
+      showAllOrg = !showAllOrg;
+      renderOrganigramGrid();
+    }
+
+    function renderOrganigramSection() {
+      const pillsEl = document.getElementById('org-lini-pills');
+      const linis = ['ALL', 'BPH', 'BARISTA', 'MP', 'PSDM', 'SRPO', 'MB', 'GDA', 'MSK', 'CLUB'];
+
+      pillsEl.innerHTML = linis.map(k => {
+        const label = k === 'ALL' ? 'Semua Kabinet' : k;
+        const active = currentOrgLiniFilter === k;
+        const cls = active
+          ? 'bg-purple-800 text-white font-semibold'
+          : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 font-medium';
+        return `<button onclick="setOrgLiniFilter('${k}')" class="px-3 py-1.5 rounded-full text-xs transition ${cls}">${label}</button>`;
+      }).join('');
+
+      renderOrganigramGrid();
+    }
+
+    function renderOrganigramGrid() {
+      const grid = document.getElementById('org-cards-grid');
+      const moreWrap = document.getElementById('org-more-wrap');
+      const moreBtn = document.getElementById('org-more-btn');
+      const countBadge = document.getElementById('org-count-badge');
+      const q = String(document.getElementById('org-search-input').value || '').trim().toLowerCase();
+
+      const filtered = (appState.organigram || [])
+        .filter(m => {
+          const matchLini = currentOrgLiniFilter === 'ALL' || m.Kode_Lini === currentOrgLiniFilter;
+          const matchQuery = !q || `${m.Nama_Pengurus} ${m.Jabatan_Di_Lini} ${m.Asal_Gedung} ${m.Kode_Lini}`.toLowerCase().includes(q);
+          return matchLini && matchQuery;
+        })
+        .sort((a, b) => (a.Urutan || 3) - (b.Urutan || 3));
+
+      countBadge.textContent = `${filtered.length} Pengurus`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p class="text-xs text-slate-400 col-span-full py-6 text-center">Tidak ditemukan pengurus yang sesuai dengan filter.</p>`;
+        moreWrap.classList.add('hidden');
+        return;
+      }
+
+      // Batasi 8 kartu di halaman utama jika mode "Semua Kabinet" agar halaman tetap ringkas
+      const isTruncatable = currentOrgLiniFilter === 'ALL' && !q && filtered.length > 8;
+      if (isTruncatable) {
+        moreWrap.classList.remove('hidden');
+        moreBtn.textContent = showAllOrg ? 'Tampilkan Lebih Sedikit' : `Tampilkan Seluruh ${filtered.length} Pengurus`;
+      } else {
+        moreWrap.classList.add('hidden');
+      }
+
+      const visibleList = (isTruncatable && !showAllOrg) ? filtered.slice(0, 8) : filtered;
+      grid.innerHTML = visibleList.map(m => buildFlippedMemberCard(m)).join('');
+    }
+
+    // =========================================================================
+    // MODAL DIREKTORI GEDUNG & LOKUS ASRAMA
+    // =========================================================================
+    function openGedungModal(preselectGedung = 'ALL') {
+      const select = document.getElementById('gedung-select-filter');
+      const uniqueGedungs = [...new Set((appState.gedung || []).map(g => String(g.Nama_Gedung || '').trim()).filter(Boolean))];
+      select.innerHTML = `<option value="ALL" class="bg-[#140f26]">Semua Gedung (${uniqueGedungs.length})</option>` +
+        uniqueGedungs.map(g => `<option value="${g}" class="bg-[#140f26]">${g}</option>`).join('');
+      select.value = preselectGedung;
+
+      renderGedungModalContent();
+      const modal = document.getElementById('gedung-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGedungModal() {
+      const modal = document.getElementById('gedung-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setGedungKelompokFilter(kel) {
+      currentGedungKelompok = kel;
+      document.getElementById('gkel-ALL').className = kel === 'ALL' ? "px-3 py-1 rounded-lg font-semibold bg-purple-700 text-white" : "px-3 py-1 rounded-lg font-medium text-slate-300 hover:text-white";
+      document.getElementById('gkel-Putri').className = kel === 'Asrama Putri' ? "px-3 py-1 rounded-lg font-semibold bg-purple-700 text-white" : "px-3 py-1 rounded-lg font-medium text-slate-300 hover:text-white";
+      document.getElementById('gkel-Putra').className = kel === 'Asrama Putra' ? "px-3 py-1 rounded-lg font-semibold bg-purple-700 text-white" : "px-3 py-1 rounded-lg font-medium text-slate-300 hover:text-white";
+      renderGedungModalContent();
+    }
+
+    function renderGedungModalContent() {
+      const container = document.getElementById('gedung-cards-list');
+      const selectedGedung = document.getElementById('gedung-select-filter').value;
+
+      const filteredRows = (appState.gedung || []).filter(r => {
+        const matchKel = currentGedungKelompok === 'ALL' || String(r.Kelompok_Asrama || '').trim() === currentGedungKelompok;
+        const matchGed = selectedGedung === 'ALL' || String(r.Nama_Gedung || '').trim() === selectedGedung;
+        return matchKel && matchGed;
+      });
+
+      if (filteredRows.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Data gedung belum tersedia.</p>`;
+        return;
+      }
+
+      // Kelompokkan per Nama_Gedung
+      const grouped = {};
+      filteredRows.forEach(r => {
+        const gName = String(r.Nama_Gedung || 'Gedung').trim();
+        if (!grouped[gName]) {
+          grouped[gName] = {
+            Nama_Gedung: gName,
+            Kelompok_Asrama: r.Kelompok_Asrama,
+            Alamat_Lokus: r.Alamat_Lokus,
+            Link_Maps: r.Link_Maps,
+            members: []
+          };
+        }
+        grouped[gName].members.push(r);
+      });
+
+      container.innerHTML = Object.values(grouped).map(g => {
+        const hasMaps = g.Link_Maps && String(g.Link_Maps).startsWith('http');
+        const mapsBtn = hasMaps
+          ? `<a href="${g.Link_Maps}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-400/30 text-emerald-300 text-xs font-semibold shrink-0 transition">Buka Maps &nearr;</a>`
+          : '';
+
+        const srRowsHtml = g.members.map(sr => {
+          const contact = unlockedContacts.gedungMap[sr._id];
+          let contactActions = `<span class="text-[10px] text-amber-300/80">Terkunci PIN</span>`;
+          if (unlockedContacts.isUnlocked && contact) {
+            const waClean = String(contact.No_WA || '').replace(/[^0-9]/g, '');
+            contactActions = `
+              <div class="flex items-center gap-1.5">
+                ${waClean ? `<a href="https://wa.me/${waClean}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded bg-emerald-600/30 text-emerald-300 text-[10px] font-semibold hover:bg-emerald-600/50">WA</a>` : ''}
+                ${contact.Email ? `<a href="mailto:${contact.Email}" class="px-2 py-0.5 rounded bg-purple-500/30 text-purple-200 text-[10px] font-semibold hover:bg-purple-500/50">Email</a>` : ''}
+              </div>
+            `;
+          }
+
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-2 py-2 px-3 rounded-xl bg-white/[0.03] border border-white/5 text-xs">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-bold">Lorong ${sr.Lorong}</span>
+                  <span class="font-semibold text-white truncate">${sr.Nama_SR}</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-0.5 truncate">${sr.Jabatan_Lini}</p>
+              </div>
+              ${contactActions}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="rounded-2xl bg-white/[0.03] border border-purple-400/20 p-4 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2 border-b border-white/10 pb-2.5">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h4 class="font-display text-base font-bold text-white">${g.Nama_Gedung}</h4>
+                  <span class="px-2 py-0.5 rounded-full bg-white/10 text-slate-300 text-[10px] font-medium">${g.Kelompok_Asrama}</span>
+                </div>
+                <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">${g.Alamat_Lokus || '-'}</p>
+              </div>
+              ${mapsBtn}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+              ${srRowsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // VERIFIKASI PIN UNTUK DOKUMEN [LOCK] & KONTAK SR
+    // =========================================================================
+    function openUnlockContactsModal() {
+      if (unlockedContacts.isUnlocked) return;
+      pinModalMode = 'CONTACTS';
+      document.getElementById('pin-target-label').textContent = 'Masukkan PIN Internal SR 63 untuk membuka nomor WhatsApp dan Email seluruh Senior Resident:';
+      document.getElementById('sr-pin-input').value = '';
+      document.getElementById('sr-pin-error').classList.add('hidden');
+      const modal = document.getElementById('pin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('sr-pin-input').focus(), 100);
+    }
+
+    function requestLockedAccess(liniIdx, menuNum, title) {
+      const savedPin = sessionStorage.getItem('resonara_sr_pin');
+      if (savedPin) {
+        fetchAndOpenLockedUrl(liniIdx, menuNum, savedPin);
+        return;
+      }
+
+      pinModalMode = 'DOC';
+      pendingLockTarget = { liniIdx, menuNum };
+      document.getElementById('pin-target-label').textContent = `Dokumen "${title}" dikhususkan untuk Senior Resident 63. Masukkan kode akses internal:`;
+      document.getElementById('sr-pin-input').value = '';
+      document.getElementById('sr-pin-error').classList.add('hidden');
+
+      const modal = document.getElementById('pin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('sr-pin-input').focus(), 100);
+    }
+
+    function closePinModal() {
+      const modal = document.getElementById('pin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function verifySrPin() {
+      const val = document.getElementById('sr-pin-input').value.trim();
+      if (!val) return;
+
+      if (pinModalMode === 'CONTACTS') {
+        await unlockAllContactsWithUI(val);
+      } else {
+        await fetchAndOpenLockedUrl(pendingLockTarget.liniIdx, pendingLockTarget.menuNum, val);
+      }
+    }
+
+    async function unlockAllContactsWithUI(pin) {
+      const btn = document.getElementById('sr-pin-submit-btn');
+      const errEl = document.getElementById('sr-pin-error');
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Memverifikasi...';
+      errEl.classList.add('hidden');
+
+      const ok = await unlockAllContactsSilently(pin);
+      btn.disabled = false;
+      btn.textContent = orig;
+
+      if (ok) {
+        sessionStorage.setItem('resonara_sr_pin', pin);
+        closePinModal();
+        renderOrganigramGrid();
+        if (!document.getElementById('gedung-modal').classList.contains('hidden')) {
+          renderGedungModalContent();
+        }
+        if (activeLiniModalIndex !== null) {
+          renderLiniRosterTab(appState.lini[activeLiniModalIndex].Kode_Lini);
+        }
+      } else {
+        errEl.textContent = 'Kode akses internal SR tidak sesuai.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    async function unlockAllContactsSilently(pin) {
+      try {
+        const res = await fetch(`${getActiveApiUrl()}?action=unlockContacts&pin=${encodeURIComponent(pin)}`);
+        const json = await res.json();
+        if (json.status === 'success') {
+          unlockedContacts.isUnlocked = true;
+          (json.gedungContacts || []).forEach(c => { unlockedContacts.gedungMap[c._id] = c; });
+          (json.organigramContacts || []).forEach(c => { unlockedContacts.orgMap[c._id] = c; });
+
+          // Update tampilan tombol unlock
+          const orgLabel = document.getElementById('org-unlock-label');
+          if (orgLabel) orgLabel.textContent = 'Kontak SR Terbuka';
+          const gedLabel = document.getElementById('gedung-unlock-label');
+          if (gedLabel) gedLabel.textContent = 'Kontak Terbuka';
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    async function fetchAndOpenLockedUrl(liniIdx, menuNum, pin) {
+      const btn = document.getElementById('sr-pin-submit-btn');
+      const errEl = document.getElementById('sr-pin-error');
+      const originalText = btn.textContent;
+
+      btn.disabled = true;
+      btn.textContent = 'Memverifikasi...';
+      errEl.classList.add('hidden');
+
+      try {
+        const url = `${getActiveApiUrl()}?action=unlock&pin=${encodeURIComponent(pin)}&liniIdx=${liniIdx}&menuNum=${menuNum}`;
+        const res = await fetch(url);
+        const json = await res.json();
+
+        if (json.status === 'success' && json.url) {
+          sessionStorage.setItem('resonara_sr_pin', pin);
+          unlockAllContactsSilently(pin);
+          closePinModal();
+          window.open(json.url, '_blank', 'noopener');
+        } else {
+          sessionStorage.removeItem('resonara_sr_pin');
+          errEl.textContent = json.message || 'Kode akses tidak sesuai. Silakan coba lagi.';
+          errEl.classList.remove('hidden');
+        }
+      } catch (e) {
+        errEl.textContent = 'Gagal memverifikasi akses ke server.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    }
+
+    // =========================================================================
+    // POPUP DETAIL LINI (TAB DOKUMEN & TAB ROSTER FLIPPED CARDS)
+    // =========================================================================
+    function switchLiniModalTab(tab) {
+      const docsEl = document.getElementById('modal-lini-menus');
+      const rosterEl = document.getElementById('modal-lini-roster');
+      const btnDocs = document.getElementById('lini-tab-docs');
+      const btnRoster = document.getElementById('lini-tab-roster');
+      const unlockBtn = document.getElementById('modal-lini-unlock-btn');
+
+      if (tab === 'docs') {
+        docsEl.classList.remove('hidden');
+        rosterEl.classList.add('hidden');
+        unlockBtn.classList.add('hidden');
+        btnDocs.className = "px-3 py-1.5 rounded-lg font-semibold bg-purple-700 text-white transition";
+        btnRoster.className = "px-3 py-1.5 rounded-lg font-medium text-slate-300 hover:text-white transition";
+      } else {
+        docsEl.classList.add('hidden');
+        rosterEl.classList.remove('hidden');
+        if (!unlockedContacts.isUnlocked) unlockBtn.classList.remove('hidden');
+        btnRoster.className = "px-3 py-1.5 rounded-lg font-semibold bg-purple-700 text-white transition";
+        btnDocs.className = "px-3 py-1.5 rounded-lg font-medium text-slate-300 hover:text-white transition";
+      }
+    }
+
+    function renderLiniRosterTab(kodeLini) {
+      const rosterEl = document.getElementById('modal-lini-roster');
+      const members = (appState.organigram || [])
+        .filter(m => String(m.Kode_Lini || '').trim().toUpperCase() === String(kodeLini || '').trim().toUpperCase())
+        .sort((a, b) => (a.Urutan || 3) - (b.Urutan || 3));
+
+      if (members.length === 0) {
+        rosterEl.innerHTML = `<p class="text-xs text-slate-400 col-span-2 py-4 text-center">Belum ada data pengurus pada lini ini.</p>`;
+        return;
+      }
+
+      rosterEl.innerHTML = members.map(m => buildFlippedMemberCard(m, true)).join('');
+    }
+
+    function openLiniModal(index, defaultTab = 'docs') {
+      const item = appState.lini[index];
+      if (!item) return;
+      activeLiniModalIndex = index;
+
+      document.getElementById('modal-lini-title').textContent = `${item.Kode_Lini} — ${item.Nama_Lini}`;
+      document.getElementById('modal-lini-sub').textContent = item.Subjudul_Singkat || '';
+      document.getElementById('modal-lini-desc').textContent = item.Deskripsi_Lini || '';
+
+      const menus = [1, 2, 3, 4, 5, 6]
+        .map(n => ({ num: n, title: item[`Menu${n}_Judul`], sub: item[`Menu${n}_Sub`], link: item[`Menu${n}_Link`] }))
+        .filter(m => m.title && String(m.title).trim() !== '');
+
+      const menuContainer = document.getElementById('modal-lini-menus');
+      menuContainer.innerHTML = menus.map(m => {
+        const rawTitle = String(m.title).trim();
+        const isLocked = /^\[LOCK\]/i.test(rawTitle);
+        const cleanTitle = rawTitle.replace(/^\[LOCK\]\s*/i, '');
+        const rawLink = String(m.link || '').trim();
+        const isComingSoon = !rawLink || rawLink === '-' || rawLink.toUpperCase() === 'COMING_SOON';
+
+        if (isComingSoon) {
+          return `
+            <div class="modal-item-card disabled-item rounded-2xl p-3.5 flex items-center justify-between opacity-60 cursor-not-allowed">
+              <div class="pr-3">
+                <h4 class="text-xs sm:text-sm font-semibold text-slate-200">${cleanTitle}</h4>
+                <p class="text-[11px] text-slate-400 mt-0.5">${m.sub || 'Sedang disiapkan'}</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 text-[10px] font-medium shrink-0">
+                Segera Hadir
+              </span>
+            </div>
+          `;
+        }
+
+        if (isLocked) {
+          return `
+            <button onclick="requestLockedAccess(${index}, ${m.num}, '${cleanTitle.replace(/'/g, "\\'")}')"
+              class="w-full text-left modal-item-card rounded-2xl p-3.5 flex items-center justify-between group">
+              <div class="pr-3">
+                <div class="flex items-center gap-2">
+                  <h4 class="text-xs sm:text-sm font-semibold text-white group-hover:text-amber-300 transition">${cleanTitle}</h4>
+                  <span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[10px] font-semibold">Khusus SR</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-0.5">${m.sub || 'Memerlukan kode akses internal SR'}</p>
+              </div>
+              <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </button>
+          `;
+        }
+
+        return `
+          <a href="${rawLink}" target="_blank" rel="noopener" class="modal-item-card rounded-2xl p-3.5 flex items-center justify-between block group">
+            <div class="pr-3">
+              <h4 class="text-xs sm:text-sm font-semibold text-white group-hover:text-purple-300 transition">${cleanTitle}</h4>
+              <p class="text-[11px] text-slate-400 mt-0.5">${m.sub || 'Buka dokumen'}</p>
+            </div>
+            <span class="text-slate-400 group-hover:text-purple-300 group-hover:translate-x-0.5 transition text-sm shrink-0">
+              &rarr;
+            </span>
+          </a>
+        `;
+      }).join('');
+
+      renderLiniRosterTab(item.Kode_Lini);
+      switchLiniModalTab(defaultTab);
+
+      const modal = document.getElementById('lini-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function hideLiniModal() {
+      activeLiniModalIndex = null;
+      const modal = document.getElementById('lini-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeLiniModal(e) {
+      if (e.target.id === 'lini-modal') hideLiniModal();
+    }
+
+    // =========================================================================
+    // FILTER DINAMIS, RUANGAN, KALENDER, BERITA, SURVEI & SEARCH
+    // =========================================================================
     function populateDynamicFilters() {
       const liniSelect = document.getElementById('cal-filter-lini');
       const uniqueLinis = [...new Set(appState.timeline.map(t => String(t.Lini_Pelaksana || '').trim()).filter(Boolean))];
@@ -1092,7 +1834,6 @@
       renderBeritaList();
     }
 
-    // TRACKING PEMINJAMAN RUANGAN
     function switchRoomView(mode) {
       currentRoomView = mode;
       const slotView = document.getElementById('room-slot-view');
@@ -1281,10 +2022,10 @@
       }
 
       tbody.innerHTML = filtered.slice(0, 50).map(b => {
-        const isBentrok = b.Status_Jadwal.toUpperCase().includes('BENTROK');
+        const isBentrok = String(b.Status_Jadwal || '').toUpperCase().includes('BENTROK');
         const statusBadge = isBentrok
           ? `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-600 dark:text-rose-300 text-[10px] font-bold">BENTROK!</span>`
-          : `<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold">${b.Status_Jadwal}</span>`;
+          : `<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold">${b.Status_Jadwal || 'Terjadwal'}</span>`;
 
         const subLoc = (b.Sub_Lokasi && b.Sub_Lokasi !== '-') ? ` <span class="text-[10px] text-purple-600 dark:text-purple-300">(${b.Sub_Lokasi})</span>` : '';
 
@@ -1382,7 +2123,9 @@
       }
     }
 
-    // SWITCHER KALENDER <-> TABEL MATRIKS PROGRAM
+    // =========================================================================
+    // KALENDER & MATRIKS PROGRAM
+    // =========================================================================
     function switchProgramView(mode) {
       currentProgramView = mode;
       const calView = document.getElementById('program-calendar-view');
@@ -1470,7 +2213,6 @@
       }).join('');
     }
 
-    // COUNTDOWN AGENDA TERDEKAT
     function initCountdownBanner() {
       const now = new Date();
       let upcoming = [];
@@ -1518,7 +2260,7 @@
       countdownInterval = setInterval(updateTick, 30000);
     }
 
-    // SEARCH + KEYWORD HIGHLIGHT
+    // GLOBAL SEARCH (Mencakup Pengurus, Gedung, Menu Kerja, Lini, Ruangan, Program, Berita)
     function highlightMatch(text, query) {
       const safeText = String(text || '');
       if (!query) return safeText;
@@ -1546,22 +2288,48 @@
 
       let results = [];
 
-      appState.kerjaSr.forEach(item => {
-        if (`${item.Judul_Menu} ${item.Sub_Keterangan} ${item.Tag_Label} ${item.Kategori}`.toLowerCase().includes(q)) {
-          const cat = String(item.Kategori || '').toUpperCase();
-          const link = String(item.Link_Tujuan || '').trim();
-          const action = link.toUpperCase() === 'BOOKING_RUANGAN'
-            ? `openBookRoomModal()`
-            : (link && link !== '-' ? `window.open('${link}', '_blank')` : `switchKerjaTab('${cat === 'LINI' ? 'LINI' : 'GEDUNG'}'); document.getElementById('meja-kerja-section').scrollIntoView({behavior:'smooth'});`);
+      // 1. Organigram Pengurus
+      (appState.organigram || []).forEach(m => {
+        if (`${m.Nama_Pengurus} ${m.Jabatan_Di_Lini} ${m.Asal_Gedung} ${m.Kode_Lini}`.toLowerCase().includes(q)) {
           results.push({
-            type: `Meja Kerja (${cat})`,
+            type: `Pengurus (${m.Kode_Lini})`,
+            title: m.Nama_Pengurus,
+            sub: `${m.Jabatan_Di_Lini} • ${m.Asal_Gedung}`,
+            action: `setOrgLiniFilter('${m.Kode_Lini}'); document.getElementById('org-search-input').value='${m.Nama_Pengurus.replace(/'/g, "\\'")}'; renderOrganigramGrid(); document.getElementById('organigram-section').scrollIntoView({behavior:'smooth'});`
+          });
+        }
+      });
+
+      // 2. Gedung & Lokus
+      const seenGedung = new Set();
+      (appState.gedung || []).forEach(g => {
+        const gName = String(g.Nama_Gedung || '').trim();
+        if (!seenGedung.has(gName) && `${gName} ${g.Kelompok_Asrama} ${g.Alamat_Lokus}`.toLowerCase().includes(q)) {
+          seenGedung.add(gName);
+          results.push({
+            type: `Lokus (${g.Kelompok_Asrama})`,
+            title: gName,
+            sub: g.Alamat_Lokus,
+            action: `openGedungModal('${gName.replace(/'/g, "\\'")}')`
+          });
+        }
+      });
+
+      // 3. Meja Kerja
+      (appState.kerjaSr || []).forEach(item => {
+        if (`${item.Judul_Menu} ${item.Sub_Keterangan} ${item.Tag_Label}`.toLowerCase().includes(q)) {
+          const link = String(item.Link_Tujuan || '').trim();
+          const action = (link && link !== '-') ? `window.open('${link}', '_blank')` : `document.getElementById('meja-kerja-section').scrollIntoView({behavior:'smooth'});`;
+          results.push({
+            type: `Meja Kerja (${item.Kategori})`,
             title: item.Judul_Menu,
-            sub: item.Sub_Keterangan || item.Tenggat_Waktu || 'Aksi cepat SR',
+            sub: item.Sub_Keterangan || item.Tenggat_Waktu || 'Info SR',
             action: action
           });
         }
       });
 
+      // 4. Lini & Dokumen
       appState.lini.forEach((lini, lIdx) => {
         if (`${lini.Kode_Lini} ${lini.Nama_Lini} ${lini.Deskripsi_Lini}`.toLowerCase().includes(q)) {
           results.push({
@@ -1585,6 +2353,7 @@
         });
       });
 
+      // 5. Ruangan
       appState.ruangan.forEach(r => {
         if (`${r.Ruangan} ${r.Lini} ${r.Keperluan} ${r.Peminjam}`.toLowerCase().includes(q)) {
           results.push({
@@ -1596,8 +2365,9 @@
         }
       });
 
+      // 6. Program PPAMB
       appState.timeline.forEach((ev, eIdx) => {
-        if (`${ev.Nama_Kegiatan} ${ev.Lini_Pelaksana} ${ev.Pilar_PPAMB || ''} ${ev.Output_Kegiatan || ''} ${ev.Sasaran}`.toLowerCase().includes(q)) {
+        if (`${ev.Nama_Kegiatan} ${ev.Lini_Pelaksana} ${ev.Pilar_PPAMB || ''} ${ev.Sasaran}`.toLowerCase().includes(q)) {
           results.push({
             type: 'Program PPAMB',
             title: ev.Nama_Kegiatan,
@@ -1607,6 +2377,7 @@
         }
       });
 
+      // 7. Berita
       appState.berita.forEach((b, bIdx) => {
         if (`${b.Judul_Berita} ${b.Ringkasan_Singkat} ${b.Kategori_Lini}`.toLowerCase().includes(q)) {
           results.push({
@@ -1643,7 +2414,6 @@
       document.getElementById('clear-search-btn').classList.add('hidden');
     }
 
-    // RENDER 9 LINI
     function renderLiniGrid() {
       const container = document.getElementById('lini-grid');
       container.innerHTML = appState.lini.map((item, idx) => `
@@ -1663,7 +2433,6 @@
       `).join('');
     }
 
-    // CALENDAR ENGINE
     function changeMonth(delta) {
       calMonth += delta;
       if (calMonth > 11) { calMonth = 0; calYear++; }
@@ -1954,7 +2723,6 @@
       return str;
     }
 
-    // BERITA
     function renderBeritaList() {
       const container = document.getElementById('berita-list');
       const moreWrap = document.getElementById('berita-more-wrap');
@@ -2004,7 +2772,6 @@
       `).join('');
     }
 
-    // SURVEI
     function renderSurveiList() {
       const container = document.getElementById('survei-list');
       if (!appState.survei || appState.survei.length === 0) {
@@ -2029,7 +2796,6 @@
       }).join('');
     }
 
-    // KONTAK
     function renderKontakList() {
       const container = document.getElementById('kontak-list');
       container.innerHTML = appState.kontak.map(k => `
@@ -2040,7 +2806,6 @@
       `).join('');
     }
 
-    // LAPORAN STAKEHOLDER & KPI STRIP
     function renderStakeholderKPI() {
       const section = document.getElementById('stakeholder-kpi-section');
       const grid = document.getElementById('kpi-cards-grid');
@@ -2129,147 +2894,6 @@
       } else {
         docBtn.classList.add('hidden');
         docBtn.classList.remove('inline-flex');
-      }
-    }
-
-    // POPUP LINI + FITUR [LOCK]
-    function openLiniModal(index) {
-      const item = appState.lini[index];
-      if (!item) return;
-
-      document.getElementById('modal-lini-title').textContent = `${item.Kode_Lini} — ${item.Nama_Lini}`;
-      document.getElementById('modal-lini-sub').textContent = item.Subjudul_Singkat || '';
-      document.getElementById('modal-lini-desc').textContent = item.Deskripsi_Lini || '';
-
-      const menus = [1, 2, 3, 4, 5, 6]
-        .map(n => ({ num: n, title: item[`Menu${n}_Judul`], sub: item[`Menu${n}_Sub`], link: item[`Menu${n}_Link`] }))
-        .filter(m => m.title && String(m.title).trim() !== '');
-
-      const menuContainer = document.getElementById('modal-lini-menus');
-      menuContainer.innerHTML = menus.map(m => {
-        const rawTitle = String(m.title).trim();
-        const isLocked = /^\[LOCK\]/i.test(rawTitle);
-        const cleanTitle = rawTitle.replace(/^\[LOCK\]\s*/i, '');
-        const rawLink = String(m.link || '').trim();
-        const isComingSoon = !rawLink || rawLink === '-' || rawLink.toUpperCase() === 'COMING_SOON';
-
-        if (isComingSoon) {
-          return `
-            <div class="modal-item-card disabled-item rounded-2xl p-3.5 flex items-center justify-between opacity-60 cursor-not-allowed">
-              <div class="pr-3">
-                <h4 class="text-xs sm:text-sm font-semibold text-slate-200">${cleanTitle}</h4>
-                <p class="text-[11px] text-slate-400 mt-0.5">${m.sub || 'Sedang disiapkan'}</p>
-              </div>
-              <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 text-[10px] font-medium shrink-0">
-                Segera Hadir
-              </span>
-            </div>
-          `;
-        }
-
-        if (isLocked) {
-          return `
-            <button onclick="requestLockedAccess(${index}, ${m.num}, '${cleanTitle.replace(/'/g, "\\'")}')"
-              class="w-full text-left modal-item-card rounded-2xl p-3.5 flex items-center justify-between group">
-              <div class="pr-3">
-                <div class="flex items-center gap-2">
-                  <h4 class="text-xs sm:text-sm font-semibold text-white group-hover:text-amber-300 transition">${cleanTitle}</h4>
-                  <span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[10px] font-semibold">Khusus SR</span>
-                </div>
-                <p class="text-[11px] text-slate-400 mt-0.5">${m.sub || 'Memerlukan kode akses internal SR'}</p>
-              </div>
-              <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-            </button>
-          `;
-        }
-
-        return `
-          <a href="${rawLink}" target="_blank" rel="noopener" class="modal-item-card rounded-2xl p-3.5 flex items-center justify-between block group">
-            <div class="pr-3">
-              <h4 class="text-xs sm:text-sm font-semibold text-white group-hover:text-purple-300 transition">${cleanTitle}</h4>
-              <p class="text-[11px] text-slate-400 mt-0.5">${m.sub || 'Buka dokumen'}</p>
-            </div>
-            <span class="text-slate-400 group-hover:text-purple-300 group-hover:translate-x-0.5 transition text-sm shrink-0">
-              &rarr;
-            </span>
-          </a>
-        `;
-      }).join('');
-
-      const modal = document.getElementById('lini-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function hideLiniModal() {
-      const modal = document.getElementById('lini-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function closeLiniModal(e) {
-      if (e.target.id === 'lini-modal') hideLiniModal();
-    }
-
-    function requestLockedAccess(liniIdx, menuNum, title) {
-      const savedPin = sessionStorage.getItem('resonara_sr_pin');
-      if (savedPin) {
-        fetchAndOpenLockedUrl(liniIdx, menuNum, savedPin);
-        return;
-      }
-
-      pendingLockTarget = { liniIdx, menuNum };
-      document.getElementById('pin-target-label').textContent = `Dokumen "${title}" dikhususkan untuk Senior Resident 63. Masukkan kode akses internal:`;
-      document.getElementById('sr-pin-input').value = '';
-      document.getElementById('sr-pin-error').classList.add('hidden');
-
-      const modal = document.getElementById('pin-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      setTimeout(() => document.getElementById('sr-pin-input').focus(), 100);
-    }
-
-    function closePinModal() {
-      const modal = document.getElementById('pin-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    async function verifySrPin() {
-      const val = document.getElementById('sr-pin-input').value.trim();
-      if (!val) return;
-      await fetchAndOpenLockedUrl(pendingLockTarget.liniIdx, pendingLockTarget.menuNum, val);
-    }
-
-    async function fetchAndOpenLockedUrl(liniIdx, menuNum, pin) {
-      const btn = document.getElementById('sr-pin-submit-btn');
-      const errEl = document.getElementById('sr-pin-error');
-      const originalText = btn.textContent;
-
-      btn.disabled = true;
-      btn.textContent = 'Memverifikasi...';
-      errEl.classList.add('hidden');
-
-      try {
-        const url = `${getActiveApiUrl()}?action=unlock&pin=${encodeURIComponent(pin)}&liniIdx=${liniIdx}&menuNum=${menuNum}`;
-        const res = await fetch(url);
-        const json = await res.json();
-
-        if (json.status === 'success' && json.url) {
-          sessionStorage.setItem('resonara_sr_pin', pin);
-          closePinModal();
-          window.open(json.url, '_blank', 'noopener');
-        } else {
-          sessionStorage.removeItem('resonara_sr_pin');
-          errEl.textContent = json.message || 'Kode akses tidak sesuai. Silakan coba lagi.';
-          errEl.classList.remove('hidden');
-        }
-      } catch (e) {
-        errEl.textContent = 'Gagal memverifikasi akses ke server.';
-        errEl.classList.remove('hidden');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = originalText;
       }
     }
 
