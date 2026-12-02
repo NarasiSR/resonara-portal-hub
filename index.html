@@ -967,8 +967,10 @@
 
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-slate-300 font-medium mb-1">Nama Peminjam *</label>
-            <input id="br-peminjam" type="text" placeholder="Contoh: Farhan" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-purple-400">
+            <label class="block text-slate-300 font-medium mb-1">Peminjam (BPH/Kalini/Seklini) *</label>
+            <select id="br-peminjam" onchange="autoSelectPeminjamLini()" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-purple-400">
+              <option value="" class="bg-[#140f26]">Pilih Pengurus...</option>
+            </select>
           </div>
           <div>
             <label class="block text-slate-300 font-medium mb-1">Lini / Biro *</label>
@@ -998,11 +1000,9 @@
         </div>
 
         <div>
-            <label class="block text-slate-300 font-medium mb-1">Peminjam (BPH/Kalini/Seklini) *</label>
-            <select id="br-peminjam" onchange="autoSelectPeminjamLini()" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-purple-400">
-              <option value="" class="bg-[#140f26]">Pilih Pengurus...</option>
-            </select>
-          </div>
+          <label class="block text-slate-300 font-medium mb-1">PIN Internal SR *</label>
+          <input id="br-pin" type="password" placeholder="Masukkan PIN Internal SR 63..." class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-purple-400">
+        </div>
 
         <p id="br-feedback" class="hidden text-xs p-2.5 rounded-xl"></p>
 
@@ -1987,7 +1987,43 @@
       return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
     }
 
+    function populateAuthorizedBookers() {
+      const select = document.getElementById('br-peminjam');
+      if (!select) return;
+
+      const authorized = (appState.organigram || []).filter(m => {
+        const kode = String(m.Kode_Lini || '').trim().toUpperCase();
+        const jab = String(m.Jabatan_Di_Lini || '').trim().toLowerCase();
+        return (
+          kode === 'BPH' ||
+          jab.includes('ketua') ||
+          jab.includes('kepala') ||
+          jab.includes('sekretaris') ||
+          jab.includes('bendahara') ||
+          jab.includes('komandan')
+        );
+      });
+
+      select.innerHTML = `<option value="" class="bg-[#140f26]">Pilih Peminjam...</option>` +
+        authorized.map(m =>
+          `<option value="${m.Nama_Pengurus}" data-lini="${m.Kode_Lini}" class="bg-[#140f26]">${m.Nama_Pengurus} (${m.Kode_Lini})</option>`
+        ).join('');
+    }
+
+    function autoSelectPeminjamLini() {
+      const select = document.getElementById('br-peminjam');
+      const selectedOption = select.options[select.selectedIndex];
+      const liniCode = selectedOption ? selectedOption.getAttribute('data-lini') : '';
+      if (liniCode) {
+        const liniSelect = document.getElementById('br-lini');
+        if ([...liniSelect.options].some(o => o.value === liniCode)) {
+          liniSelect.value = liniCode;
+        }
+      }
+    }
+
     function openBookRoomModal() {
+      populateAuthorizedBookers();
       document.getElementById('br-tanggal').value = getLocalTodayISO();
       document.getElementById('br-feedback').classList.add('hidden');
       const savedPin = sessionStorage.getItem('resonara_sr_pin');
