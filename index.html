@@ -998,9 +998,11 @@
         </div>
 
         <div>
-          <label class="block text-amber-300 font-medium mb-1">PIN Internal SR *</label>
-          <input id="br-pin" type="password" placeholder="Masukkan kode akses SR..." class="w-full px-3 py-2 rounded-xl bg-white/5 border border-amber-400/30 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
-        </div>
+            <label class="block text-slate-300 font-medium mb-1">Peminjam (BPH/Kalini/Seklini) *</label>
+            <select id="br-peminjam" onchange="autoSelectPeminjamLini()" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-purple-400">
+              <option value="" class="bg-[#140f26]">Pilih Pengurus...</option>
+            </select>
+          </div>
 
         <p id="br-feedback" class="hidden text-xs p-2.5 rounded-xl"></p>
 
