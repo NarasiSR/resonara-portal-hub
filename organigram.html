@@ -607,20 +607,6 @@
     }
 
     document.addEventListener('DOMContentLoaded', initOrganigramPage);
-          const savedPin = sessionStorage.getItem('resonara_sr_pin');
-          if (savedPin) {
-            await unlockContactsSilently(savedPin);
-          }
-          renderHierarchyOrganigram();
-        }
-      } catch (err) {
-        document.getElementById('hierarchy-container').innerHTML = `
-          <div class="text-center py-10 text-xs text-rose-400">Gagal memuat data dari server. Pastikan koneksi internet aktif.</div>
-        `;
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', initOrganigramPage);
   </script>
 </body>
 </html>
