@@ -60,9 +60,64 @@
     .poster-back {
       transform: rotateY(180deg);
     }
+    /* SPLASH SCREEN PRELOADER ANIMASI */
+    #resonara-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #1e133d 0%, #0b0816 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
+    }
+    #resonara-splash.splash-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    @keyframes logoFloatPulse {
+      0%, 100% { transform: scale(1) translateY(0px); filter: drop-shadow(0 0 18px rgba(139, 92, 246, 0.45)); }
+      50% { transform: scale(1.05) translateY(-4px); filter: drop-shadow(0 0 32px rgba(167, 139, 250, 0.75)); }
+    }
+    .splash-logo-anim {
+      animation: logoFloatPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes progressShimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(250%); }
+    }
+    .splash-bar-runner {
+      animation: progressShimmer 1.4s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="text-slate-800 dark:text-slate-100 antialiased flex flex-col min-h-screen">
+  <!-- SPLASH SCREEN PEMBUKA SAAT MEMUAT ORGANIGRAM -->
+  <div id="resonara-splash">
+    <div class="relative flex items-center justify-center mb-5">
+      <div class="absolute w-28 h-28 rounded-full bg-purple-600/25 blur-xl"></div>
+      <div class="w-24 h-24 rounded-full bg-white p-1.5 shadow-2xl border border-purple-400/40 splash-logo-anim relative z-10 overflow-hidden">
+        <img 
+          src="https://drive.google.com/thumbnail?id=1zii4kwTK2mVawn11Ld_svlyfVw4S6htK&sz=w500" 
+          alt="Logo Kabinet RESONARA" 
+          class="w-full h-full object-contain rounded-full"
+        >
+      </div>
+    </div>
+
+    <h2 class="font-display text-xl sm:text-2xl font-bold text-white tracking-tight text-center px-4">
+      Struktur Organigram RESONARA
+    </h2>
+    <p class="text-xs text-purple-300/90 mt-1.5 tracking-wide">
+      Memuat jajaran pengurus Kabinet RESONARA 63...
+    </p>
+
+    <div class="w-48 h-1.5 bg-white/10 rounded-full overflow-hidden mt-5">
+      <div class="w-2/5 h-full bg-gradient-to-r from-purple-500 via-fuchsia-400 to-purple-500 rounded-full splash-bar-runner"></div>
+    </div>
+  </div>
 
   <!-- HEADER RINGKAS -->
   <header class="pt-5 pb-2 px-4 sm:px-8 max-w-7xl mx-auto w-full">
@@ -178,7 +233,7 @@
   </div>
 
   <script>
-    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAi1VKeGQKHFoeVgmi_8JHaruHDkXW1rcuDss25G2rBnaCQqGTDqW8p3AqQtBiM8u3/exec";
+    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyIc_p8SHlTN7G0xVYE0HKbDqWjsR_OtfuNgydEQV7tw48iAxNvllw0nvitKnBzY-4g/exec";
 
     if (localStorage.getItem('resonara_theme') === 'dark') {
       document.documentElement.classList.add('dark');
@@ -191,7 +246,7 @@
     }
 
     function getActiveApiUrl() {
-      return localStorage.getItem('resonara_api_url') || DEFAULT_APPS_SCRIPT_URL;
+      return DEFAULT_APPS_SCRIPT_URL;
     }
 
     let organigramData = [];
@@ -519,6 +574,15 @@
       return false;
     }
 
+    function hideResonaraSplash() {
+      const splash = document.getElementById('resonara-splash');
+      if (splash && !splash.classList.contains('splash-hidden')) {
+        splash.classList.add('splash-hidden');
+      }
+    }
+
+    setTimeout(hideResonaraSplash, 6000);
+
     async function initOrganigramPage() {
       renderLiniPills();
       try {
@@ -527,6 +591,22 @@
         if (json.status === 'success' && json.data) {
           organigramData = json.data.organigram || [];
 
+          const savedPin = sessionStorage.getItem('resonara_sr_pin');
+          if (savedPin) {
+            await unlockContactsSilently(savedPin);
+          }
+          renderHierarchyOrganigram();
+        }
+      } catch (err) {
+        document.getElementById('hierarchy-container').innerHTML = `
+          <div class="text-center py-10 text-xs text-rose-400">Gagal memuat data dari server. Pastikan koneksi internet aktif.</div>
+        `;
+      } finally {
+        hideResonaraSplash();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initOrganigramPage);
           const savedPin = sessionStorage.getItem('resonara_sr_pin');
           if (savedPin) {
             await unlockContactsSilently(savedPin);
